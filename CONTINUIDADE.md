@@ -3,8 +3,8 @@
 Atualizado em 27/11/2026. Este arquivo resume onde o projeto parou, para continuar em outra conta do Claude sem perder nada.
 
 ## 1. Como ver a demonstração
-- **Mais simples:** baixe o repositório (GitHub › botão **Code** › **Download ZIP**), descompacte e dê dois cliques em `dist/jornada-do-cliente.html`. É a mesma versão publicada como artefato, num arquivo só. Funciona sem internet.
-- **Versão em pastas:** dois cliques em `index.html`, no mesmo ZIP.
+- **Mais simples (recomendado):** baixe o repositório (GitHub › botão **Code** › **Download ZIP**), descompacte e dê dois cliques em `index.html`. Tem a aparência idêntica à de hoje (conferido pixel a pixel em 27/11, temas claro e escuro), funciona sem internet e desenha o Fluxograma.
+- **Arquivo único** (`dist/jornada-do-cliente.html`): é o que se publica como artefato no Claude. Aberto por dois cliques, busca as fontes na internet e não desenha os diagramas do Fluxograma (no artefato, quem desenha é o próprio Claude).
 - **Link do artefato da conta antiga:** https://claude.ai/artifact/13ZM36bRHctmN8Yp9pTWkk (versão 17). Ele é privado: a outra conta só abre se a conta antiga compartilhar pelo menu **Compartilhar** da página.
 - **Estado salvo:** a demonstração guarda o andamento no navegador (`localStorage`, chave `jornada-estado-v6`). O botão de reiniciar no topo volta ao começo.
 

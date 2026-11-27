@@ -39,4 +39,4 @@ node tests/roteiro.js index.html /tmp/capturas
 ```bash
 python3 tools/build-publicacao.py
 ```
-Gera `dist/jornada-do-cliente.html`: a demonstração inteira num arquivo só, para abrir com dois cliques ou publicar como artefato. Fica versionado no repositório.
+Gera `dist/jornada-do-cliente.html`: a demonstração inteira num arquivo só, para publicar como artefato no Claude. Fica versionado no repositório. Para abrir no computador com a aparência completa (fontes locais e Fluxograma), use o `index.html`.
