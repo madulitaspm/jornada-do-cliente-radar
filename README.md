@@ -6,6 +6,8 @@ Demonstração interativa em HTML da jornada de uma empresa teste ("Empresa Test
 - Visual com os tokens do Radar (shadcn/Tailwind), tema claro e escuro.
 - Regras de trabalho e decisões do projeto: `CLAUDE.md`.
 - Diagnóstico da reestruturação: `AUDITORIA_ETAPA1.md`.
+- Para retomar o trabalho em outra conta: `CONTINUIDADE.md`.
+- Índice das referências: `referencias/LEIA-ME.md`.
 
 ## Como abrir
 Dê dois cliques em `index.html`. Não precisa de internet nem de servidor. Se preferir um servidor local:
@@ -37,4 +39,4 @@ node tests/roteiro.js index.html /tmp/capturas
 ```bash
 python3 tools/build-publicacao.py
 ```
-Gera `dist/jornada-do-cliente.html` (não versionado).
+Gera `dist/jornada-do-cliente.html`: a demonstração inteira num arquivo só, para abrir com dois cliques ou publicar como artefato. Fica versionado no repositório.

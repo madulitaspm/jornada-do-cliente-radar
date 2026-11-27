@@ -38,7 +38,7 @@ Legenda usada em todo o documento:
 | Imagem do "Dashboard Operacional" (25/11) | Vista | Mockup conceitual, não é tela do Radar. |
 | Imagem do menu lateral (25/11) | Vista | Aplicada ao visual do menu (seção 12). |
 
-**Arquivos citados que não estão no projeto:** `print-mapa-inclusao.png`, `Fluxo_do_Cadastro_de_Acessos.html`, `CHECKLIST_PERMISSOES_DE_ACESSO.xlsx`, `Fluxo_Atual_de_Offboarding.html`, `organizacao_revisoes_01-10-2026.html` e `prototipo_radar_jornada_revisoes_v2.html`. Os quatro últimos foram usados em rodadas anteriores, quando você os enviou, mas não ficaram em `referencias/`. As pastas `referencias/radar-prints/` e `referencias/api/` estão vazias. Também falta o **"arquivo do fluxo"**, prometido em `processo-operacoes.md` e `PROMPT_FLUXO_REAL.md` e ainda não recebido. Na Etapa 2, convém guardar todos em `Referencias/`.
+**Arquivos citados e onde estão (atualizado em 27/11):** o print escuro do Mapa está em `referencias/imagens/print-mapa-inclusao-escuro.png`, com a coluna de empresas desfocada. O `prototipo_radar_jornada_revisoes_v2.html` está em `referencias/originais/`. As versões anteriores do `CLAUDE.md` estão em `referencias/historico-claude/`. Os pedidos feitos pelo chat estão em `referencias/conversa/PEDIDOS_NO_CHAT.md`. **Ainda não recebidos:** `Fluxo_do_Cadastro_de_Acessos.html`, `CHECKLIST_PERMISSOES_DE_ACESSO.xlsx`, `Fluxo_Atual_de_Offboarding.html`, `organizacao_revisoes_01-10-2026.html` e o **"arquivo do fluxo"** prometido em `processo-operacoes.md` e `PROMPT_FLUXO_REAL.md`. As pastas `referencias/radar-prints/` e `referencias/api/` estão vazias. O índice completo está em `referencias/LEIA-ME.md`.
 
 ---
 

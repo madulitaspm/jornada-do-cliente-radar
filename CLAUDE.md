@@ -5,6 +5,9 @@ Demonstração interativa em HTML para a Vanessa (gestora) percorrer a jornada d
 
 Quem pede o trabalho: Maria Eduarda (Sucesso do Cliente). Idioma de tudo: português do Brasil.
 
+## Retomada
+Ao retomar o projeto (inclusive em outra conta), ler primeiro `CONTINUIDADE.md`, `AUDITORIA_ETAPA1.md` e `referencias/conversa/PEDIDOS_NO_CHAT.md`. O índice das referências está em `referencias/LEIA-ME.md`.
+
 ## Arquivos de referência (na pasta /referencias)
 - `Jornada_do_Cliente.html`: versão atual. Ponto de partida. Preservar layout geral, menu lateral e interações que já funcionam.
 - `contexto.md`: texto completo do pedido (regras de negócio). É a fonte da verdade.
