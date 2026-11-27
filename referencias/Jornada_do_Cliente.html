@@ -1,0 +1,1360 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Jornada do Cliente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
+<style>
+/* Layout: cabeçalho escuro roxo com trilha numerada da jornada; painéis claros em cartões, laranja só para ação e alerta */
+:root{
+  --bg:#f5f2fb; --surface:#ffffff; --surface2:#efeafa; --ink:#1d1236; --muted:#625780; --line:#ddd5ee;
+  --purple:#6d28d9; --purple-strong:#4c1d95; --purple-soft:#ede7fb; --purple-ink:#4c1d95;
+  --orange:#f97316; --orange-soft:#fff0e3; --orange-ink:#a14000;
+  --on-orange:#1b0b3d; --on-purple:#ffffff;
+  --hero-a:#1b0b3d; --hero-b:#4c1d95; --hero-ink:#f4efff; --hero-muted:#c9bbec;
+  --ok-soft:#e4f5ea; --ok-ink:#14612f; --warn-soft:#fff0e3; --warn-ink:#a14000;
+  --shadow:0 1px 2px rgba(40,16,90,.06),0 8px 28px rgba(40,16,90,.08);
+  --font-display:"Space Grotesk",system-ui,sans-serif; --font-body:"Inter",system-ui,sans-serif; --font-mono:"JetBrains Mono",ui-monospace,monospace;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0e0720; --surface:#1a1033; --surface2:#241545; --ink:#f1ecfb; --muted:#aa9ec9; --line:#34245e;
+    --purple:#a78bfa; --purple-strong:#c4b5fd; --purple-soft:#2b1a55; --purple-ink:#d8ccff;
+    --orange:#ff8a3d; --orange-soft:#3a2010; --orange-ink:#ffb27a;
+    --hero-a:#120628; --hero-b:#3b1580;
+    --ok-soft:#12301f; --ok-ink:#7ddba0; --warn-soft:#3a2010; --warn-ink:#ffb27a;
+    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0e0720; --surface:#1a1033; --surface2:#241545; --ink:#f1ecfb; --muted:#aa9ec9; --line:#34245e;
+  --purple:#a78bfa; --purple-strong:#c4b5fd; --purple-soft:#2b1a55; --purple-ink:#d8ccff;
+  --orange:#ff8a3d; --orange-soft:#3a2010; --orange-ink:#ffb27a;
+  --hero-a:#120628; --hero-b:#3b1580;
+  --ok-soft:#12301f; --ok-ink:#7ddba0; --warn-soft:#3a2010; --warn-ink:#ffb27a;
+  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px rgba(0,0,0,.35);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.6 var(--font-body);padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));-webkit-font-smoothing:antialiased}
+h1,h2,h3,p{margin:0}
+h1,h2,h3{font-family:var(--font-display);letter-spacing:-.02em;text-wrap:balance}
+p{max-width:68ch}
+.wrap{max-width:1180px;margin:0 auto}
+.mono{font-family:var(--font-mono);font-variant-numeric:tabular-nums}
+
+/* topo */
+.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding-block:16px}
+.brand{display:flex;align-items:center;gap:10px;font-family:var(--font-display);font-weight:600;color:var(--hero-ink)}
+.brand svg{width:30px;height:30px;flex:none}
+.brand small{font-weight:500;color:var(--hero-muted);font-size:13px}
+.demo{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--on-orange);background:var(--orange);padding:5px 11px;border-radius:99px}
+
+/* faixa hero em largura total */
+.band{margin-inline:calc(-1 * max(16px,env(safe-area-inset-left,0px)));padding-inline:max(16px,env(safe-area-inset-left,0px));
+  background:
+   radial-gradient(520px 260px at 88% -10%,rgba(249,115,22,.35),transparent 70%),
+   radial-gradient(600px 300px at 0% 120%,rgba(167,139,250,.28),transparent 70%),
+   linear-gradient(135deg,var(--hero-a),var(--hero-b));
+  position:relative;overflow:hidden;color:var(--hero-ink)}
+.band::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:36px 36px;mask-image:linear-gradient(180deg,#000 30%,transparent);-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent);pointer-events:none}
+.band>.wrap{position:relative}
+.hero{padding:26px 0 18px}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--orange)}
+.eyebrow::before{content:"";width:22px;height:2px;background:var(--orange);border-radius:2px}
+.hero h1{font-size:clamp(34px,6.4vw,64px);line-height:1.02;margin:10px 0 12px;font-weight:700}
+.hero h1 em{font-style:normal;color:var(--orange)}
+.hero p{color:var(--hero-muted);font-size:17px}
+
+/* trilha da jornada */
+.journey{display:flex;gap:0;margin:22px 0 0;padding:0 0 22px;overflow-x:auto;scrollbar-width:thin}
+.step{all:unset;box-sizing:border-box;cursor:pointer;flex:1 0 150px;position:relative;padding:14px 14px 0 0;display:flex;flex-direction:column;gap:8px;color:var(--hero-muted);font-weight:600;font-size:14px}
+.step::before{content:"";position:absolute;left:0;top:30px;right:0;height:2px;background:rgba(255,255,255,.18)}
+.step:last-child::before{right:50%}
+.step .n{position:relative;z-index:1;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--font-mono);font-size:13px;font-weight:600;background:var(--hero-a);border:2px solid rgba(255,255,255,.3);color:var(--hero-ink);transition:.2s}
+.step:hover .n{border-color:var(--orange)}
+.step[aria-current]{color:#fff}
+.step[aria-current] .n{background:var(--orange);border-color:var(--orange);color:var(--on-orange);box-shadow:0 0 0 5px rgba(249,115,22,.25)}
+.step:focus-visible{outline:3px solid var(--orange);outline-offset:2px;border-radius:8px}
+
+/* painéis */
+main{padding-block:26px 40px}
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,3vw,30px);box-shadow:var(--shadow);animation:in .35s ease both}
+@keyframes in{from{transform:translateY(8px);opacity:.4}to{transform:none;opacity:1}}
+.panel>.eyebrow{margin-bottom:6px;color:var(--purple)}
+.panel>.eyebrow::before{background:var(--purple)}
+.panel h2{font-size:clamp(24px,3.4vw,34px);margin-bottom:8px}
+.panel>p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.card{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:18px;min-width:0}
+.card h3{font-size:17px;margin-bottom:8px;display:flex;align-items:center;gap:9px}
+.card h3::before{content:"";width:9px;height:9px;border-radius:3px;background:var(--orange);flex:none}
+.card p{color:var(--muted);margin-bottom:10px}
+.card p:last-child{margin-bottom:0}
+.callout{margin-top:18px;padding:14px 16px;border-radius:12px;background:var(--orange-soft);color:var(--ink);border:1px solid color-mix(in srgb,var(--orange) 35%,transparent);max-width:none}
+.callout strong{color:var(--orange-ink)}
+
+/* indicadores */
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:20px 0}
+.stat{border-radius:14px;padding:16px 18px;background:var(--surface2);border:1px solid var(--line);color:var(--muted);font-size:14px;min-width:0}
+.stat strong{display:block;font:700 clamp(30px,4vw,42px)/1.1 var(--font-display);color:var(--ink);margin-bottom:2px}
+.stat:nth-child(1){background:linear-gradient(135deg,var(--hero-b),var(--purple));border-color:transparent;color:#e7dcff}
+.stat:nth-child(1) strong{color:#fff}
+.stat:nth-child(3){background:var(--orange);border-color:transparent;color:var(--on-orange)}
+.stat:nth-child(3) strong{color:var(--on-orange)}
+
+/* controles */
+.filters,.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:end;margin:16px 0}
+label{display:grid;gap:5px;font-size:12px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+input,select{font:500 15px var(--font-body);color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:9px 12px;min-width:170px;text-transform:none;letter-spacing:0}
+input:focus-visible,select:focus-visible{outline:3px solid var(--purple);outline-offset:1px;border-color:var(--purple)}
+button{font:600 14px var(--font-body);cursor:pointer;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--purple-ink);padding:9px 14px;transition:.15s}
+button:hover:not(:disabled){border-color:var(--purple);background:var(--purple-soft)}
+button:disabled{opacity:.5;cursor:not-allowed}
+button.primary{background:var(--orange);border-color:var(--orange);color:var(--on-orange)}
+button.primary:hover:not(:disabled){background:var(--orange);filter:brightness(1.07);box-shadow:0 6px 18px rgba(249,115,22,.35)}
+button:focus-visible,summary:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+
+/* tabela */
+.mute{color:var(--muted);font-size:14px}
+.table{overflow-x:auto;border:1px solid var(--line);border-radius:14px;margin-top:8px}
+table{width:100%;border-collapse:collapse;min-width:760px}
+th,td{text-align:left;padding:11px 14px;border-bottom:1px solid var(--line);vertical-align:middle}
+th{font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);background:var(--surface2);position:sticky;top:0}
+tbody tr:last-child td{border-bottom:0}
+tbody tr:hover{background:color-mix(in srgb,var(--purple-soft) 60%,transparent)}
+td button.co{all:unset;cursor:pointer;color:var(--purple-ink);font-weight:600;border-bottom:1px dashed color-mix(in srgb,var(--purple) 50%,transparent)}
+td button.co:hover{color:var(--purple)}
+td button.co:focus-visible{outline:3px solid var(--purple);outline-offset:2px;border-radius:4px}
+td small{display:block;color:var(--muted);font-size:12px;font-weight:500}
+td button.info{padding:4px 10px;border-radius:99px}
+.badge{display:inline-block;font-size:12px;font-weight:700;border-radius:99px;padding:3px 10px;white-space:nowrap}
+.b-smart{background:var(--purple-soft);color:var(--purple-ink)}
+.b-agile{background:var(--orange-soft);color:var(--orange-ink)}
+.b-out{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.b-ok{background:var(--ok-soft);color:var(--ok-ink)}
+.b-warn{background:var(--warn-soft);color:var(--warn-ink)}
+.b-pend{background:var(--purple-soft);color:var(--purple-ink)}
+
+/* acordeões */
+h3.sub{margin:22px 0 8px;font-size:18px}
+details{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:0;margin:8px 0;overflow:hidden}
+details[open]{border-color:color-mix(in srgb,var(--purple) 45%,var(--line))}
+summary{list-style:none;cursor:pointer;padding:13px 16px;font-weight:600;display:flex;align-items:center;justify-content:space-between;gap:12px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";width:9px;height:9px;border-right:2px solid var(--orange);border-bottom:2px solid var(--orange);transform:rotate(45deg);transition:.2s;flex:none;margin-top:-4px}
+details[open]>summary::after{transform:rotate(-135deg);margin-top:4px}
+details[open]>summary{background:var(--surface2)}
+details p{padding:12px 16px 14px;color:var(--muted);max-width:none}
+.card details p{padding:10px 16px 12px}
+
+dialog{width:min(560px,92vw);max-height:86vh;border:1px solid var(--line);border-radius:20px;background:var(--surface);color:var(--ink);padding:26px;box-shadow:0 30px 80px rgba(20,5,50,.45)}
+dialog::backdrop{background:rgba(18,6,40,.6);backdrop-filter:blur(3px)}
+dialog h2{font-size:24px;margin-bottom:10px}
+dialog p{margin-bottom:10px;color:var(--muted);max-width:none}
+dialog p strong{color:var(--purple-ink)}
+dialog #cardCompany{color:var(--ink);font-weight:600;font-family:var(--font-mono);font-size:13px;background:var(--surface2);padding:9px 12px;border-radius:10px}
+footer{margin-top:18px;color:var(--muted);font-size:13px;display:flex;gap:10px;align-items:flex-start}
+footer::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--orange);margin-top:7px;flex:none}
+
+@media (max-width:760px){
+  .grid{grid-template-columns:1fr}
+  .stats{grid-template-columns:1fr}
+  .step{flex-basis:128px}
+  input,select{min-width:0;width:100%}
+  label{flex:1 1 100%}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+/* v2: especificação TI */
+.sit{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;font-size:12px;line-height:1.35;min-width:230px}
+.sit dt{color:var(--muted);font-weight:600}
+.sit dd{margin:0;font-weight:600}
+.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:5px;background:var(--muted)}
+.dot.ok{background:#22a35a}.dot.run{background:var(--purple)}.dot.wait{background:var(--orange)}.dot.na{background:var(--line)}
+.tag-prev{margin-left:6px;font-size:11px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:18px 0 14px;padding:5px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;width:fit-content;max-width:100%}
+.tabs button{border:0;background:transparent;border-radius:10px;padding:8px 14px;color:var(--muted)}
+.tabs button[aria-selected="true"]{background:var(--purple);color:var(--on-purple);box-shadow:0 2px 8px rgba(76,29,149,.35)}
+.tabs button:hover:not([aria-selected="true"]){background:var(--purple-soft);color:var(--purple-ink)}
+:root[data-theme="dark"] .tabs button[aria-selected="true"]{color:#14072b}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .tabs button[aria-selected="true"]{color:#14072b}}
+.tabpanel[hidden]{display:none}
+.table td,.table th{font-size:14px}
+.table td.wrap-t{min-width:220px}
+.pipeline{display:flex;gap:0;flex-wrap:wrap;margin:14px 0}
+.pipeline .p{flex:1 1 150px;min-width:140px;padding:10px 12px 10px 16px;background:var(--surface2);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--muted);position:relative;margin-right:-1px}
+.pipeline .p:first-child{border-radius:12px 0 0 12px}.pipeline .p:last-child{border-radius:0 12px 12px 0}
+.pipeline .p small{display:block;font-weight:500;font-size:12px;opacity:.9}
+.pipeline .p.done{background:var(--purple-soft);color:var(--purple-ink);border-color:color-mix(in srgb,var(--purple) 40%,var(--line))}
+.pipeline .p.now{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
+.pipeline .p.skip{opacity:.5;text-decoration:line-through}
+.hist{list-style:none;margin:10px 0 0;padding:0;display:grid;gap:6px;font-size:13px}
+.hist li{padding:7px 10px;border-radius:9px;background:var(--surface);border:1px solid var(--line);color:var(--muted)}
+.hist li strong{color:var(--ink)}
+.msg{margin-top:12px;padding:10px 14px;border-radius:10px;background:var(--purple-soft);color:var(--purple-ink);font-weight:600;font-size:14px;max-width:none}
+.msg:empty{display:none}
+.flag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:99px;background:var(--orange);color:var(--on-orange);font-size:11px;font-weight:700}
+.fieldlist{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;font-size:14px;margin:0 0 12px}
+.fieldlist dt{color:var(--muted);font-weight:600}.fieldlist dd{margin:0}
+.steps{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.steps li{display:flex;gap:12px;align-items:flex-start;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.steps .k{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;font:600 12px var(--font-mono);background:var(--surface2);color:var(--muted)}
+.steps li.done{background:var(--purple-soft)}
+.steps li.done .k{background:var(--purple);color:var(--on-purple)}
+.steps li.next{border-color:var(--orange)}
+.steps li.next .k{background:var(--orange);color:var(--on-orange)}
+.steps small{display:block;color:var(--muted)}
+.check{display:grid;gap:8px;margin-top:6px}
+.check label{display:flex;gap:10px;align-items:flex-start;text-transform:none;letter-spacing:0;font-size:14px;font-weight:500;color:var(--ink);padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--surface);cursor:pointer}
+.check input{min-width:0;width:18px;height:18px;margin-top:3px;accent-color:var(--purple);flex:none}
+.check label:has(input:checked){background:var(--purple-soft);border-color:color-mix(in srgb,var(--purple) 45%,var(--line))}
+.progress{height:8px;border-radius:99px;background:var(--surface2);overflow:hidden;margin:6px 0 4px;border:1px solid var(--line)}
+.progress i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--orange));width:0;transition:width .3s}
+ol.dec{margin:0;padding:0;list-style:none;display:grid;gap:10px;counter-reset:d}
+ol.dec li{counter-increment:d;display:flex;gap:12px;padding:14px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+ol.dec li::before{content:counter(d);flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;font:700 13px var(--font-mono);background:var(--orange);color:var(--on-orange)}
+ol.dec b{display:block;font-family:var(--font-display)}
+ol.dec span{color:var(--muted)}
+.inline-form{display:flex;flex-wrap:wrap;gap:10px;align-items:end;margin-top:10px}
+.inline-form input,.inline-form select{min-width:150px}
+.tight{margin-top:10px}
+@media (max-width:760px){.tabs{width:100%}.tabs button{flex:1 1 auto}.fieldlist{grid-template-columns:1fr}.pipeline .p{flex-basis:100%;border-radius:0!important}}
+/* v3: roteiro, ficha, fluxograma */
+.roteiro{border:1px solid color-mix(in srgb,var(--orange) 45%,var(--line));background:linear-gradient(180deg,var(--orange-soft),var(--surface));border-radius:16px;padding:18px;margin:18px 0}
+.roteiro-h{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:flex-start}
+.roteiro h3{font-size:18px;margin-bottom:4px}
+.roteiro p{color:var(--muted);font-size:14px}
+.roteiro-p{min-width:150px;text-align:right}
+.roteiro-p strong{font:700 24px var(--font-display)}
+.roteiro .steps li{align-items:center;flex-wrap:wrap}
+.roteiro .steps li>div{flex:1 1 220px;min-width:0}
+.roteiro .steps button{padding:5px 12px}
+.bars{display:grid;gap:10px;margin-top:6px}
+.bar-row{display:grid;grid-template-columns:minmax(120px,210px) 1fr auto;gap:12px;align-items:center;font-size:14px}
+.bar{height:12px;border-radius:99px;background:var(--surface2);border:1px solid var(--line);overflow:hidden}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--orange));transition:width .3s}
+.bar-row b{font:600 13px var(--font-mono)}
+.big{font:700 clamp(34px,5vw,52px)/1 var(--font-display);margin:6px 0}
+.flowchips{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:6px}
+.fc{padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--surface2);font-weight:600;font-size:14px}
+.fc small{display:block;font-weight:500;color:var(--muted);font-size:12px}
+.fc.done{background:var(--purple-soft);color:var(--purple-ink);border-color:color-mix(in srgb,var(--purple) 45%,var(--line))}
+.fc.now{background:var(--orange);color:var(--on-orange);border-color:var(--orange)}
+.fc.now small{color:var(--on-orange)}
+.fa{color:var(--muted)}
+.cas{display:grid;gap:8px;margin-top:8px;overflow-x:auto}
+.cas-row{display:grid;grid-template-columns:minmax(130px,200px) 1fr;gap:12px;align-items:center;font-size:14px;min-width:520px}
+.cas-track{position:relative;height:22px;background:repeating-linear-gradient(90deg,var(--surface2) 0 1px,transparent 1px 12.5%);border-radius:6px}
+.cas-bar{position:absolute;top:2px;bottom:2px;border-radius:6px;background:var(--purple-soft);border:1px solid color-mix(in srgb,var(--purple) 50%,var(--line));overflow:hidden}
+.cas-bar i{display:block;height:100%;background:linear-gradient(90deg,var(--purple),var(--orange))}
+.act{display:grid;gap:6px;margin-top:8px}
+.act div{display:flex;gap:10px;align-items:center;flex-wrap:wrap;padding:8px 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+.act span.o{color:var(--muted);font-size:12px;margin-left:auto}
+.act .ok{color:var(--ok-ink)}
+.stage-list{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px;color:var(--muted);font-size:14px}
+.stage-list li::before{content:"○ ";color:var(--orange)}
+.stage-list li.d{color:var(--ink)}
+.stage-list li.d::before{content:"✓ ";color:var(--ok-ink);font-weight:700}
+.diagram{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;margin:12px 0}
+.diagram pre.mermaid{margin:0;display:flex;justify-content:center}
+#fluxo p{margin-top:8px}
+#fluxo .callout{margin-top:16px}
+@media (max-width:760px){.bar-row{grid-template-columns:1fr auto}.bar-row span.nm{grid-column:1/-1}.roteiro-p{text-align:left}}
+.radar-head{display:flex;gap:12px;align-items:start;justify-content:space-between;border-bottom:2px solid #bee0f5;margin-bottom:14px;padding-bottom:8px}.map-banner{display:flex;justify-content:space-between;gap:12px;align-items:center;background:#eef6fd;border:1px solid #cfdfed;padding:16px;border-radius:12px}.map-banner p{margin:0}.map-layout{display:grid;grid-template-columns:minmax(145px,225px) 1fr;gap:16px;margin-top:14px}.map-layout nav{display:grid;gap:5px;align-content:start}.map-layout nav button{text-align:left}.map-field{padding:13px 15px;margin-bottom:8px;border:1px solid #d7e4f0;border-radius:10px;background:white;scroll-margin-top:90px}.map-field p{margin:5px 0}#mapRows button{margin:3px}#mapApprovals{scroll-margin-top:90px}@media(max-width:700px){.map-layout{grid-template-columns:1fr}.map-layout nav{grid-template-columns:1fr 1fr}}body{padding-inline-start:224px}.journey-sidebar{position:fixed;inset:0 auto 0 0;width:224px;z-index:10;padding:22px 12px;overflow:auto;background:#1b0b3d;color:#fff}.journey-sidebar summary{padding:12px 9px;font-weight:750;cursor:pointer}.side-tabs{display:grid;gap:4px;padding:4px 0 4px 12px}.side-tabs .step{display:block;text-align:left;width:100%;border:1px solid transparent;border-radius:8px;padding:9px;color:#f4edff;background:transparent}.side-tabs .step:hover,.side-tabs .step[aria-current]{background:#38235a;color:#fff;border-color:#65458a}.side-tabs .step[data-page="diario"]{padding-left:19px}@media(max-width:760px){body{padding-inline-start:0}.journey-sidebar{position:relative;width:auto;padding:6px 12px}.side-tabs{grid-template-columns:repeat(auto-fit,minmax(135px,1fr))}}
+.map-fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:10px;margin:10px 0}.map-fields label{display:grid;gap:4px}.map-fields input,.map-fields textarea{width:100%}@media print{body:has(#mapDetail:not([hidden])){padding:0}body:has(#mapDetail:not([hidden])) .journey-sidebar,body:has(#mapDetail:not([hidden])) .band,body:has(#mapDetail:not([hidden])) button{display:none!important}.map-field{break-inside:avoid}}
+.map-metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px;margin:0 0 14px}.map-metrics div{padding:12px;border:1px solid #d7e4f0;border-radius:10px;background:#f4f8fd}.map-metrics strong,.map-metrics span{display:block}.map-metrics strong{font-size:23px}.map-dialog-groups>div{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #d7e4f0}#mapAcceptDialog{max-height:85vh;overflow:auto}
+.map-theme{--ink:#f3ebff;--muted:#c3b2d7;--line:#493762;--surface2:#302042;background:#211332;color:#f3ebff;border-color:#493762}.map-theme .radar-head{border-color:#6a4c91}.map-theme :is(.map-controls,.map-banner,.map-field,.card,.callout,details){background:#2d1d40;border-color:#493762;color:#f3ebff}.map-controls{border:1px solid;border-radius:12px;padding:12px;margin-bottom:14px}.map-filterbar{display:flex;align-items:center;flex-wrap:wrap;gap:10px}.map-filterbar input[type=search]{flex:1 1 220px}.map-filterbar label{display:flex;align-items:center;gap:7px}.map-filterbar input[type=checkbox]{accent-color:#77d9ef}.map-filterbar details{margin:0}.map-theme :is(button,select,input,textarea){background:#3c2953;color:#fff;border-color:#675080}.map-theme button.map-accept{background:#ff9c57;color:#29133e;border-color:#ff9c57}.map-theme button:not(:disabled):hover{border-color:#e0baff}.map-theme .map-metrics{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 10px}.map-theme .map-metrics div{display:flex;gap:6px;align-items:center;padding:4px 9px;border:1px solid #675080;border-radius:20px;background:#34234a}.map-theme .map-metrics strong{font-size:inherit}.map-theme table{min-width:735px}.map-theme :is(th,td){border-color:#493762}.map-theme th{background:#35234c;color:#d3c0ed}.map-company-id{display:block;color:#c3b2d7}.map-pill{display:inline-block;padding:3px 9px;border-radius:20px;background:#493365;color:#fff;white-space:nowrap;font-size:12px}.map-pill.cell-smart,.map-services{background:#304c40;color:#adf0c7}.map-pill.cell-agile{background:#334e6e;color:#d5e9ff}.map-pill.cell-outsourcing,.map-wait{background:#573947;color:#ffcd9a}.map-progress{width:65px;height:8px;accent-color:#6dd4a3;vertical-align:middle}@media print{.map-theme{background:white;color:black}.map-theme .map-field{background:white;color:black}}
+</style>
+
+<aside class="journey-sidebar" aria-label="Menu lateral">
+  <details open><summary>Jornada do Cliente</summary>
+    <nav class="side-tabs" aria-label="Módulos da jornada">
+      <button class="step" data-page="carteira" aria-current="page">Carteira</button>
+      <button class="step" data-page="crm">CRM Comercial</button>
+      <button class="step" data-page="onboarding">Onboarding</button>
+      <button class="step" data-page="mapa">Mapa de Inclusão</button>
+      <button class="step" data-page="transicao">Documentos · Transição</button>
+      <button class="step" data-page="acompanhar">Acompanhamento</button>
+      <button class="step" data-page="diario">Diário do Cliente</button>
+      <button class="step" data-page="ti">Especificação</button>
+      <button class="step" data-page="fluxo">Fluxograma</button>
+    </nav>
+  </details>
+</aside>
+<div class="band">
+  <div class="wrap">
+    <header class="top">
+      <div class="brand">
+        <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#f97316"/><path d="M9 21c0-6 4-10 10-10m-10 5c0-3 2-5 5-5" stroke="#1b0b3d" stroke-width="3" stroke-linecap="round" fill="none"/><circle cx="21" cy="21" r="3" fill="#1b0b3d"/></svg>
+        <span>Contplan <small>· Jornada do Cliente</small></span>
+      </div>
+      <span class="demo">Demonstração · dados fictícios</span>
+    </header>
+    <section class="hero">
+      <p class="eyebrow">Proposta para o Radar · Teste da Vanessa</p>
+      <h1>Jornada do <em>Cliente</em></h1>
+      <p>Quem precisa agir, o que precisa fazer e até quando: da contratação ao acompanhamento da adaptação do cliente, em uma carteira que conecta os módulos do Radar.</p>
+    </section>
+
+  </div>
+</div>
+
+<main class="wrap">
+
+<!-- 1 CARTEIRA -->
+<section class="panel" id="carteira">
+  <h2>Carteira de implantações</h2>
+  <p>Mostra quem precisa agir, o que precisa fazer e até quando. A base tem mais de 1.200 empresas, e há meses com mais de 20 entradas ao mesmo tempo que casos de meses anteriores.</p>
+  <div class="roteiro" id="roteiro">
+    <div class="roteiro-h"><div><h3>Roteiro de teste · Empresa Teste Ltda</h3><p>Uma única empresa fictícia, do começo ao fim. Cada item é marcado sozinho quando você faz a ação na tela.</p></div><div class="roteiro-p"><strong id="rotCount">0/8</strong><div class="progress" aria-hidden="true"><i id="rotBar"></i></div></div></div>
+    <ol class="steps" id="rotList"></ol>
+  </div>
+  <div class="stats">
+    <div class="stat"><strong>24</strong>Entradas no mês</div>
+    <div class="stat"><strong>8</strong>Casos de meses anteriores</div>
+    <div class="stat"><strong id="unscheduled"></strong>Boas-vindas a agendar</div>
+  </div>
+  <div class="filters">
+    <label>Buscar por nome, CNPJ ou código <input id="query" type="search" placeholder="Ex.: Jardim do Vale ou IMP-0012"></label>
+    <label>Equipe / responsável <select id="queue"><option value="">Todos</option><option>Operações</option><option>Nicole</option><option>Áreas técnicas</option></select></label>
+    <label>Célula <select id="cellFilter"><option value="">Todas</option><option>Smart</option><option>Agile</option><option>Outsourcing</option></select></label>
+    <label>Prazo <select id="deadlineFilter"><option value="">Todos</option><option>20/11/2026</option><option>23/11/2026</option></select></label>
+    <label>Boas-vindas <select id="meetingFilter"><option value="">Todas</option><option value="no">A agendar</option><option value="yes">Agendada</option></select></label>
+    <label>Etapa atual <select id="stageFilter"><option value="">Todas</option><option>Implantação</option><option>Mapa</option><option>Transição</option><option>Acompanhamento</option></select></label>
+  </div>
+  <p id="results" class="mute" aria-live="polite"></p>
+  <div class="table"><table><thead><tr><th>Empresa</th><th>Célula</th><th>Responsável</th><th>Próxima ação</th><th>Prazo</th><th>Boas-vindas</th><th>Situação por módulo</th><th>Comercial</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="callout">A carteira ordena pelo prazo da próxima ação e inclui os casos de meses anteriores. A situação da implantação, do mapa, da transição e do acompanhamento aparecem separadas. Cada estabelecimento tem seu próprio andamento, com o grupo econômico visível quando aplicável.</p>
+</section>
+
+<!-- 2 CRM -->
+<section class="panel" id="crm" hidden>
+  <h2>CRM Comercial</h2>
+  <p>O Comercial registra a contratação, corrige os dados de origem e encaminha a empresa ao Radar. A equipe de implantação consulta os dados pelo <strong>Cartão do Comercial</strong>, dentro de <strong>Onboarding → Implantações</strong>.</p>
+  <div class="grid">
+    <article class="card"><h3>Quem visualiza e quem atua</h3><p><strong>Visualiza:</strong> Comercial e gestores autorizados.</p><p><strong>Atua:</strong> o Comercial registra a contratação, corrige os dados de origem e encaminha a empresa. A TI confirma quais campos e eventos estão disponíveis.</p></article>
+    <article class="card"><h3>Dados para cadastrar</h3><p>Razão social, CNPJ, matriz e filiais, grupo, endereço, natureza jurídica, tributação, célula, competência, serviços, ERP e contato principal.</p></article>
+    <article class="card"><h3>Dados para iniciar a transição</h3><p>Documentos já recebidos e existência de contador anterior. Quando houver, indicar contato e a última competência sob responsabilidade dele.</p></article>
+    <article class="card"><h3>Retorno que a carteira mostra</h3><p>Empresa recebida, responsável, próxima ação e dados faltantes para cadastro ou transição. Campos faltantes ou inconsistentes ficam destacados, como telefone digitado no campo de e-mail.</p></article>
+  </div>
+  <p class="callout"><strong>Pra TI</strong> · Confirmar quais campos saem do CRM e quais já chegam ao Radar. Definir o acesso a valores e condições contratuais por papel. Operações e Sucesso do Cliente consultam no cartão só os campos necessários às suas atividades.</p>
+</section>
+
+<!-- 3 ONBOARDING -->
+<section class="panel" id="onboarding" hidden>
+  <p class="eyebrow">Onboarding → Implantações</p>
+  <h2 id="companyTitle"></h2>
+  <p id="companyMeta" class="mono"></p>
+  <div class="actions"><button class="primary" id="confirmRadar">Confirmar no Radar</button><button id="openCard">ⓘ Ver Cartão do Comercial</button><button data-jump="mapa">Abrir Mapa de Inclusão</button><button data-jump="transicao">Ver transição de entrada</button></div>
+  <p class="msg" id="confirmMsg" aria-live="polite"></p>
+  <div class="grid">
+    <article class="card"><h3>Introdução da ficha</h3><p>Competência, data âncora, progresso e questionários. Depois do cadastro no Athenas, <strong>Confirmar no Radar</strong> busca o CNPJ no Athenas e cria a implantação conforme o modelo indicado pelo CRM: <strong id="modelName">Padrão</strong>. A empresa aparece no Mapa de Inclusão.</p><p class="mute">Se a consulta falhar, o Radar indica o erro e permite nova tentativa sem duplicar.</p></article>
+    <article class="card"><h3>Reunião de onboarding</h3><p id="meetingText" class="mono"></p><p>Nicole conduz a reunião de boas-vindas e já agenda a primeira revisão para os 30 dias de casa. Cartão, ficha e carteira exibem a mesma data, hora e situação.</p><div class="inline-form"><button id="schedule" class="primary">Agendar</button><button id="reschedule">Remarcar</button><button id="welcomeDone">Registrar reunião realizada</button></div><ul class="hist" id="meetingHist"></ul></article>
+  </div>
+
+  <h3 class="sub">Acessos e treinamento</h3>
+  <p class="mute">Operações treina o cliente e envia o Checklist de Permissões. Quando o cliente devolve, o Radar cria a tarefa de conferência por plataforma (Athenas Online, Agidesk e Portal do Cliente, conforme aplicável).</p>
+  <ol class="steps" id="accessSteps"></ol>
+  <div class="inline-form">
+    <label>Responsável pelo envio de documentos (obrigatório) <input id="docOwner" placeholder="Nome do contato autorizado"></label>
+    <button class="primary" id="advanceAccess">Registrar próxima etapa</button>
+  </div>
+  <p class="msg" id="accessMsg" aria-live="polite"></p>
+
+  <h3 class="sub">Andamento da ficha</h3>
+  <div class="tabs" role="tablist" aria-label="Visões da ficha">
+    <button role="tab" data-ftab="dash" aria-selected="true">Dashboard</button>
+    <button role="tab" data-ftab="fluxo" aria-selected="false">Fluxo</button>
+    <button role="tab" data-ftab="cascata" aria-selected="false">Cascata</button>
+    <button role="tab" data-ftab="etapas" aria-selected="false">Etapas</button>
+    <button role="tab" data-ftab="grupos" aria-selected="false">Grupos</button>
+    <button role="tab" data-ftab="ativ" aria-selected="false">Atividades</button>
+  </div>
+  <div id="fichaView" aria-live="polite"></div>
+  <p class="callout"><strong>Na ficha</strong> · O checklist atual é preservado: consulta por etapa ou data, prazos, observações, anexos e motivo de N/A. Os modelos, a introdução, a competência, a data âncora e os questionários também são reaproveitados.</p>
+</section>
+
+<!-- 4 MAPA -->
+<section class="panel map-theme" id="mapa" hidden>
+  <div class="radar-head"><div><h2>Mapa de Inclusão</h2><p>Entrada de novos clientes e aceite dos setores da célula.</p></div><span class="badge">Demonstração</span></div>
+  <div id="mapIndex">
+    <p class="mute">As empresas aparecem após <strong>Confirmar no Radar</strong>. A liberação depende dos aceites dos setores.</p>
+    <div class="map-controls">
+      <div id="mapStats" class="map-metrics" aria-live="polite"></div>
+      <div class="map-filterbar">
+        <input id="mapSearch" type="search" aria-label="Buscar empresa ou CNPJ" placeholder="Buscar empresa ou CNPJ…">
+        <select id="mapFilter" aria-label="Status das empresas"><option value="">Todas as empresas</option><option>Aguardando</option><option>Liberada</option></select>
+        <label><input id="mapConfirmed" type="checkbox" role="switch" checked> Somente confirmadas no Radar</label>
+        <details><summary>Grupos</summary><p>Contábil, Controladoria, DP, Financeiro, Fiscal, Societário e Sucesso do Cliente. Os responsáveis são definidos por célula.</p></details>
+      </div>
+    </div>
+    <div class="table"><table><thead><tr><th>Empresa</th><th>Célula</th><th>Serviços contratados</th><th>Entrada</th><th>Progresso</th><th>Status</th><th>Ações</th></tr></thead><tbody id="mapRows"></tbody></table></div>
+  </div>
+  <div id="mapDetail" hidden>
+  <div class="actions"><button id="mapBack">← Voltar aos mapas</button><button id="mapAcceptJump">Ver aceites</button><button id="mapExport">Exportar PDF</button><button id="mapDraft">Salvar rascunho</button></div>
+  <div class="map-banner"><div><h3 id="mapCompany"></h3><p id="mapMeta"></p><p id="mapApprovalSummary" class="mute"></p></div><span class="badge" id="mapVersion"></span></div>
+  <div class="map-layout">
+    <nav aria-label="Seções do mapa" id="mapNav"></nav>
+    <div id="mapSections"></div>
+  </div>
+  <details><summary>Histórico de preenchimento</summary><ul id="mapHistory"></ul></details>
+  <details><summary>Mapa enviado aos gestores</summary><p id="mapPublished"></p></details>
+  <div id="mapApprovals" tabindex="-1"><h3 class="sub">Aceites por setor</h3>
+  <div class="table"><table><thead><tr><th>Grupo responsável</th><th>Situação na demonstração</th></tr></thead><tbody id="mapGroups"></tbody></table></div>
+  <div class="filters"><label>Simular encaminhamento <select id="route"><option>Smart</option><option>Filial</option><option>Agile</option><option>Outsourcing</option></select></label>
+  <label id="sallinWrap">Etapa do Sallin <select id="sallinState"><option>Aguardando validação do Sallin</option><option>Em ajuste</option><option>Validado pelo Sallin</option></select></label></div>
+  <p class="callout" id="routeText" aria-live="polite" style="margin-top:0"></p>
+  <div class="pipeline" id="mapPipe"></div>
+  <div class="actions"><button id="acceptAreas">Registrar aceites dos gestores e supervisores</button><button class="primary" id="publishMap">Publicar versão aprovada</button></div>
+  <p class="msg" id="mapMsg" aria-live="polite"></p>
+  <div class="grid">
+    <article class="card"><h3>Revisão e aceites</h3><p>Operações prepara o mapa. Gestores e supervisores responsáveis consultam a versão em revisão, registram considerações e dão os aceites. O aceite das áreas vale para a rota direta e para a rota do Sallin. Havendo ajustes, Operações recebe o apontamento, e a versão corrigida segue a regra de reaprovação definida pela TI.</p></article>
+    <article class="card"><h3>Disponibilização</h3><p>Após os aceites, a versão aprovada fica disponível a todos os colaboradores. O Radar envia a notificação <strong>Chegada de empresa nova</strong> e a registra, para não repetir o disparo em reprocessamentos.</p></article>
+  </div>
+  </div></div>
+</section>
+
+<!-- 5 TRANSIÇÃO -->
+<section class="panel" id="transicao" hidden>
+  <div class="radar-head"><div><p class="eyebrow">Documentos → Transição</p><h2>Processos de entrada</h2></div><span class="badge">Tipo · Entrada</span></div>
+  <p>Operações solicita os documentos ao escritório anterior e as áreas conferem o material para assumir a empresa. A contabilidade anterior usa o canal de entrega autorizado para aquele processo.</p>
+  <div class="filters"><label>Há contador anterior? <select id="previous"><option value="yes">Sim</option><option value="no">Não</option></select></label></div>
+  <p id="transitionText" class="callout" aria-live="polite" style="margin-top:0;margin-bottom:14px"></p>
+  <div class="table" id="docWrap"><table id="docTable"><thead><tr><th>Área</th><th>Item</th><th>Situação</th><th>Ação</th></tr></thead><tbody id="docBody"></tbody></table></div>
+  <p id="docTotals" class="mute tight"></p>
+  <p class="callout">Registre o recebimento de um documento e veja a pendência mudar aqui, na ficha e na carteira. A ficha da implantação mostra o link para o processo, os documentos recebidos e pendentes por setor e a próxima ação. Sem contador anterior, o caso fica como <strong>N/A</strong> no cartão e no checklist, pelo mesmo critério.</p>
+</section>
+
+<!-- 6 ACOMPANHAMENTO -->
+<section class="panel" id="acompanhar" hidden>
+  <h2>Acompanhamento</h2>
+  <p>Começa depois que a implantação e o cadastro nas plataformas terminam. Costuma durar 90 dias e pode ser estendido conforme a adaptação. O caso passa para esta carteira com histórico, pendências, agendamentos e links.</p>
+  <p class="msg" id="inFollow" aria-live="polite" style="margin-bottom:14px"></p>
+  <div class="grid">
+    <article class="card"><h3>Três revisões com as áreas</h3>
+      <p id="firstReview" class="mono"></p>
+      <details open><summary>1ª revisão · após 30 dias</summary><p>Agendada pela Nicole nas boas-vindas e visível antes de o acompanhamento começar. Cada setor registra documentos recebidos, facilidade de acesso, dificuldades no processamento ou nas plataformas e a próxima ação.</p></details>
+      <details><summary>2ª revisão · conforme agendamento</summary><p>Revisar o novo mês, a evolução das tratativas e os pontos que ainda exigem ação.</p></details>
+      <details><summary>3ª revisão · conforme agendamento</summary><p>Reunir os retornos das áreas e decidir se a adaptação permite encerrar ou se é preciso estender o acompanhamento.</p></details>
+    </article>
+    <article class="card"><h3>Adaptação às plataformas</h3><p>Registrar a avaliação do cliente e da equipe sobre uso, envio de documentos pelo Portal, necessidade de ajuda e treinamentos adicionais.</p><p>Nicole acompanha o cliente. Operações fala diretamente com ele para corrigir ou orientar e registra a solução, que fica visível para a Nicole.</p><button class="primary" data-jump="diario">Abrir Diário do Cliente</button></article>
+  </div>
+  <h3 class="sub">Decisão após as três revisões</h3>
+  <div class="inline-form">
+    <label>Decisão <select id="decision"><option value="end">Encerrar o acompanhamento</option><option value="ext">Estender o acompanhamento</option></select></label>
+    <label class="extra" hidden>Motivo da extensão <input id="extReason" placeholder="Ex.: dificuldade no envio pelo Portal"></label>
+    <label class="extra" hidden>Responsável <select id="extOwner"><option>Nicole</option><option>Operações</option></select></label>
+    <label class="extra" hidden>Próxima revisão <input id="extNext" placeholder="dd/mm/aaaa"></label>
+    <button class="primary" id="saveDecision">Registrar decisão</button>
+  </div>
+  <p class="msg" id="decisionMsg" aria-live="polite"></p>
+</section>
+
+<section class="panel" id="diario" hidden>
+  <p class="eyebrow">Acompanhamento → Diário do Cliente</p>
+  <div class="radar-head"><h2>Diário do Cliente</h2><span class="badge">Filtrado por cliente</span></div>
+  <p>Histórico dos contatos e tratativas dos novos clientes e dos clientes antigos com gargalos ou pontos de atenção. Fica disponível na ficha também depois do encerramento do acompanhamento.</p>
+  <div class="grid">
+    <article class="card"><h3>Registro</h3><p>Reuniões, ligações, mensagens, reclamações e evidências, vinculados ao cliente e, quando aplicável, à revisão ou à tratativa. Guarda data, canal, setores, descrição e anexos, com acompanhamento em Lista ou Kanban.</p></article>
+    <article class="card"><h3>Análise</h3><p>Quantidade de registros por mês, cliente ou grupo. O filtro por clientes sem contato ajuda a priorizar o próximo acompanhamento.</p></article>
+  </div>
+  <h3 class="sub">Registrar no Diário · <span id="diaryCompany"></span></h3>
+  <div class="inline-form">
+    <label>Tipo <select id="diaryType"><option>Reclamação</option><option>Reunião</option><option>Ligação</option><option>Mensagem</option><option>Evidência</option></select></label>
+    <label>Descrição <input id="diaryText" placeholder="Ex.: dificuldade de envio pelo Portal" style="min-width:280px"></label>
+    <button class="primary" id="diaryAdd">Registrar e encaminhar a Operações</button>
+  </div>
+  <p class="msg" id="diaryMsg" aria-live="polite"></p>
+  <ul class="hist" id="diaryList"></ul>
+  <p class="callout">Exemplo · Nicole registra uma dificuldade de envio pelo Portal → a tratativa é atribuída a Operações → Operações fala com o cliente, resolve ou orienta e registra o retorno → Nicole consulta a solução no próximo contato.</p>
+  <div class="actions"><button data-jump="acompanhar">Voltar ao Acompanhamento</button></div>
+</section>
+
+<!-- 7 ESPECIFICAÇÃO TI -->
+<section class="panel" id="ti" hidden>
+  <p class="eyebrow">Para avaliação e homologação</p>
+  <h2>Especificação para a TI</h2>
+  <p>O Radar já tem os módulos que sustentam a jornada. A proposta é conectar os registros e dar à equipe uma carteira que mostre quem precisa agir, o que fazer e até quando.</p>
+  <div class="tabs" role="tablist" aria-label="Seções da especificação">
+    <button role="tab" data-tab="perm" aria-selected="true">Permissões</button>
+    <button role="tab" data-tab="acoes" aria-selected="false">Ações e retornos</button>
+    <button role="tab" data-tab="dados" aria-selected="false">Dados</button>
+    <button role="tab" data-tab="decisoes" aria-selected="false">Pontos de decisão</button>
+    <button role="tab" data-tab="aceite" aria-selected="false">Critérios de aceite</button>
+  </div>
+
+  <div class="tabpanel" id="tab-perm">
+    <div class="table"><table><thead><tr><th>Módulo</th><th>Quem visualiza</th><th>Quem atua</th></tr></thead><tbody>
+      <tr><td class="wrap-t"><strong>CRM Comercial</strong></td><td class="wrap-t">Comercial e gestores autorizados</td><td class="wrap-t">Comercial registra a contratação, corrige os dados de origem e encaminha a empresa. Confirmar com a TI quais campos e eventos estão disponíveis.</td></tr>
+      <tr><td class="wrap-t"><strong>Onboarding → Implantações</strong></td><td class="wrap-t">Operações, Sucesso do Cliente, gestores e áreas técnicas conforme a atividade</td><td class="wrap-t">Operações executa o Backoffice. Nicole conduz as boas-vindas e o follow-up. Cada área atualiza suas tarefas técnicas.</td></tr>
+      <tr><td class="wrap-t"><strong>Cartão do Comercial</strong></td><td class="wrap-t">Operações e Sucesso do Cliente, conforme os campos necessários</td><td class="wrap-t">Operações confere dados para cadastro e transição. Correções no dado de origem voltam ao Comercial. Definir acesso a valores e condições contratuais por papel.</td></tr>
+      <tr><td class="wrap-t"><strong>Mapa de Inclusão</strong></td><td class="wrap-t">Em revisão: Operações e gestores ou supervisores responsáveis. Sallin recebe o pacote quando aplicável. Após aprovação, todos os colaboradores consultam a versão publicada.</td><td class="wrap-t">Operações prepara o mapa. Sallin valida o pacote de Agile e Outsourcing. Gestores e supervisores registram considerações e aceites.</td></tr>
+      <tr><td class="wrap-t"><strong>Documentos → Transição → Entrada</strong></td><td class="wrap-t">Operações, áreas técnicas envolvidas e Sucesso do Cliente, para acompanhar o andamento</td><td class="wrap-t">Operações solicita e acompanha a entrega. Cada área confere seus documentos. A contabilidade anterior usa o canal de entrega autorizado para aquele processo.</td></tr>
+      <tr><td class="wrap-t"><strong>Acompanhamento → Diário do Cliente</strong></td><td class="wrap-t">Sucesso do Cliente, Operações, gestores e áreas envolvidas, conforme papel</td><td class="wrap-t">Nicole acompanha e agenda revisões. Áreas registram seus retornos. Operações trata dificuldades diretamente com o cliente e registra a solução.</td></tr>
+    </tbody></table></div>
+    <p class="callout">Aplicar permissões de leitura, escrita e aprovação também no servidor. Restringir observações internas, documentos e anexos conforme o papel e a empresa.</p>
+  </div>
+
+  <div class="tabpanel" id="tab-acoes" hidden>
+    <div class="table"><table><thead><tr><th>Ação de origem</th><th>Destino</th><th>Retorno que a carteira precisa mostrar</th></tr></thead><tbody>
+      <tr><td class="wrap-t">Comercial encaminha empresa contratada</td><td class="wrap-t">CRM Comercial → Onboarding → Implantações → Cartão do Comercial</td><td class="wrap-t">Empresa recebida, responsável, próxima ação e dados faltantes para cadastro ou transição.</td></tr>
+      <tr><td class="wrap-t">Operações cadastra no Athenas e usa <strong>Confirmar no Radar</strong></td><td class="wrap-t">O Radar busca o CNPJ no Athenas e cria a implantação conforme o modelo indicado pelo CRM, Padrão ou Operação Outsourcing. A empresa aparece no Mapa de Inclusão.</td><td class="wrap-t">Confirmação por estabelecimento e links para ficha e mapa. Se a consulta falhar, indicar erro e permitir nova tentativa sem duplicar.</td></tr>
+      <tr><td class="wrap-t">Nicole agenda ou remarca a <strong>reunião de boas-vindas</strong></td><td class="wrap-t">Agendamento existente da ficha, no bloco <strong>Reunião de onboarding</strong></td><td class="wrap-t">Cartão, ficha e carteira exibem a mesma data, hora e situação. Se faltar data, mostrar <strong>A agendar</strong> e atribuir a ação de contatar o cliente. Registrar remarcações no histórico.</td></tr>
+      <tr><td class="wrap-t">Operações identifica contador anterior</td><td class="wrap-t">Documentos → Transição → Entrada → processo da empresa</td><td class="wrap-t">Link para o processo, documentos recebidos e pendentes por setor e próxima cobrança ou conferência. Sem contador anterior, exibir <strong>Não se aplica</strong>.</td></tr>
+      <tr><td class="wrap-t">Operações prepara o mapa para seguir</td><td class="wrap-t">Smart e filiais seguem direto na triagem inicial. Agile e Outsourcing enviam <strong>documentos e mapa ao Sallin</strong>.</td><td class="wrap-t">Na rota do Sallin, mostrar <strong>Aguardando validação do Sallin</strong> ou <strong>Em ajuste</strong>, com responsável e versão. Após validação, encaminhar ao aceite dos gestores e supervisores. O aceite das áreas também se aplica à rota direta.</td></tr>
+      <tr><td class="wrap-t">Gestores e supervisores registram considerações e aceites</td><td class="wrap-t">Mapa de Inclusão → revisão da versão enviada aos gestores</td><td class="wrap-t">Exibir versão, grupos pendentes e retornos. Se houver ajustes, Operações recebe o apontamento e a versão corrigida segue a regra de reaprovação definida pela TI.</td></tr>
+      <tr><td class="wrap-t">Versão aprovada é disponibilizada</td><td class="wrap-t">Mapa publicado → consulta para todos os colaboradores → notificação <strong>Chegada de empresa nova</strong></td><td class="wrap-t">Mostrar versão, data e link publicado. A notificação sai após a disponibilização e é registrada para evitar disparos duplicados em reprocessamentos.</td></tr>
+      <tr><td class="wrap-t">Operações realiza treinamento</td><td class="wrap-t">Checklist de Implantação → registro do treinamento e link do Checklist de Permissões</td><td class="wrap-t">Treinamento realizado e formulário aguardando retorno, com materiais e gravação quando disponíveis.</td></tr>
+      <tr><td class="wrap-t">Cliente devolve o Checklist de Permissões</td><td class="wrap-t">Radar → fila de Operações → Athenas Online, Agidesk e Portal do Cliente, conforme aplicável</td><td class="wrap-t">Tarefa para conferir usuários e permissões por plataforma. Identificar obrigatoriamente o responsável pelo envio de documentos. O link do checklist é vinculado à empresa e ao contato autorizado.</td></tr>
+      <tr><td class="wrap-t">Operações confirma criação dos acessos</td><td class="wrap-t">Atualiza a ficha e envia orientações de acesso ao contato autorizado pelo canal oficial</td><td class="wrap-t">Estados distintos para <strong>Acessos criados</strong> e <strong>Orientações enviadas</strong>. Registrar data e canal. Usar o mecanismo oficial de primeiro acesso de cada plataforma.</td></tr>
+      <tr><td class="wrap-t">Nicole agenda a primeira revisão nas boas-vindas</td><td class="wrap-t">Ficha de Implantação → agenda da carteira de Acompanhamento</td><td class="wrap-t">A primeira revisão já fica visível antes de iniciar o acompanhamento. A referência é após 30 dias da empresa na Contplan.</td></tr>
+      <tr><td class="wrap-t">Implantação e cadastro nas plataformas concluídos</td><td class="wrap-t">Ficha → carteira de Acompanhamento</td><td class="wrap-t">Transferir o caso para Acompanhamento com histórico, pendências, agendamentos e links existentes.</td></tr>
+      <tr><td class="wrap-t">Área apresenta seu retorno em uma revisão</td><td class="wrap-t">Acompanhamento → revisão vinculada ao cliente e ao mês processado</td><td class="wrap-t">Registrar por setor documentos recebidos, facilidade de acesso, dificuldades no processamento ou nas plataformas e próxima ação.</td></tr>
+      <tr><td class="wrap-t">Nicole ou Operações identifica dificuldade</td><td class="wrap-t">Registro no Diário do Cliente e atribuição da tratativa a Operações</td><td class="wrap-t">Operações fala diretamente com o cliente, resolve ou orienta, registra o retorno e deixa a solução visível para a Nicole.</td></tr>
+      <tr><td class="wrap-t">Três revisões realizadas</td><td class="wrap-t">Acompanhamento → avaliação de adaptação e decisão de encerramento</td><td class="wrap-t">Registrar avaliação do cliente e da equipe sobre uso, envio de documentos no Portal, necessidade de ajuda e treinamentos adicionais. O acompanhamento costuma durar 90 dias. Em caso de extensão, registrar motivo, responsável e próxima revisão.</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-dados" hidden>
+    <details open><summary>Cartão do Comercial</summary><p>Razão social, CNPJ, matriz e filiais, grupo, endereço, natureza jurídica, tributação, célula, competência, serviços, ERP, contato principal, documentos já recebidos e existência de contador anterior. Se houver contador anterior, indicar contato e última competência sob responsabilidade dele. A reunião de boas-vindas é exibida a partir da ficha. Destacar campos faltantes ou inconsistentes, como telefone no campo de e-mail.</p></details>
+    <details><summary>Ficha de Implantação</summary><p>Reaproveitar modelos, introdução, competência, data âncora, questionários e checklist atual. O modelo Outsourcing tem Pré-Onboarding. O checklist inclui Backoffice, Boas-Vindas, Implantação CS, DP, Fiscal, Contábil e Fechamento. Preservar consulta por etapa ou data, prazos, observações, anexos e motivo de N/A. Revisar a atribuição do Backoffice, que hoje aparece como CS em parte do Radar.</p></details>
+    <details><summary>Mapa de Inclusão</summary><p>Reaproveitar Cadastro, Contatos do Cliente, Tributação, Filiais, Informações do Cliente, Certidões e Situação Fiscal, Observações e Questionário. Manter origem dos dados, histórico, PDF, versão e aceites vinculados à versão. Quando uma observação exigir providência, preservar o caminho para chamado no Suporte vinculado ao cliente.</p></details>
+    <details><summary>Transição de entrada</summary><p>Exibir status e totais por setor, com referência ao processo. Incluir último balanço ou balancete fechado e demais itens aplicáveis. Usar o mesmo critério de N/A no cartão e no checklist quando a empresa não tiver contador anterior.</p></details>
+    <details><summary>Diário do Cliente</summary><p>Reaproveitar Registro e Análise para reuniões, ligações, mensagens, reclamações e evidências. Vincular o registro ao cliente e, quando aplicável, à revisão ou tratativa. Manter o Diário disponível na ficha também para clientes antigos e após o encerramento do acompanhamento.</p></details>
+  </div>
+
+  <div class="tabpanel" id="tab-decisoes" hidden>
+    <ol class="dec">
+      <li><div><b>Carteira e atalhos no Radar</b><span>Busca na base autorizada por nome, CNPJ ou código. Filtros de equipe, responsável, célula, prazo, status da reunião e etapa. Ordenar pela próxima ação e incluir casos de meses anteriores. Separar a situação da implantação, a do mapa, a da transição e a do acompanhamento.</span></div></li>
+      <li><div><b>Vínculos entre módulos</b><span>Usar identificadores do CRM, do estabelecimento e da implantação. Manter histórico de alterações e registrar falhas de integração. Na ausência de integração confirmada, oferecer link e registro manual com identificação de quem confirmou a ação.</span></div></li>
+      <li><div><b>Agenda de acompanhamento</b><span>Três revisões, a primeira após 30 dias e as demais conforme agendamento. Confirmar a data-base no Radar, como aproveitar as tarefas de revisão existentes e quais critérios habilitam o encerramento ou a extensão.</span></div></li>
+      <li><div><b>Regras de implantação</b><span>Confirmar a contagem, em dias úteis ou corridos, do prazo de até dois dias para cadastros e mapa. Validar o roteamento quando a filial também estiver em uma célula Agile ou Outsourcing e quais grupos devem dar aceite por célula.</span></div></li>
+      <li><div><b>Integrações e acesso</b><span>Confirmar os campos do CRM, interfaces de Athenas e plataformas, regras de notificação, acesso a informações financeiras, escopo da revisão de mapas e ambiente de homologação.</span></div></li>
+    </ol>
+  </div>
+
+  <div class="tabpanel" id="tab-aceite" hidden>
+    <p class="mute">Lista para a homologação. Marque conforme cada critério for validado. A marcação vale só nesta tela.</p>
+    <div class="progress" aria-hidden="true"><i id="accBar"></i></div>
+    <p id="accCount" class="mute" aria-live="polite"></p>
+    <div class="check" id="accList"></div>
+  </div>
+</section>
+
+
+<!-- FLUXOGRAMA -->
+<section class="panel" id="fluxo" hidden>
+  <p class="eyebrow">Roteiro da demonstração</p>
+  <h2>Fluxograma da Jornada do Cliente</h2>
+  <p>O objetivo é a Vanessa testar o painel com a mesma empresa fictícia do começo ao fim. Ela reconhece os módulos que já usa no Radar, vê como uma ação atualiza a próxima etapa e, depois de validar a proposta, pede à TI a construção do painel.</p>
+
+  <h3 class="sub">1. Do Comercial à implantação</h3>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["CRM Comercial · acesso bloqueado na demonstração"] --> B["Comercial preenche o cartão e anexa os documentos iniciais"]
+    B --> C["Empresa teste aparece em Onboarding → Implantações"]
+    C --> D["Vanessa abre o Cartão do Comercial pelo ícone ⓘ"]
+    D --> E{"Dados suficientes para cadastrar?"}
+    E -- "Não" --> F["Operações indica o que falta e solicita correção ao Comercial"]
+    F --> D
+    E -- "Sim" --> G["Operações cadastra a empresa no Athenas"]
+    G --> H["Confirmar no Radar cria a ficha pelo modelo indicado pelo CRM"]
+    H --> I["Acompanhar checklist, responsáveis, prazos e próximas ações"]</pre></div>
+  <p>Na carteira, a Vanessa vê as <strong>entradas do mês e os casos de meses anteriores</strong>. O teste é abrir a empresa pelo nome, consultar o cartão pelo ⓘ e verificar como o andamento aparece em <strong>Dashboard, Fluxo e Cascata</strong>. As abas <strong>Etapas, Grupos e Atividades</strong> mostram de onde vêm as tarefas do checklist.</p>
+  <div class="actions"><button data-jump="carteira">Testar na Carteira</button><button data-jump="onboarding">Abrir a ficha</button></div>
+
+  <h3 class="sub">2. Boas-vindas e preparação das plataformas</h3>
+  <p>O agendamento da Nicole pode avançar enquanto Operações cuida do Backoffice. As duas frentes ficam ligadas à mesma ficha.</p>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Ficha da empresa teste"] --> B{"Boas-vindas já agendadas?"}
+    B -- "Não" --> C["Nicole contata o cliente e marca a reunião"]
+    B -- "Sim" --> D["Carteira, cartão e ficha mostram a mesma data e hora"]
+    C --> D
+    D --> E["Áreas preparam suas perguntas e Nicole conduz as boas-vindas"]
+    E --> F["Registrar combinados e agendar a primeira revisão para os 30 dias"]
+    F --> G["Registrar envio de ata, gravação e contatos após a reunião"]
+
+    A --> H["Operações executa o Backoffice e prepara as plataformas"]
+    H --> I["Realizar treinamento e enviar Checklist de Permissões"]
+    I --> J["Cliente indica usuários, permissões e responsável pelos documentos"]
+    J --> K["Operações confere, cria e envia os acessos aplicáveis"]</pre></div>
+  <p>O checklist também acompanha as atividades de <strong>CS, DP, Fiscal e Contábil</strong>, além do <strong>Fechamento</strong>. No modelo <strong>Outsourcing</strong>, existe ainda o <strong>Pré-Onboarding</strong> do Comercial.</p>
+
+  <h3 class="sub">3. Mapa de Inclusão e Transição Contábil</h3>
+  <p>São dois módulos vinculados à empresa teste. O <strong>Mapa de Inclusão</strong> tem uma rota de validação conforme o caso. A <strong>Transição de Entrada</strong> é aberta quando a empresa vem de outra contabilidade.</p>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Operações prepara o Mapa de Inclusão"] --> B{"Qual é a rota?"}
+    B -- "Smart ou filial" --> C["Aprovação imediata na triagem"]
+    B -- "Agile ou Outsourcing" --> D["Enviar documentos e mapa ao Sallin para validação"]
+    D -- "Ajustes solicitados" --> A
+    C --> E["Gestores e supervisores revisam e registram os aceites"]
+    D -- "Validado" --> E
+    E -- "Considerações com ajuste" --> A
+    E -- "Aprovado" --> F["Versão aprovada fica disponível a todos os colaboradores"]
+    F --> G["Radar notifica a chegada da empresa nova"]</pre></div>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A{"Tem contador anterior?"}
+    A -- "Não" --> B["Transição marcada como Não se aplica"]
+    A -- "Sim" --> C["Operações abre Documentos → Transição → Entrada"]
+    C --> D["Solicitar documentos e informações à contabilidade anterior"]
+    D --> E["Registrar recebimentos e pendências por setor"]
+    E --> F["Áreas conferem o material e apontam o que falta"]
+    F -- "Faltam itens ou esclarecimentos" --> D
+    F -- "Material conferido" --> G["Atualizar o andamento na ficha e na carteira"]</pre></div>
+  <p>Na demonstração, a Vanessa pode testar o recebimento de um documento, como o <strong>último balanço ou balancete fechado</strong>, e ver a pendência atualizar na ficha. No mapa, ela pode acompanhar o que muda entre <strong>em revisão</strong>, <strong>aprovado</strong> e <strong>disponível aos colaboradores</strong>.</p>
+  <div class="actions"><button data-jump="mapa">Testar o Mapa</button><button data-jump="transicao">Testar a Transição</button></div>
+
+  <h3 class="sub">4. Acompanhamento e Diário do Cliente</h3>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Implantação concluída e cliente cadastrado nas plataformas"] --> B["Empresa teste aparece em Acompanhamento"]
+    B --> C["Primeira revisão aos 30 dias já aparece agendada"]
+    C --> D["Realizar três revisões e registrar o retorno de cada setor"]
+    D --> E["Avaliar processamento, documentos, acessos e adaptação"]
+    E --> F{"Cliente precisa de apoio?"}
+    F -- "Sim" --> G["Registrar no Diário do Cliente e encaminhar a Operações"]
+    G --> H["Operações trata com o cliente e registra o retorno para Nicole"]
+    H --> I{"Acompanhamento pode ser encerrado?"}
+    F -- "Tudo certo" --> I
+    I -- "Sim" --> J["Encerrar o acompanhamento e manter o histórico"]
+    I -- "Ainda precisa de apoio" --> K["Registrar motivo da extensão e próxima ação"]
+    K --> E</pre></div>
+  <p>O acompanhamento costuma durar <strong>90 dias</strong>. Nas revisões, cada setor relata como foi o mês de processamento, e a equipe avalia com o cliente se ele consegue usar as plataformas e enviar documentos ou se precisa de mais auxílio e treinamento. O <strong>Diário do Cliente</strong> continua disponível após o encerramento e também pode ser usado para registrar pontos de atenção de clientes antigos.</p>
+  <p class="callout"><strong>O que a Vanessa precisa conseguir verificar ao clicar:</strong> agendou as boas-vindas, a data aparece na ficha, no cartão e na carteira. Registrou um documento, a pendência da transição muda. Concluiu a implantação e os acessos, a empresa aparece no Acompanhamento com a primeira revisão já marcada. <strong>Essas ligações entre as telas são o que ela vai levar pra TI construir.</strong></p>
+  <div class="actions"><button data-jump="acompanhar">Testar o Acompanhamento</button><button data-jump="diario">Abrir o Diário</button></div>
+</section>
+
+<footer>O HTML simula a proposta. Os dados e as ações são fictícios e não enviam informações ao Radar. A TI valida permissões, integrações e regras antes da implementação. Reúne o fluxo observado no Radar e os ajustes operacionais validados.</footer>
+</main>
+<dialog class="map-theme" id="mapAcceptDialog" aria-labelledby="mapAcceptTitle">
+  <h2 id="mapAcceptTitle">Aceites do Mapa de Inclusão</h2>
+  <p id="mapAcceptCompany"></p>
+  <div class="map-dialog-groups" id="mapAcceptList"></div>
+  <div class="actions"><button class="primary" id="mapOpenFromDialog">Abrir mapa de inclusão completo</button>
+  <form method="dialog"><button>Fechar</button></form></div>
+</dialog>
+
+
+<dialog id="commercial">
+  <h2>Cartão do Comercial</h2>
+  <p id="cardCompany"></p>
+  <dl class="fieldlist" id="cardFields"></dl>
+  <p><strong>Para cadastro</strong> · razão social, CNPJ, matriz e filiais, grupo, endereço, natureza jurídica, tributação, célula, competência, serviços, ERP e contato principal.</p>
+  <p><strong>Para transição</strong> · existência de contador anterior, contato, última competência e documentos recebidos ou pendentes.</p>
+  <p id="cardMeeting"></p>
+  <div id="issueBox" hidden><p class="msg" id="issueMsg"></p><div class="inline-form"><button type="button" class="primary" id="askFix">Solicitar correção ao Comercial</button><button type="button" id="simFix">Simular correção do Comercial</button></div></div>
+  <form method="dialog"><button class="primary">Fechar</button></form>
+</dialog>
+
+<script>
+const get=id=>document.getElementById(id);
+const names=['Jardim do Vale','Horizonte Serviços','Vila Nova Comércio','Serra Azul','Cedro Logística','Pátio Criativo','Rio Claro','Estação Norte'];
+const cells=['Smart','Agile','Outsourcing'];
+const owners=['Operações','Nicole','Áreas técnicas'];
+const SALLIN=['Aguardando validação do Sallin','Em ajuste','Validado pelo Sallin'];
+const ACC=[
+ {t:'Treinamento realizado',d:'Operações treina o cliente e envia o link do Checklist de Permissões, vinculado à empresa e ao contato autorizado.'},
+ {t:'Checklist de Permissões devolvido',d:'O Radar cria a tarefa na fila de Operações. O responsável pelo envio de documentos é obrigatório.'},
+ {t:'Acessos criados',d:'Operações confere usuários e permissões no Athenas Online, Agidesk e Portal do Cliente, conforme aplicável.'},
+ {t:'Orientações enviadas',d:'Orientações de acesso ao contato autorizado, pelo canal oficial, com o mecanismo de primeiro acesso de cada plataforma.'}
+];
+const DOCS=[['Contábil','Último balanço ou balancete fechado'],['Fiscal','Documentos e informações fiscais'],['DP','Última folha e fichas de registro'],['Societário','Documentos cadastrais e acessos aplicáveis']];
+const today=()=>new Date().toLocaleDateString('pt-BR');
+
+const companies=Array.from({length:32},(_,i)=>{
+ const cell=cells[i%3], direct=cell==='Smart';
+ const done0=i%4===3, prior=i%4!==0;
+ const t=['Pendente','Em conferência','Concluída'][i%3];
+ const c={idx:i,code:'IMP-'+String(i+1).padStart(4,'0'),
+  name:names[i%8]+(i<8?'':i<16?' II':i<24?' III':' IV'),cnpj:'00.000.'+String(i+1).padStart(3,'0')+'/0001-00',
+  group:i===0||i===8?'Grupo Jardim do Vale':'',cell,owner:owners[i%3],
+  date:i%4===1?'':'26/11/2026 às 10h',prior,deadline:i<24?'23/11/2026':'20/11/2026',
+  confirmed:i%5!==4,failOnce:i%7===6,
+  acc:done0?4:i%5>3?3:i%5, accLog:[],docOwner:i%5>=2?'Contato autorizado':'',
+  welcomeDone:i%2===0&&i%4!==1, route:cell, cardIssue:'', cardOpened:false,diary:[],decisionSaved:false,
+  map:{sallin:done0?SALLIN[2]:SALLIN[i%3],accept:done0||i%4===2,pub:done0,version:1,notified:done0}
+ };
+ if(direct) c.map.sallin=SALLIN[2];
+ c.docs=DOCS.map((d,k)=>({area:d[0],item:d[1],st:t==='Concluída'||done0?'Conferido':t==='Em conferência'&&k===2?'Recebido':'Pendente'}));
+ c.hist=c.date?['Agendada: '+c.date]:[];
+ for(let k=0;k<c.acc;k++) c.accLog.push('registro anterior');
+ return c;
+});
+/* empresa de teste da demonstração: começa do zero */
+Object.assign(companies[0],{name:'Empresa Teste Ltda',cnpj:'12.345.678/0001-90',code:'IMP-TESTE',group:'',cell:'Agile',route:'Agile',owner:'Operações',
+ date:'',prior:true,confirmed:false,failOnce:false,acc:0,accLog:[],docOwner:'',welcomeDone:false,hist:[],cardIssue:'open',deadline:'23/11/2026',
+ map:{sallin:SALLIN[0],accept:false,pub:false,version:1,notified:false}});
+companies[0].docs.forEach(d=>d.st='Pendente');
+const TEST=companies[0];
+let selected=TEST;
+
+const pages=['carteira','crm','onboarding','mapa','transicao','acompanhar','diario','ti','fluxo'];
+function go(id,push){
+ if(!pages.includes(id)) id='carteira';
+ document.querySelectorAll('main > .panel').forEach(panel=>panel.hidden=panel.id!==id);
+ document.querySelectorAll('[data-page]').forEach(button=>{
+  if(button.dataset.page===id) button.setAttribute('aria-current','page');
+  else button.removeAttribute('aria-current');
+ });
+ if(id==='mapa') showMapDetail(false);
+ if(push!==false){try{if(location.hash!=='#'+id) location.hash=id}catch(e){}}
+}
+/* ---- estado derivado ---- */
+const implDone=c=>c.acc>=4&&Boolean(c.date);
+const transOf=c=>{
+ if(!c.prior) return 'Não se aplica';
+ if(c.docs.every(d=>d.st==='Conferido')) return 'Concluída';
+ if(c.docs.some(d=>d.st!=='Pendente')) return 'Em conferência';
+ return 'Pendente';
+};
+const resp=c=>c.date?c.owner:'Nicole';
+const isDirect=c=>['Smart','Filial'].includes(c.route);
+function meeting(c){return c.date||'A agendar'}
+function mapLabel(c){
+ const m=c.map;
+ if(m.pub) return 'Publicado v'+m.version;
+ if(!isDirect(c)&&m.sallin!==SALLIN[2]) return m.sallin;
+ return m.accept?'Aprovado, a publicar':'Aguardando aceites';
+}
+const acompLabel=c=>implDone(c)?'1ª revisão agendada':'Não iniciado';
+function stage(c){
+ if(implDone(c)) return 'Acompanhamento';
+ if(!c.map.pub) return 'Mapa';
+ if(c.prior&&transOf(c)!=='Concluída') return 'Transição';
+ return 'Implantação';
+}
+function action(c){
+ if(!c.date) return 'Contatar cliente para marcar as boas-vindas';
+ if(!c.confirmed) return 'Confirmar no Radar';
+ const s=stage(c);
+ if(s==='Mapa') return !isDirect(c)&&c.map.sallin!==SALLIN[2]?'Acompanhar validação do Sallin':'Conferir mapa e aceites';
+ if(s==='Transição') return 'Conferir documentos da transição';
+ if(s==='Acompanhamento') return 'Preparar a 1ª revisão';
+ return c.owner==='Nicole'?'Confirmar boas-vindas':'Conferir cadastro e acessos';
+}
+function dotFor(v){
+ if(v==='Concluída'||v.startsWith('Publicado')) return 'ok';
+ if(v==='Não se aplica'||v==='Não iniciado') return 'na';
+ if(v==='Em ajuste'||v==='Pendente'||v==='Aguardando validação do Sallin') return 'wait';
+ return 'run';
+}
+function sit(c){
+ const dl=document.createElement('dl');dl.className='sit';
+ const impl=implDone(c)?'Concluída':(c.confirmed?'Em andamento':'Não confirmada');
+ const rows=[['Implantação',impl,impl==='Concluída'?'ok':impl==='Não confirmada'?'wait':'run'],['Mapa',mapLabel(c),dotFor(mapLabel(c))],['Transição',transOf(c),dotFor(transOf(c))],['Acompanhamento',acompLabel(c),dotFor(acompLabel(c))]];
+ rows.forEach(([k,v,d])=>{
+  const dt=document.createElement('dt');dt.textContent=k;
+  const dd=document.createElement('dd');
+  const s=document.createElement('span');s.className='dot '+d;
+  dd.append(s,document.createTextNode(v));dl.append(dt,dd);
+ });
+ return dl;
+}
+function badge(text,cls){const s=document.createElement('span');s.className='badge '+cls;s.textContent=text;return s}
+function el(tag,cls,text){const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function sortKey(d){return d.split('/').reverse().join('')}
+function parseDate(str){const m=/(\d{2})\/(\d{2})\/(\d{4})/.exec(str||'');return m?new Date(+m[3],+m[2]-1,+m[1]):null}
+const fmt=d=>d.toLocaleDateString('pt-BR');
+
+/* ---- atividades da ficha (Etapas, Grupos, Atividades) ---- */
+function stages(c){
+ const noPrior=!c.prior||transOf(c)==='Concluída';
+ const S=[];
+ if(c.cell==='Outsourcing') S.push({n:'Pré-Onboarding',g:'Comercial',d:'Etapa anterior ao Backoffice no modelo Operação Outsourcing.',a:[['Preencher o cartão e anexar os documentos iniciais',true]]});
+ S.push({n:'Backoffice',g:'Operações',d:'Cadastros no Athenas e Tareffa, pasta e checklist inicial, parâmetros, certificado, Mapa de Inclusão e início da transição quando aplicável. Cadastros e mapa em até dois dias.',a:[
+  ['Cadastrar a empresa no Athenas',c.confirmed],['Confirmar no Radar (cria a ficha)',c.confirmed],['Preparar o Mapa de Inclusão',c.confirmed],
+  ['Treinar o cliente e enviar o Checklist de Permissões',c.acc>=1],['Conferir e criar os acessos',c.acc>=3],['Enviar as orientações de acesso',c.acc>=4]]});
+ S.push({n:'Boas-Vindas',g:'Nicole e áreas técnicas',d:'Contábil, Fiscal e DP analisam o mapa e preparam perguntas. Após a reunião, o checklist prevê ata, gravação e contatos ao cliente.',a:[
+  ['Agendar a reunião de boas-vindas',Boolean(c.date)],['Áreas preparam suas perguntas',Boolean(c.date)],['Realizar a reunião e registrar os combinados',c.welcomeDone],
+  ['Agendar a primeira revisão para os 30 dias',c.welcomeDone],['Registrar ata, gravação e contatos',c.welcomeDone]]});
+ S.push({n:'Implantação CS',g:'Sucesso do Cliente',d:'Validar com as áreas se a documentação recebida é suficiente e registrar os agendamentos de revisão.',a:[
+  ['Validar a documentação recebida com as áreas',noPrior],['Registrar os agendamentos de revisão',c.welcomeDone]]});
+ S.push({n:'Implantação DP',g:'Departamento Pessoal',d:'Acompanhar a liberação da primeira, segunda e terceira folhas de pagamento.',a:[['Liberar a 1ª, 2ª e 3ª folhas de pagamento',implDone(c)]]});
+ S.push({n:'Implantação Fiscal',g:'Fiscal',d:'Registrar particularidades, conferir documentos, testar acessos, revisar cadastros e realizar as análises aplicáveis.',a:[
+  ['Registrar particularidades e conferir documentos',c.map.accept],['Testar acessos e revisar cadastros',c.acc>=3],['Realizar as análises aplicáveis',implDone(c)]]});
+ S.push({n:'Implantação Contábil',g:'Contábil',d:'Implantar saldos e acompanhar o primeiro, segundo e terceiro balancetes.',a:[['Implantar os saldos',noPrior],['Acompanhar o 1º, 2º e 3º balancetes',implDone(c)]]});
+ S.push({n:'Fechamento',g:'Sucesso do Cliente',d:'Conferir documentos da transição, registrar a conclusão operacional e acompanhar a revisão com as áreas.',a:[
+  ['Conferir os documentos da transição',noPrior],['Registrar a conclusão operacional',implDone(c)]]});
+ S.forEach(s=>{s.done=s.a.filter(x=>x[1]).length;s.tot=s.a.length;s.pct=Math.round(s.done/s.tot*100);s.st=s.done===s.tot?'Concluída':s.done?'Em andamento':'A iniciar'});
+ return S;
+}
+let fTab='dash',actFilter='';
+function renderFicha(){
+ const c=selected,S=stages(c),box=get('fichaView');
+ box.replaceChildren();
+ const tot=S.reduce((a,s)=>a+s.tot,0),dn=S.reduce((a,s)=>a+s.done,0),pct=Math.round(dn/tot*100);
+ if(fTab==='dash'){
+  box.append(el('p','mute','Progresso geral da ficha de '+c.name));
+  box.append(el('div','big',pct+'%'));
+  box.append(el('p','mute',dn+' de '+tot+' atividades concluídas'));
+  const bars=el('div','bars');
+  S.forEach(s=>{const r=el('div','bar-row');r.append(el('span','nm',s.n));const b=el('div','bar');const i=document.createElement('i');i.style.width=s.pct+'%';b.append(i);r.append(b,el('b',null,s.done+'/'+s.tot));bars.append(r)});
+  box.append(bars);
+ }
+ if(fTab==='fluxo'){
+  box.append(el('p','mute','Sequência das etapas e onde a empresa está agora.'));
+  const w=el('div','flowchips');
+  let nowMarked=false;
+  S.forEach((s,i)=>{
+   const d=el('div','fc '+(s.st==='Concluída'?'done':(s.st==='Em andamento'&&!nowMarked?'now':'')),s.n);
+   if(s.st==='Em andamento') nowMarked=true;
+   d.append(el('small',null,s.st+' · '+s.g));w.append(d);
+   if(i<S.length-1) w.append(el('span','fa','→'));
+  });
+  box.append(w);
+ }
+ if(fTab==='cascata'){
+  box.append(el('p','mute','Cascata ilustrativa: cada barra mostra o avanço da etapa. A escala é só visual. Prazos fixos: cadastros e mapa em até 2 dias, 1ª revisão aos 30 dias, acompanhamento em geral por 90 dias.'));
+  const cas=el('div','cas');
+  const start=[0,0,12,25,30,30,38,50,62],wid=[10,14,20,26,22,22,22,22,20];
+  S.forEach((s,i)=>{
+   const r=el('div','cas-row');r.append(el('span',null,s.n+' · '+s.pct+'%'));
+   const tr=el('div','cas-track');const bar=el('div','cas-bar');
+   const o=Math.min(start[i]||i*10,78),wd=Math.min(wid[i]||20,100-o);
+   bar.style.left=o+'%';bar.style.width=wd+'%';
+   const f=document.createElement('i');f.style.width=s.pct+'%';bar.append(f);tr.append(bar);r.append(tr);cas.append(r);
+  });
+  box.append(cas);
+ }
+ if(fTab==='etapas'){
+  S.forEach((s,i)=>{
+   const d=document.createElement('details');if(i===1)d.open=true;
+   const sm=document.createElement('summary');sm.textContent=s.n+' · '+s.g+' · '+s.done+'/'+s.tot;d.append(sm);
+   const p=document.createElement('p');p.textContent=s.d;
+   const ul=el('ul','stage-list');s.a.forEach(([t,ok])=>ul.append(el('li',ok?'d':'',t)));
+   p.append(ul);d.append(p);box.append(d);
+  });
+ }
+ if(fTab==='grupos'){
+  box.append(el('p','mute','De onde vêm as tarefas: cada etapa pertence a um grupo responsável.'));
+  const groups={};S.forEach(s=>{(groups[s.g]=groups[s.g]||[]).push(s)});
+  const g=el('div','grid');
+  Object.entries(groups).forEach(([name,list])=>{
+   const card=el('article','card');card.append(el('h3',null,name));
+   const pend=list.reduce((a,s)=>a+s.a.filter(x=>!x[1]).length,0);
+   card.append(el('p',null,'Etapas: '+list.map(s=>s.n).join(', ')+'.'));
+   const nx=list.flatMap(s=>s.a.filter(x=>!x[1]).map(x=>x[0]))[0];
+   card.append(el('p',null,pend?pend+' atividades pendentes. Próxima: '+nx+'.':'Todas as atividades concluídas.'));
+   g.append(card);
+  });
+  box.append(g);
+ }
+ if(fTab==='ativ'){
+  const sel=document.createElement('select');sel.id='actFilter';
+  [['','Todas as atividades'],['p','Só pendentes']].forEach(([v,t])=>{const o=document.createElement('option');o.value=v;o.textContent=t;sel.append(o)});
+  sel.value=actFilter;sel.onchange=()=>{actFilter=sel.value;renderFicha()};
+  const lb=el('label',null,'Mostrar ');lb.append(sel);box.append(lb);
+  const act=el('div','act');
+  S.forEach(s=>s.a.forEach(([t,ok])=>{
+   if(actFilter==='p'&&ok) return;
+   const r=el('div');r.append(badge(ok?'Feita':'Pendente',ok?'b-ok':'b-warn'),el('span',null,t),el('span','o',s.n+' · '+s.g));act.append(r);
+  }));
+  box.append(act);
+ }
+}
+/* ---- roteiro de teste ---- */
+function renderRoteiro(){
+ const c=TEST;
+ const items=[
+  ['Abrir o Cartão do Comercial pelo ⓘ',c.cardOpened,'carteira'],
+  ['Pedir a correção ao Comercial e Confirmar no Radar',c.confirmed,'onboarding'],
+  ['Agendar as boas-vindas e ver a mesma data na carteira, no cartão e na ficha',Boolean(c.date),'onboarding'],
+  ['Concluir treinamento, Checklist de Permissões e acessos',c.acc>=4,'onboarding'],
+  ['Mapa: validar com o Sallin, registrar os aceites e publicar',c.map.pub,'mapa'],
+  ['Transição: registrar o recebimento de um documento',c.docs.some(d=>d.st!=='Pendente'),'transicao'],
+  ['Ver a empresa no Acompanhamento com a 1ª revisão marcada',implDone(c),'acompanhar'],
+  ['Registrar no Diário, tratar com Operações e decidir o encerramento',c.diary.some(d=>d.back)&&c.decisionSaved,'diario']
+ ];
+ const n=items.filter(x=>x[1]).length;
+ get('rotCount').textContent=n+'/'+items.length;get('rotBar').style.width=(n/items.length*100)+'%';
+ let nextMarked=false;
+ get('rotList').replaceChildren(...items.map(([t,ok,pg],i)=>{
+  const li=document.createElement('li');
+  const isNext=!ok&&!nextMarked;if(isNext)nextMarked=true;
+  li.className=ok?'done':isNext?'next':'';
+  const k=el('span','k',ok?'✓':String(i+1));const d=el('div');d.append(el('strong',null,t));
+  li.append(k,d);
+  const b=el('button',null,ok?'Rever':'Ir para a tela');b.onclick=()=>{selected=TEST;companyView();go(pg)};li.append(b);
+  return li;
+ }));
+}
+/* ---- ficha ---- */
+function companyView(){
+ const c=selected;
+ get('companyTitle').textContent=c.name;
+ get('companyMeta').textContent=c.code+' · '+c.cnpj+' · '+c.cell+(c.group?' · '+c.group:'');
+ get('modelName').textContent=c.cell==='Outsourcing'?'Operação Outsourcing':'Padrão';
+ get('confirmMsg').textContent=c.confirmed?'Implantação confirmada no Radar. Links para a ficha e para o mapa disponíveis.':'Ainda não confirmada no Radar. Cadastre no Athenas e use Confirmar no Radar.';
+ get('route').value=c.route;
+ get('previous').value=c.prior?'yes':'no';
+ get('diaryCompany').textContent=c.name;
+ meetingView(); accessView(); mapView(); transView(); reviewView(); diaryView(); renderFicha(); renderRoteiro();
+}
+function meetingView(){
+ const c=selected;
+ get('meetingText').textContent=meeting(c);
+ get('schedule').disabled=Boolean(c.date);
+ get('reschedule').disabled=!c.date;
+ get('welcomeDone').disabled=!c.date||c.welcomeDone;
+ get('welcomeDone').textContent=c.welcomeDone?'Reunião registrada':'Registrar reunião realizada';
+ get('meetingHist').replaceChildren(...c.hist.map(h=>{const li=document.createElement('li');li.textContent=h+' · registrado em '+today();return li}));
+}
+function accessView(){
+ const c=selected;
+ get('accessSteps').replaceChildren(...ACC.map((a,i)=>{
+  const li=document.createElement('li');li.className=i<c.acc?'done':i===c.acc?'next':'';
+  const k=el('span','k',i<c.acc?'✓':String(i+1));
+  const b=el('div');
+  b.append(el('strong',null,a.t),el('small',null,i<c.acc?(c.accLog[i]||''):a.d));
+  li.append(k,b);return li;
+ }));
+ get('docOwner').value=c.docOwner;
+ get('advanceAccess').disabled=c.acc>=4;
+ get('advanceAccess').textContent=c.acc>=4?'Etapas concluídas':'Registrar: '+ACC[c.acc].t;
+ get('accessMsg').textContent='';
+}
+function reviewView(){
+ const c=selected,d=parseDate(c.date);
+ if(d){const r=new Date(d);r.setDate(r.getDate()+30);get('firstReview').textContent='1ª revisão agendada para '+fmt(r)+' (30 dias após as boas-vindas)'}
+ else get('firstReview').textContent='1ª revisão: definir nas boas-vindas';
+ get('inFollow').textContent=implDone(c)?c.name+' já aparece no Acompanhamento, com a 1ª revisão marcada e o histórico da implantação.':c.name+' ainda está em implantação. Conclua treinamento, checklist e acessos, e agende as boas-vindas, para ela entrar aqui.';
+}
+/* ---- mapa ---- */
+const mapSectionData=[
+ ['Cadastro','Athenas · Radar','Código, matriz ou filial, CNPJ, inscrições, endereço, grupo, responsável pelo IRPF e cadastro no Tareffa.'],
+ ['Contatos do Cliente','Radar','Contatos por área, com cargo, telefone e e-mail.'],
+ ['Tributação','Athenas · Lista · Manual','Regimes federal, estadual e municipal e critério de apuração.'],
+ ['Filiais','Athenas','Estabelecimentos vinculados à matriz.'],
+ ['Informações do Cliente','Radar · Questionário · Manual','Serviços contratados, ERP, funcionários, competência de início e demais parâmetros.'],
+ ['Certidões e situação fiscal','Athenas','Certidões sincronizadas e referência à situação fiscal.'],
+ ['Observações','Manual','Fatos relevantes e demandas que podem ser encaminhadas ao Suporte.'],
+ ['Questionário do Cliente','Questionário','Respostas recebidas pelo link de onboarding.']
+];
+const mapAreas=['Contábil','Controladoria','DP','Financeiro','Fiscal','Societário','Sucesso do Cliente'];
+function showMapDetail(visible){
+ get('mapIndex').hidden=visible;
+ get('mapDetail').hidden=!visible;
+}
+function mapIndex(){
+ const query=get('mapSearch').value.trim().toLowerCase();
+ const status=get('mapFilter').value;
+ const confirmed=companies.filter(c=>c.confirmed);
+ const metrics=[[confirmed.length,'Empresas'],[confirmed.filter(c=>c.map.pub).length,'Liberadas'],[confirmed.filter(c=>!c.map.pub&&c.cell).length,'Aguardando aceite'],[confirmed.filter(c=>!c.cell).length,'Sem célula']];
+ get('mapStats').replaceChildren(...metrics.map(([count,label])=>{
+  const item=el('div');item.append(el('strong',null,count),el('span',null,label));return item;
+ }));
+ const matches=companies.filter(c=>(c.confirmed||!get('mapConfirmed').checked)&&(!status||status===(c.map.pub?'Liberada':'Aguardando'))&&
+  (c.name.toLowerCase().includes(query)||c.cnpj.includes(query)||(/^\d+$/.test(query)&&c.cnpj.replace(/\D/g,'').includes(query))));
+ get('mapRows').replaceChildren(...matches.map(c=>{
+  const tr=document.createElement('tr');
+  const name=tr.insertCell();
+  name.append(el('strong',null,c.name),el('small','map-company-id',c.cnpj));
+  tr.insertCell().append(el('span','map-pill cell-'+c.cell.toLowerCase(),c.cell));
+  tr.insertCell().append(el('span','map-pill map-services','Todos'));
+  tr.insertCell().textContent='01/11/2026';
+  const passed=mapPassed(c.map).length;
+  const progress=el('progress','map-progress');
+  progress.max=mapAreas.length;
+  progress.value=passed;
+  progress.setAttribute('aria-label','Grupos aprovados');
+  tr.insertCell().append(progress,el('small',null,' '+passed+'/'+mapAreas.length));
+  tr.insertCell().append(el('span','map-pill '+(c.map.pub?'map-services':'map-wait'),c.map.pub?'Liberada':'Aguardando'));
+  const cell=tr.insertCell();
+  ['Aceites','Revisar mapa'].forEach(label=>{
+   const b=el('button',label==='Aceites'?'map-accept':null,label);
+   b.disabled=!c.confirmed;
+   b.onclick=()=>{selected=c;refresh();showMapDetail(true);if(label==='Aceites'){showMapDetail(false);openMapAccept()}else get('mapBack').focus()};
+   cell.append(b);
+  });
+  return tr;
+ }));
+ if(!matches.length){const tr=get('mapRows').insertRow();const cell=tr.insertCell();cell.colSpan=7;cell.textContent='Nenhum mapa confirmado para os filtros selecionados.'}
+}
+get('mapSearch').oninput=mapIndex;
+get('mapConfirmed').onchange=mapIndex;
+const fieldGroups=[
+ ['Código do cliente','Tipo de estabelecimento','CNPJ','Inscrição Estadual','Inscrição Municipal','Rua','Complemento','CEP','Bairro','Cidade','UF','Inscrição Estadual em outros estados','Grupo econômico','Responsável IRPF','Indicação','Participantes da reunião','Cadastrado no Tareffa'],
+ ['Diretoria / Sócio','Financeiro','Fiscal','Contábil','RH / Pessoal','Societário','Quem entra neste mapa'],
+ ['Federal','Estadual','Municipal','Regime de apuração'],
+ ['A empresa possui filiais?','Estabelecimentos vinculados'],
+ ['ERP','Nº de funcionários','Tem 13º normal?','Empresa constituída pela Contplan?','Prazo de entrega do balancete','Serviços contratados','Responsabilidade DCTFWeb','Competência de início','Terá Book?','Expectativas do cliente'],
+ ['Certidões sincronizadas','Relatório de situação fiscal'],
+ ['Observações','Demandas para as áreas'],
+ ['Respostas do questionário']
+];
+const editableMapFields=new Set(['Inscrição Estadual em outros estados','Indicação','Participantes da reunião','Estadual','Municipal','Regime de apuração','A empresa possui filiais?','Empresa constituída pela Contplan?','Responsabilidade DCTFWeb','Competência de início','Terá Book?','Observações']);
+get('mapDraft').onclick=()=>{
+ const m=selected.map;
+ m.draft=Object.fromEntries([...get('mapSections').querySelectorAll('[data-map-field]')].map(input=>[input.dataset.mapField,input.value]));
+ (m.history??=[]).unshift(today()+' · Rascunho salvo');
+ mapView();get('mapMsg').textContent='Rascunho salvo nesta demonstração.';
+};
+get('mapExport').onclick=()=>window.print();
+
+get('mapFilter').onchange=mapIndex;
+get('mapBack').onclick=()=>{showMapDetail(false);get('mapSearch').focus()};
+const mapPassed=m=>m.accept?mapAreas:(m.partial||[]);
+function openMapAccept(){
+ paintMapAccept();
+ get('mapAcceptDialog').showModal();
+}
+function paintMapAccept(){
+ const c=selected,m=c.map;
+ const passed=mapPassed(m);
+ const ready=isDirect(c)||m.sallin===SALLIN[2];
+ get('mapAcceptCompany').textContent=c.name+' · '+c.cnpj+' · '+c.cell+' · '+passed.length+'/'+mapAreas.length+' grupos';
+ get('mapAcceptList').replaceChildren(...mapAreas.map(area=>{
+  const line=el('div');
+  const status=passed.includes(area)?'Aprovado':'Aguardando';
+  const label=el('span',null,area);
+  const button=el('button',null,status==='Aprovado'?'Aprovado':'Simular aceite');
+  button.disabled=!ready||status==='Aprovado';
+  button.onclick=()=>{
+   m.partial=[...passed,area];m.accept=m.partial.length===mapAreas.length;
+   (m.history??=[]).unshift(today()+' · Aceite registrado: '+area);
+   refresh();paintMapAccept();
+   (get('mapAcceptList').querySelector('button:not(:disabled)')||get('mapOpenFromDialog')).focus();
+  };
+  line.append(label,button);return line;
+ }));
+}
+get('mapAcceptJump').onclick=openMapAccept;
+get('mapOpenFromDialog').onclick=()=>{
+ get('mapAcceptDialog').close();showMapDetail(true);get('mapBack').focus();
+};
+
+function mapView(){
+ const c=selected,m=c.map,direct=isDirect(c);
+ mapIndex();
+ if(!c.confirmed) showMapDetail(false);
+ get('mapCompany').textContent=c.name;
+ get('mapMeta').textContent='CNPJ '+c.cnpj+' · Célula '+c.cell+' · Entrada 11/2026';
+ get('mapApprovalSummary').textContent=mapPassed(m).length+'/'+mapAreas.length+' grupos aprovados';
+ get('mapVersion').textContent='Versão '+m.version+' · '+(m.pub?'Liberada':'Em revisão');
+ const cards=mapSectionData.map(([title,origin,text],i)=>{
+  const section=el('section','map-field');section.tabIndex=-1;
+  section.append(el('h3',null,(i+1)+'. '+title),el('span','badge',origin),el('p','mute',text));
+  const defaults={'Código do cliente':c.code,'CNPJ':c.cnpj,'Tipo de estabelecimento':c.route==='Filial'?'Filial':'Matriz','Grupo econômico':c.group||'Sem grupo','Competência de início':'11/2026','Serviços contratados':'Contábil, Fiscal e DP','Certidões sincronizadas':'Nenhuma no exemplo','Respostas do questionário':'Aguardando resposta'};
+  const fields=el('div','map-fields');
+  fieldGroups[i].forEach(name=>{
+   const value=m.draft?.[name]??defaults[name]??'';
+   if(editableMapFields.has(name)){
+    const label=el('label',null,name);
+    const input=el(name==='Observações'?'textarea':'input');input.dataset.mapField=name;input.value=value;
+    label.append(input);fields.append(label);
+   }else{
+    const field=el('div');field.append(el('strong',null,name),el('p','mute',value||'Não informado no exemplo'));fields.append(field);
+   }
+  });
+  section.append(fields);
+  if(i===6){const demand=el('button',null,'Gerar demanda');demand.onclick=()=>{
+   if(m.demand)return;
+   m.demand=true;(m.history??=[]).unshift(today()+' · Demanda simulada para o Suporte');
+   mapView();get('mapMsg').textContent='Demanda simulada vinculada à empresa.';
+  };demand.disabled=Boolean(m.demand);section.append(demand)}
+
+  return section;
+ });
+ get('mapSections').replaceChildren(...cards);
+ get('mapNav').replaceChildren(...mapSectionData.map(([title],i)=>{
+  const b=el('button',null,(i+1)+'. '+title);b.onclick=()=>cards[i].focus();return b;
+ }));
+ get('mapGroups').replaceChildren(...mapAreas.map(area=>{
+  const tr=document.createElement('tr');tr.insertCell().textContent=area;tr.insertCell().textContent=mapPassed(m).includes(area)?'Aceite registrado':'Pendente';return tr;
+ }));
+ get('mapHistory').replaceChildren(...(m.history||['Sem alterações registradas na demonstração.']).map(item=>el('li',null,item)));
+ get('mapPublished').textContent=m.pub?'Versão '+m.version+' disponibilizada aos gestores e liberada após os aceites.':'Ainda não há versão publicada nesta demonstração.';
+ get('sallinWrap').hidden=direct;
+ get('sallinState').value=m.sallin;
+ get('routeText').textContent=direct?'Rota direta: Smart e filiais seguem na triagem inicial. Operações segue com o mapa para os aceites dos gestores e supervisores.':'Operações envia os documentos e o mapa ao Sallin. Depois da validação, segue para o aceite dos gestores e supervisores. Mostrar responsável e versão.';
+ const steps=[{t:'Mapa preparado',s:'Operações · v'+m.version,st:'done'}];
+ const sallinOk=direct||m.sallin===SALLIN[2];
+ if(!direct) steps.push({t:'Validação do Sallin',s:m.sallin,st:sallinOk?'done':'now'});
+ steps.push({t:'Aceite dos gestores e supervisores',s:m.accept?'Em revisão → aprovado':'Em revisão · grupos pendentes',st:m.accept?'done':sallinOk?'now':''});
+ steps.push({t:'Versão publicada',s:m.pub?'Disponível a todos · v'+m.version:'Aguardando aprovação',st:m.pub?'done':(m.accept?'now':'')});
+ steps.push({t:'Notificação enviada',s:m.notified?'Chegada de empresa nova':'Aguardando',st:m.notified?'done':''});
+ get('mapPipe').replaceChildren(...steps.map(s=>{const d=el('div','p '+s.st,s.t);d.append(el('small',null,s.s));return d}));
+ get('mapMsg').textContent='';
+}
+/* ---- transição ---- */
+function transView(){
+ const c=selected,applies=c.prior;
+ get('docWrap').hidden=!applies;get('docTotals').hidden=!applies;
+ get('transitionText').textContent=applies?'Situação da transição: '+transOf(c)+'. Acompanhar recebimento, conferência e pendências por setor. Processo da empresa: TRN-'+c.code.slice(4)+'.':'Não se aplica: sem contador anterior, o caso fica como N/A no cartão e no checklist.';
+ const body=get('docBody');body.replaceChildren();
+ c.docs.forEach(d=>{
+  const tr=document.createElement('tr');
+  const a=tr.insertCell();a.append(el('strong',null,d.area));
+  tr.insertCell().textContent=d.item;
+  tr.insertCell().append(badge(d.st,d.st==='Conferido'?'b-ok':d.st==='Recebido'?'b-pend':'b-warn'));
+  const td=tr.insertCell();
+  if(d.st==='Pendente'){const b=el('button',null,'Registrar recebimento');b.onclick=()=>{d.st='Recebido';afterDoc()};td.append(b)}
+  else if(d.st==='Recebido'){const b=el('button','primary','Marcar como conferido');b.onclick=()=>{d.st='Conferido';afterDoc()};const f=el('button',null,'Apontar o que falta');f.onclick=()=>{d.st='Pendente';afterDoc()};td.append(b,document.createTextNode(' '),f)}
+  else td.append(el('span','mute','Sem pendência'));
+  body.append(tr);
+ });
+ const n=s=>c.docs.filter(d=>d.st===s).length;
+ get('docTotals').textContent='Totais por setor: '+n('Conferido')+' conferido(s), '+n('Recebido')+' a conferir, '+n('Pendente')+' pendente(s).';
+}
+function afterDoc(){transView();renderFicha();renderRoteiro();render()}
+/* ---- diário ---- */
+function diaryView(){
+ const c=selected;
+ get('diaryList').replaceChildren(...c.diary.map((e,i)=>{
+  const li=document.createElement('li');
+  li.append(el('strong',null,e.tipo+' · '+e.date),document.createTextNode(' · '+e.desc+' · '));
+  li.append(document.createTextNode(e.back?'Retorno de Operações: '+e.back+' (visível para a Nicole)':'Com Operações'));
+  if(!e.back){const b=el('button',null,'Operações registra o retorno');b.style.marginLeft='8px';b.onclick=()=>{e.back='cliente orientado e solução registrada';diaryView();renderRoteiro()};li.append(b)}
+  return li;
+ }));
+}
+get('diaryAdd').onclick=()=>{
+ const c=selected,t=get('diaryText').value.trim();
+ if(!t){get('diaryMsg').textContent='Descreva o contato ou o ponto de atenção antes de registrar.';return}
+ c.diary.push({tipo:get('diaryType').value,desc:t,date:today(),back:''});
+ get('diaryText').value='';
+ get('diaryMsg').textContent='Registro salvo no Diário e atribuído a Operações.';
+ diaryView();renderRoteiro();
+};
+/* ---- cartão do Comercial ---- */
+function card(){
+ const c=selected,i=c.idx;c.cardOpened=true;
+ get('cardCompany').textContent=c.name+' · '+c.cnpj+' · '+c.cell;
+ get('cardMeeting').textContent='Reunião de boas-vindas · '+meeting(c);
+ const dl=get('cardFields');dl.replaceChildren();
+ const add=(k,v,flag)=>{dl.append(el('dt',null,k));const dd=el('dd',null,v);if(flag)dd.append(el('span','flag',flag));dl.append(dd)};
+ const test=c===TEST,open=test&&c.cardIssue!=='resolved';
+ add('Matriz e filiais',c.group?'Matriz e filiais no grupo':'Matriz');
+ add('Grupo',c.group||'—');
+ add('Natureza jurídica','206-2 · Sociedade Empresária Limitada');
+ add('Tributação',['Simples Nacional','Lucro Presumido','Lucro Real'][i%3]);
+ add('Competência de início','12/2026');
+ add('Serviços','Contábil, Fiscal e DP');
+ if(open||(!test&&i%5===1)) add('ERP','—','Faltante'); else add('ERP',['Domínio','Questor','Outro'][i%3]);
+ if(open||(!test&&i%4===2)) add('Contato principal','Ana Souza · (51) 99999-0000 no campo de e-mail','Inconsistente');
+ else add('Contato principal','Ana Souza · contato@exemplo.com.br');
+ add('Contador anterior',c.prior?'Sim · última competência sob responsabilidade dele: 11/2026':'Não');
+ add('Documentos já recebidos',c.prior?'Balancete 10/2026':'—');
+ const box=get('issueBox');box.hidden=!test;
+ if(test){
+  const st=c.cardIssue;
+  get('issueMsg').textContent=st==='open'?'Dados insuficientes para cadastrar: faltam o ERP e o e-mail do contato. Operações indica o que falta e pede a correção ao Comercial.':st==='requested'?'Correção solicitada ao Comercial em '+today()+'. Aguardando retorno.':'Dados corrigidos pelo Comercial. Já dá para cadastrar no Athenas e Confirmar no Radar.';
+  get('askFix').hidden=st!=='open';get('simFix').hidden=st!=='requested';
+ }
+ renderRoteiro();
+ get('commercial').showModal();
+}
+get('askFix').onclick=()=>{TEST.cardIssue='requested';card2()};
+get('simFix').onclick=()=>{TEST.cardIssue='resolved';card2();companyView()};
+function card2(){get('commercial').close();card()}
+/* ---- carteira ---- */
+function render(){
+ const term=get('query').value.trim().toLowerCase();
+ const q=get('queue').value,cell=get('cellFilter').value,dl=get('deadlineFilter').value,mt=get('meetingFilter').value,st=get('stageFilter').value;
+ const items=companies.filter(c=>{
+  const hay=(c.name+' '+c.group+' '+c.cnpj+' '+c.code).toLowerCase();
+  const text=hay.includes(term)||(/^\d+$/.test(term)&&c.cnpj.replace(/\D/g,'').includes(term));
+  return text&&(!q||resp(c)===q)&&(!cell||c.cell===cell)&&(!dl||c.deadline===dl)&&(!mt||(mt==='yes')===Boolean(c.date))&&(!st||stage(c)===st);
+ }).sort((a,b)=>(a===TEST?-1:b===TEST?1:0)||sortKey(a.deadline).localeCompare(sortKey(b.deadline))||a.idx-b.idx);
+ get('unscheduled').textContent=companies.filter(c=>!c.date).length;
+ get('results').textContent=items.length+' empresas na visão · ordenadas pelo prazo da próxima ação';
+ get('rows').replaceChildren(...items.map(c=>{
+  const row=document.createElement('tr');
+  let td=row.insertCell();
+  const co=el('button','co',c.name);
+  co.onclick=()=>{selected=c;companyView();go('onboarding')};
+  td.append(co);
+  td.append(el('small',null,c.code+(c.group?' · '+c.group:'')));
+  if(c===TEST){const t=badge('empresa teste','b-agile');t.style.marginTop='4px';td.append(t)}
+  td=row.insertCell();td.append(badge(c.cell,c.cell==='Smart'?'b-smart':c.cell==='Agile'?'b-agile':'b-out'));
+  row.insertCell().textContent=resp(c);
+  td=row.insertCell();td.className='wrap-t';td.textContent=action(c);
+  td=row.insertCell();td.className='mono';td.textContent=c.deadline;
+  if(c.idx>=24){const t=badge('mês anterior','b-pend');t.classList.add('tag-prev');td.append(t)}
+  td=row.insertCell();td.append(c.date?badge(c.date,'b-ok'):badge('A agendar','b-warn'));
+  td=row.insertCell();td.append(sit(c));
+  td=row.insertCell();
+  const info=el('button','info','ⓘ');
+  info.setAttribute('aria-label','Ver Cartão do Comercial de '+c.name);
+  info.onclick=()=>{selected=c;companyView();card()};
+  td.append(info);
+  return row;
+ }));
+}
+function refresh(){render();companyView()}
+
+/* ---- ações ---- */
+get('confirmRadar').onclick=()=>{
+ const c=selected,m=get('confirmMsg');
+ if(c.confirmed){m.textContent='Já confirmado: nenhuma implantação, mapa, registro ou notificação foi duplicado.';return}
+ if(c===TEST&&c.cardIssue!=='resolved'){m.textContent='Dados insuficientes para cadastrar. Abra o Cartão do Comercial (ⓘ), peça a correção e aguarde o retorno.';return}
+ if(c.failOnce){c.failOnce=false;m.textContent='Falha na consulta do CNPJ no Athenas. Nada foi criado. Tente novamente: a nova tentativa não duplica.';return}
+ c.confirmed=true;refresh();
+ get('confirmMsg').textContent='Implantação criada para '+c.cnpj+' no modelo '+(c.cell==='Outsourcing'?'Operação Outsourcing':'Padrão')+'. A empresa já aparece no Mapa de Inclusão.';
+};
+get('schedule').onclick=()=>{const c=selected;c.date='26/11/2026 às 10h';c.hist.push('Agendada: '+c.date);refresh()};
+const slots=['27/11/2026 às 14h','01/12/2026 às 09h','03/12/2026 às 15h'];
+get('reschedule').onclick=()=>{const c=selected;const next=slots.find(s=>s!==c.date);const old=c.date;c.date=next;c.hist.push('Remarcada de '+old+' para '+next);refresh()};
+get('welcomeDone').onclick=()=>{selected.welcomeDone=true;selected.hist.push('Reunião realizada: combinados registrados e 1ª revisão agendada');refresh()};
+get('advanceAccess').onclick=()=>{
+ const c=selected,msg=get('accessMsg');
+ if(c.acc>=4) return;
+ const owner=get('docOwner').value.trim();
+ if(c.acc===1&&!owner){msg.textContent='Informe o responsável pelo envio de documentos. Sem ele, a etapa não é registrada.';return}
+ if(c.acc===1) c.docOwner=owner;
+ const detail=['Link do checklist enviado ao contato autorizado','Responsável pelo envio de documentos: '+owner,'Athenas Online, Agidesk e Portal do Cliente','Canal: e-mail oficial do contato autorizado'][c.acc];
+ c.accLog.push(today()+' · '+detail);c.acc++;
+ refresh();
+};
+get('route').onchange=()=>{selected.route=get('route').value;refresh()};
+get('sallinState').onchange=()=>{const m=selected.map;m.sallin=get('sallinState').value;if(m.sallin!==SALLIN[2]){m.accept=false;m.partial=[];m.pub=false;m.notified=false}refresh();if(m.sallin===SALLIN[1])get('mapMsg').textContent='Em ajuste: Operações recebe o apontamento e a versão corrigida segue a regra de reaprovação definida pela TI.'};
+get('acceptAreas').onclick=()=>{
+ const c=selected,m=c.map;
+ if(!isDirect(c)&&m.sallin!==SALLIN[2]){get('mapMsg').textContent='O aceite das áreas começa depois da validação do Sallin.';return}
+ m.accept=true;refresh();get('mapMsg').textContent='Aceites registrados e vinculados à versão v'+m.version+'.';
+};
+get('publishMap').onclick=()=>{
+ const m=selected.map;
+ if(m.pub){get('mapMsg').textContent='Já publicado: a notificação Chegada de empresa nova não foi reenviada.';return}
+ if(!m.accept){get('mapMsg').textContent='Registre os aceites dos gestores e supervisores antes de publicar.';return}
+ m.pub=true;m.notified=true;(m.history??=[]).unshift(today()+" · Versão "+m.version+" publicada");refresh();
+ get('mapMsg').textContent='Versão v'+m.version+' publicada em '+today()+'. Notificação Chegada de empresa nova enviada e registrada uma única vez.';
+};
+get('previous').onchange=()=>{selected.prior=get('previous').value==='yes';refresh()};
+get('decision').onchange=()=>{const ext=get('decision').value==='ext';document.querySelectorAll('.extra').forEach(l=>l.hidden=!ext)};
+get('saveDecision').onclick=()=>{
+ const msg=get('decisionMsg'),c=selected;
+ if(get('decision').value==='end'){c.decisionSaved=true;renderRoteiro();msg.textContent='Acompanhamento encerrado em '+today()+', com a avaliação do cliente e da equipe registrada. O Diário e o histórico continuam disponíveis.';return}
+ const r=get('extReason').value.trim(),n=get('extNext').value.trim();
+ if(!r||!n){msg.textContent='Para estender, registre o motivo, o responsável e a data da próxima revisão.';return}
+ c.decisionSaved=true;renderRoteiro();
+ msg.textContent='Acompanhamento estendido. Motivo: '+r+'. Responsável: '+get('extOwner').value+'. Próxima revisão: '+n+'.';
+};
+
+/* ---- abas ---- */
+document.querySelectorAll('[data-ftab]').forEach(b=>b.onclick=()=>{
+ fTab=b.dataset.ftab;
+ document.querySelectorAll('[data-ftab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ renderFicha();
+});
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',String(x===b)));
+ document.querySelectorAll('.tabpanel').forEach(p=>p.hidden=p.id!=='tab-'+b.dataset.tab);
+});
+const ACEITES=[
+ 'Repetir Confirmar no Radar para o mesmo caso preserva uma implantação por estabelecimento e não duplica mapa, registros ou notificações.',
+ 'Remarcar as boas-vindas atualiza cartão, ficha e carteira pelo mesmo agendamento, com histórico.',
+ 'Smart e filiais seguem a rota direta. Agile e Outsourcing exibem a etapa Sallin e os documentos vinculados. Antes da aprovação, o mapa fica restrito aos papéis autorizados. Após a publicação, colaboradores recebem o aviso com o link da versão aprovada.',
+ 'A transição de entrada mostra pendências por setor quando existe contador anterior. Sem contador anterior, o caso fica como N/A.',
+ 'A devolução do Checklist de Permissões gera uma tarefa de acesso para a empresa correta. O registro do envio fica vinculado à confirmação de criação dos acessos aplicáveis.',
+ 'Ao concluir implantação e cadastros de plataformas, o Acompanhamento exibe a primeira revisão já agendada. É possível registrar os retornos das três revisões, consultar o Diário e justificar uma extensão.',
+ 'A carteira permanece utilizável com mais de 20 entradas no mês, casos anteriores, grupos com várias empresas e busca em uma base com mais de 1.200 cadastros.'
+];
+function accCount(){
+ const n=document.querySelectorAll('#accList input:checked').length;
+ get('accCount').textContent=n+' de '+ACEITES.length+' critérios validados';
+ get('accBar').style.width=(n/ACEITES.length*100)+'%';
+}
+get('accList').replaceChildren(...ACEITES.map((t,i)=>{
+ const l=document.createElement('label');const cb=document.createElement('input');cb.type='checkbox';cb.id='acc'+i;cb.onchange=accCount;
+ l.append(cb,el('span',null,t));return l;
+}));
+accCount();
+
+document.querySelectorAll('[data-page],[data-jump]').forEach(button=>button.onclick=()=>go(button.dataset.page||button.dataset.jump));
+get('openCard').onclick=card;
+['query','queue','cellFilter','deadlineFilter','meetingFilter','stageFilter'].forEach(id=>{get(id).oninput=render;get(id).onchange=render});
+window.addEventListener('hashchange',()=>go(location.hash.slice(1),false));
+companyView();render();
+go(location.hash.slice(1)||'carteira',false);
+</script>
+
+<!--claude-mermaid-runtime-begin:3847-->
+<style>.mermaid-diagram{margin-block:4px}.mermaid-diagram svg{display:block;margin:0 auto;max-width:100%;height:auto}</style>
+<script src="/_runtime/mermaid-11.16.1.min.js"></script>
+<script>(function(){
+var CFG={"palettes":{"light":{"surface":"#f4efe4","text":"#42392e","line":"#8a7f6d","border":"#7a6c52","bg":"#fffdf8"},"dark":{"surface":"#262b34","text":"#f2f3f5","line":"#a8adb8","border":"#9aa4b8","bg":"#1f232b"}}};
+if(typeof mermaid==='undefined')return;
+var pres=Array.prototype.slice.call(document.querySelectorAll('pre.mermaid')).filter(function(p){if(p.hasAttribute('data-claude-mermaid-claimed'))return false;p.setAttribute('data-claude-mermaid-claimed','1');return true;});
+if(!pres.length)return;
+var mq=window.matchMedia?window.matchMedia('(prefers-color-scheme: dark)'):null;
+var root=document.documentElement;
+function source(el){
+var out='';
+for(var n=el.firstChild;n;n=n.nextSibling){
+if(n.nodeType===3)out+=n.data;
+else if(n.nodeName==='BR')out+='<br>';
+else if(n.nodeType===1)out+=(out.slice(-1)==='<'&&n.textContent[0]==='>'?'<'+n.localName+'>':'')+source(n);
+}
+return out;
+}
+var items=pres.map(function(pre){
+var mount=document.createElement('div');mount.className='mermaid-diagram';
+return {pre:pre,mount:mount,src:source(pre),text:pre.textContent};
+});
+var seq=0;
+var renderGen=0;
+var lastKey='';
+function pageBg(fallback){
+var els=[document.body,document.documentElement];
+for(var i=0;i<els.length;i++){
+var c=els[i]&&getComputedStyle(els[i]).backgroundColor;
+if(c&&c!=='transparent'&&c!=='rgba(0, 0, 0, 0)')return c;
+}
+return fallback;
+}
+function render(){
+var theme=root.getAttribute('data-theme');
+var dark=theme==='dark'||(!!(mq&&mq.matches)&&theme!=='light');
+var pal=dark?CFG.palettes.dark:CFG.palettes.light;
+var bg=pageBg(pal.bg);
+var key=(dark?'d':'l')+'|'+bg;
+if(key===lastKey)return;
+lastKey=key;
+var gen=++renderGen;
+var font=getComputedStyle(document.body).fontFamily||'sans-serif';
+var nat={useMaxWidth:false};
+mermaid.initialize({
+startOnLoad:false,securityLevel:'strict',theme:'base',
+flowchart:nat,sequence:nat,er:nat,state:nat,class:nat,pie:nat,
+gantt:nat,journey:nat,timeline:nat,gitGraph:nat,mindmap:nat,xyChart:nat,
+quadrantChart:nat,sankey:nat,c4:nat,requirement:nat,block:nat,
+packet:nat,kanban:nat,architecture:nat,radar:nat,
+themeVariables:{background:bg,mainBkg:pal.surface,primaryColor:pal.surface,
+primaryTextColor:pal.text,lineColor:pal.line,primaryBorderColor:pal.border,
+nodeBorder:pal.border,clusterBorder:pal.border,edgeLabelBackground:bg,
+clusterBkg:'rgba(127,127,127,0.07)',titleColor:pal.text,
+darkMode:dark,rowOdd:bg,rowEven:'rgba(127,127,127,0.07)',
+attributeBackgroundColorOdd:bg,attributeBackgroundColorEven:'rgba(127,127,127,0.07)',
+fontSize:'16px',fontFamily:font},
+themeCSS:'.node rect, .node circle, .node polygon, .node path, .cluster rect { stroke-width: 2px; }'
+});
+items.forEach(function(it){
+var id='claude-mermaid-'+seq++;
+mermaid.render(id,it.src).catch(function(e){
+if(it.src===it.text)throw e;
+return mermaid.render(id,it.text);
+}).then(function(r){
+if(gen!==renderGen)return;
+var prev=it.pre.previousElementSibling;
+if(prev&&prev.className==='mermaid-diagram'&&prev!==it.mount)return;
+it.mount.innerHTML=r.svg;
+if(!it.mount.parentNode)it.pre.parentNode.insertBefore(it.mount,it.pre);
+it.pre.style.display='none';
+},function(){
+var scratch=document.getElementById(id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+scratch=document.getElementById('d'+id);
+if(scratch)scratch.parentNode.removeChild(scratch);
+if(gen!==renderGen)return;
+if(it.mount.parentNode)it.mount.parentNode.removeChild(it.mount);
+it.pre.style.display='';
+});
+});
+}
+render();
+if(mq&&mq.addEventListener)mq.addEventListener('change',render);
+if(typeof MutationObserver!=='undefined')new MutationObserver(render).observe(root,{attributes:true,attributeFilter:['data-theme']});
+})();</script>
+<!--claude-mermaid-runtime-end-->
+
+</body></html>

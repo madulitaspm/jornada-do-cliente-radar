@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Jornada do Cliente</title>
+<script>/* tema escolhido antes de pintar */try{var t=localStorage.getItem('jornada-tema');if(t)document.documentElement.classList.add(t)}catch(e){}</script>
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-map" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-6-5.3-6-10a6 6 0 0 1 12 0c0 4.7-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/><path d="M8 21h8"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M9 7h1M14 7h1M9 11h1M14 11h1M9 15h1M14 15h1M10 21v-3h4v3"/></symbol>
+    <symbol id="i-briefcase" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+    <symbol id="i-rocket" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 15c-1.5 1.5-2 5-2 5s3.5-.5 5-2"/><path d="M9 15l-3-3c1-4 4.5-8 12-9-1 7.5-5 11-9 12z"/><circle cx="14.5" cy="9.5" r="1.5"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></symbol>
+    <symbol id="i-activity" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M19 19v2H6"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3h5a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-5"/><path d="M10 17l-5-5 5-5M5 12h11"/></symbol>
+    <symbol id="i-clipboard" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="4" width="12" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></symbol>
+    <symbol id="i-flow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="5" rx="1"/><rect x="14" y="16" width="7" height="5" rx="1"/><path d="M6.5 8v4a2 2 0 0 0 2 2h7a2 2 0 0 1 2 2"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></symbol>
+    <symbol id="i-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></symbol>
+    <symbol id="i-right" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></symbol>
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 13A9 9 0 1 1 11 3a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12l5 5 9-10"/></symbol>
+    <symbol id="i-sliders" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h4M12 17h8"/><circle cx="16" cy="7" r="2"/><circle cx="10" cy="17" r="2"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></symbol>
+    <symbol id="i-pencil" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16z"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 11a8 8 0 0 0-14-4L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4l2-2M20 20v-5h-5"/></symbol>
+    <symbol id="i-cal" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V4M7 9l5-5 5 5M4 20h16"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M6 13l6 6 6-6"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></symbol>
+    <symbol id="i-print" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9V3h12v6M6 18H4v-7h16v7h-2M7 14h10v7H7z"/></symbol>
+    <symbol id="i-save" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l5 5v13H3V3z"/><path d="M7 3v6h9M7 21v-7h10v7"/></symbol>
+    <symbol id="i-reset" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></symbol>
+    <symbol id="i-layers" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 13l3-8h12l3 8v6H3z"/><path d="M3 13h5l1 3h6l1-3h5"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></symbol>
+    <symbol id="i-radar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19.07 4.93A10 10 0 0 0 6.99 3.34"/><path d="M4 6h.01"/><path d="M2.29 9.62A10 10 0 1 0 21.31 8.35"/><path d="M16.24 7.76A6 6 0 1 0 8.23 16.67"/><path d="M12 18h.01"/><path d="M17.99 11.66A6 6 0 0 1 15.77 16.67"/><circle cx="12" cy="12" r="2"/><path d="M13.41 10.59l5.66-5.66"/></symbol>
+    <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/></symbol>
+    <symbol id="i-dash" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></symbol>
+    <symbol id="i-handshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M11 17l2 2a1 1 0 1 0 3-3"/><path d="M14 14l2.5 2.5a1 1 0 1 0 3-3l-3.88-3.88a3 3 0 0 0-4.24 0l-.88.88a1 1 0 1 1-3-3l2.81-2.81a5.79 5.79 0 0 1 7.06-.87l.47.28a2 2 0 0 0 1.42.25L21 4"/><path d="M21 3l1 11h-2"/><path d="M3 3L2 14l6.5 6.5a1 1 0 1 0 3-3"/><path d="M3 4h8"/></symbol>
+    <symbol id="i-clipcheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><path d="M9 14l2 2 4-4"/></symbol>
+    <symbol id="i-filetext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-usercheck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M16 11l2 2 4-4"/></symbol>
+    <symbol id="i-swap" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M16 3l4 4-4 4"/><path d="M20 7H4"/><path d="M8 21l-4-4 4-4"/><path d="M4 17h16"/></symbol>
+    <symbol id="i-heartshake" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7z"/><path d="M12 5L9.04 7.96a2.17 2.17 0 0 0 0 3.08c.82.82 2.13.85 3 .07l2.07-1.9a2.82 2.82 0 0 1 3.79 0l2.96 2.66"/><path d="M18 15l-2-2M15 18l-2-2"/></symbol>
+    <symbol id="i-bookopen" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5"/><path d="M21 12H9"/></symbol>
+    <symbol id="i-filecode" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 12l-2 2 2 2M14 12l2 2-2 2"/></symbol>
+    <symbol id="i-workflow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="8" height="8" rx="2"/><path d="M7 11v4a2 2 0 0 0 2 2h4"/><rect x="13" y="13" width="8" height="8" rx="2"/></symbol>
+  </defs>
+</svg>
+
+<div class="app" id="app">
+<aside class="sidebar" id="sidebar" aria-label="Menu lateral">
+  <div class="sb-brand">
+    <span class="logo" aria-hidden="true"><svg width="30" height="30"><use href="#i-radar"/></svg></span>
+    <div><b>Radar</b><small>Jornada do Cliente</small></div>
+  </div>
+  <label class="sb-search" for="modSearch"><svg width="15" height="15"><use href="#i-search"/></svg><span class="sr-only">Buscar módulo</span><input id="modSearch" type="search" placeholder="Buscar módulo…" autocomplete="off"></label>
+  <div>
+    <p class="sb-label">Fixados</p>
+    <div class="sb-pins" style="margin-top:8px">
+      <button data-page="mapa" title="Mapa de Inclusão" aria-label="Mapa de Inclusão" style="background:hsl(263 70% 56%);color:#fff"><svg width="18" height="18"><use href="#i-map"/></svg></button>
+      <button data-page="onboarding" title="Onboarding" aria-label="Onboarding" style="background:hsl(196 90% 45%);color:#fff"><svg width="18" height="18"><use href="#i-clipcheck"/></svg></button>
+      <button data-page="jornada" title="Dashboard" aria-label="Dashboard" style="background:hsl(22 96% 58%);color:#fff"><svg width="18" height="18"><use href="#i-dash"/></svg></button>
+      <button data-page="diario" title="Diário do Cliente" aria-label="Diário do Cliente" style="background:hsl(146 50% 43%);color:#fff"><svg width="18" height="18"><use href="#i-bookopen"/></svg></button>
+    </div>
+  </div>
+  <div class="sb-group">
+    <button class="sb-toggle" id="sbToggle" aria-expanded="true" aria-controls="sideTabs"><svg class="ic" width="18" height="18"><use href="#i-route"/></svg>Jornada do Cliente<svg class="chev" width="16" height="16"><use href="#i-chev"/></svg></button>
+    <nav class="side-tabs" id="sideTabs" aria-label="Módulos da jornada">
+      <button class="step" data-page="jornada" aria-current="page"><svg class="ic"><use href="#i-dash"/></svg>Dashboard</button>
+      <button class="step" data-page="crm"><svg class="ic"><use href="#i-handshake"/></svg>CRM Comercial<span class="sr-only"> (acesso restrito)</span><svg class="sb-lock" aria-hidden="true"><use href="#i-lock"/></svg></button>
+      <button class="step" data-page="onboarding"><svg class="ic"><use href="#i-clipcheck"/></svg>Onboarding</button>
+      <button class="step" data-page="formularios"><svg class="ic"><use href="#i-filetext"/></svg>Formulários recebidos<span class="nav-count" id="formCount" hidden></span></button>
+      <button class="step" data-page="confirmacoes"><svg class="ic"><use href="#i-usercheck"/></svg>Minhas confirmações<span class="nav-count" id="confCount" hidden></span></button>
+      <button class="step" data-page="mapa"><svg class="ic"><use href="#i-map"/></svg>Mapa de Inclusão</button>
+      <button class="step" data-page="transicao"><svg class="ic"><use href="#i-swap"/></svg>Transição contábil</button>
+      <button class="step" data-page="acompanhar"><svg class="ic"><use href="#i-heartshake"/></svg>Acompanhamento</button>
+      <button class="step" data-page="diario"><svg class="ic"><use href="#i-bookopen"/></svg>Diário do Cliente</button>
+      <button class="step" data-page="offboarding"><svg class="ic"><use href="#i-logout"/></svg>Offboarding</button>
+      <button class="step" data-page="ti"><svg class="ic"><use href="#i-filecode"/></svg>Especificação</button>
+      <button class="step" data-page="fluxo"><svg class="ic"><use href="#i-workflow"/></svg>Fluxograma</button>
+    </nav>
+  </div>
+  <div class="sb-user"><span class="avatar">VA</span><div><b>Vanessa</b><small>Demonstração</small></div></div>
+</aside>
+
+<div class="main-col">
+<header class="topbar">
+  <button class="icon-btn menu-btn" id="menuBtn" aria-label="Abrir menu" aria-expanded="false" aria-controls="sidebar"><svg width="20" height="20"><use href="#i-menu"/></svg></button>
+  <p class="crumb" id="crumb"><b>Jornada do Cliente</b></p>
+  <span class="spacer"></span>
+  <span class="demo-tag hide-sm">Demonstração · dados fictícios</span>
+  <button class="icon-btn bell" id="notifBtn" title="Notificações do Radar" aria-label="Notificações do Radar"><svg width="18" height="18"><use href="#i-bell"/></svg><span class="badge-dot" id="notifCount" hidden></span></button>
+  <button class="icon-btn" id="resetDemo" title="Reiniciar demonstração" aria-label="Reiniciar demonstração"><svg width="18" height="18"><use href="#i-reset"/></svg></button>
+  <button class="icon-btn" id="themeBtn" title="Alternar tema" aria-label="Alternar tema claro e escuro"><svg width="18" height="18"><use id="themeIcon" href="#i-moon"/></svg></button>
+  <span class="avatar" aria-hidden="true">VA</span>
+</header>
+
+<main class="content" id="content">
+<section class="panel" id="jornada">
+  <div class="page-head"><div class="ph-icon" style="background:hsl(22 96% 58%)"><svg width="26" height="26"><use href="#i-briefcase"/></svg></div><div class="ph-text"><h1>Dashboard</h1><p>Qual empresa exige ação, quem é o responsável, o que fazer e até quando. Entradas do mês e casos de meses anteriores.</p></div></div>
+  <div class="grid-6 kpis" id="jdKpis" aria-live="polite"></div>
+  <div class="card" id="jdHoje" style="margin-bottom:14px"></div>
+  <div class="jd-grid">
+    <div class="card attn" id="jdAttnCard">
+      <div class="attn-head"><svg width="18" height="18"><use href="#i-info"/></svg><span class="card-title" style="border:0;margin:0;padding:0">Exigem atenção</span><span class="pill p-red" id="jdAttnCount"></span></div>
+      <p class="mute" style="margin:2px 0 10px">Empresas com prazo vencido, sem movimentação, sem boas-vindas ou com questionário pendente. Clique para ver o que falta.</p>
+      <div id="jdAttn" class="attn-list"></div>
+      <button class="linkish" id="jdAttnMore" style="margin-top:8px"></button>
+    </div>
+    <div class="jd-charts">
+      <div class="card"><span class="card-title">Empresas por etapa</span><p class="mute" style="margin:-4px 0 10px">Clique numa barra para filtrar a lista abaixo.</p><div id="jdStages" class="hbars"></div></div>
+      <div class="card"><span class="card-title">Entradas por mês e situação</span><div class="legend" id="jdLegend" style="margin:0 0 8px"></div><div id="jdMonths" class="cols"></div></div>
+    </div>
+  </div>
+  <div class="card" id="jdSaude" style="margin-top:14px"></div>
+  <details class="roteiro" id="roteiro"><summary style="padding:0"><span>Roteiro de teste da Vanessa · Empresa Teste Ltda</span></summary>
+    <div class="roteiro-h"><div><p>Uma única empresa fictícia, do começo ao fim. Cada item é marcado sozinho quando você faz a ação na tela.</p></div><div class="roteiro-p"><strong id="rotCount">0/8</strong><div class="progress" aria-hidden="true"><i id="rotBar"></i></div></div></div>
+    <ol class="steps" id="rotList"></ol>
+  </details>
+  <h2 class="sub-h" id="jdListTitle">Todas as empresas</h2>
+  <div class="filters">
+    <label>Buscar por nome, CNPJ ou código <input id="query" type="search" placeholder="Ex.: Jardim do Vale ou IMP-0012"></label>
+    <label>Equipe / responsável <select id="queue"><option value="">Todos</option><option>Operações</option><option>Nicole</option><option>Áreas técnicas</option></select></label>
+    <label>Célula <select id="cellFilter"><option value="">Todas</option><option>Smart</option><option>Agile</option><option>Outsourcing</option></select></label>
+    <label>Prazo <select id="deadlineFilter"><option value="">Todos</option><option value="venc">Vencido</option><option value="sem">Próximos 7 dias</option><option value="dep">Mais tarde</option></select></label>
+    <label>Boas-vindas <select id="meetingFilter"><option value="">Todas</option><option value="no">A agendar</option><option value="yes">Agendada</option></select></label>
+    <label>Etapa atual <select id="stageFilter"><option value="">Todas</option><option>Aguardando cadastro</option><option>Mapa</option><option>Transição</option><option>Implantação</option><option>Acompanhamento</option><option>Em saída</option></select></label>
+    <label>Situação <select id="attnFilter"><option value="">Todas</option><option value="sim">Exigem atenção</option><option value="nao">Em dia</option></select></label>
+    <label>Com quem está a bola <select id="bolaFilter"><option value="">Todos</option><option value="Contplan">Aguardando a Contplan</option><option value="Cliente">Aguardando o cliente</option></select></label>
+  </div>
+  <p id="results" class="mute" aria-live="polite"></p>
+  <div class="table"><table><thead><tr><th>Empresa</th><th>Célula</th><th>Responsável</th><th>Próxima ação</th><th>Prazo</th><th>Boas-vindas · treinamento</th><th>Situação por módulo</th><th>Comercial</th></tr></thead><tbody id="rows"></tbody></table></div>
+  <p class="callout" hidden>O Dashboard ordena pelo prazo da próxima ação e inclui os casos de meses anteriores. A situação da implantação, do mapa, da transição e do acompanhamento aparecem separadas. Cada estabelecimento tem seu próprio andamento, com o grupo econômico visível quando aplicável.</p>
+</section>
+
+<!-- CRM Comercial: bloqueado na demonstração -->
+<section class="panel" id="crm" hidden>
+  <div class="card locked">
+    <div class="lk"><svg width="30" height="30"><use href="#i-lock"/></svg></div>
+    <h1>Acesso restrito</h1>
+    <p>O CRM Comercial fica bloqueado nesta demonstração. É o Comercial que preenche o Cartão do Comercial e anexa os documentos iniciais.</p>
+    <p>O que chega ao Radar aparece em Onboarding → Implantações, no ícone ⓘ de cada empresa.</p>
+    <div class="actions"><button class="primary" id="crmOpenCard">Ver o Cartão do Comercial da Empresa Teste</button><button data-jump="onboarding" data-mode="list">Ir para Implantações</button></div>
+  </div>
+</section>
+
+<!-- ONBOARDING -->
+<section class="panel" id="onboarding" hidden>
+  <div id="obModule">
+    <div class="page-head">
+      <div class="ph-icon" style="background:hsl(196 90% 45%)"><svg width="26" height="26"><use href="#i-rocket"/></svg></div>
+      <div class="ph-text"><h1>Onboarding de Clientes</h1><p>Implantações, atividades por setor e modelos de checklist.</p></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Abas do Onboarding">
+      <button role="tab" data-otab="dash" aria-selected="false"><svg><use href="#i-chart"/></svg>Dashboard</button>
+      <button role="tab" data-otab="impl" aria-selected="true"><svg><use href="#i-building"/></svg>Implantações</button>
+      <button role="tab" data-otab="revisoes" aria-selected="false"><svg><use href="#i-activity"/></svg>Revisões</button>
+      <button role="tab" data-otab="fluxo" aria-selected="false"><svg><use href="#i-flow"/></svg>Fluxo</button>
+      <button role="tab" data-otab="cascata" aria-selected="false"><svg><use href="#i-layers"/></svg>Cascata</button>
+      <button role="tab" data-otab="etapas" aria-selected="false"><svg><use href="#i-list"/></svg>Etapas</button>
+      <button role="tab" data-otab="grupos" aria-selected="false"><svg><use href="#i-sliders"/></svg>Grupos</button>
+      <button role="tab" data-otab="ativ" aria-selected="false"><svg><use href="#i-clipboard"/></svg>Atividades</button>
+    </div>
+    <div id="obDash" hidden></div>
+    <div id="obRev" hidden></div>
+    <div id="obImpl">
+      <div class="card" style="margin-bottom:14px">
+        <div class="radar-head" style="margin:0">
+          <div><span class="card-title" style="margin-bottom:6px">Implantações</span><p class="mute">A implantação nasce quando Operações cadastra a empresa no Athenas e usa <b>Confirmar no Radar</b>. O nome abre o Checklist; o ⓘ abre o Cartão do Comercial.</p></div>
+          <button class="primary" id="newImpl"><svg width="15" height="15"><use href="#i-plus"/></svg>Nova Implantação</button>
+        </div>
+        <div class="filters" style="margin-bottom:0">
+          <div class="search" style="flex:1 1 280px"><svg width="16" height="16"><use href="#i-search"/></svg><input id="implSearch" type="search" placeholder="Buscar por nome, CNPJ ou código…" aria-label="Buscar implantação"></div>
+          <label>Célula <select id="implCell"><option value="">Todas</option><option>Smart</option><option>Agile</option><option>Outsourcing</option></select></label>
+          <label>Grupo <select id="implGroup"><option value="">Todos</option><option value="sim">Com grupo econômico</option><option value="nao">Sem grupo</option></select></label>
+          <label>Status <select id="implStatus"><option value="">Todos</option><option>Não confirmada</option><option>Em andamento</option><option>Concluída</option></select></label>
+          <label>Criado em <select id="implDate"><option value="">Qualquer data</option><option value="mes">Este mês</option><option value="ant">Meses anteriores</option></select></label>
+          <label>Progresso <select id="implProg"><option value="">Qualquer</option><option value="0">Até 30%</option><option value="1">31% a 70%</option><option value="2">Acima de 70%</option></select></label>
+        </div>
+      </div>
+      <div class="table"><table><thead><tr><th>Código</th><th>Cliente</th><th>Grupo econômico</th><th>Status</th><th>Criado em</th><th>Progresso</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody id="implRows"></tbody></table><p class="table-foot" id="implCount" aria-live="polite"></p></div>
+    </div>
+    <div id="obOther" hidden>
+      <p class="mute" id="obOtherNote" style="margin-bottom:10px"></p>
+      <div class="card" id="fichaView" aria-live="polite"></div>
+    </div>
+  </div>
+
+  <div id="obFicha" hidden>
+    <div class="ficha-head">
+      <button class="icon-btn" id="fichaBack" aria-label="Voltar às Implantações"><svg width="20" height="20"><use href="#i-back"/></svg></button>
+      <span class="co-icon"><svg width="20" height="20"><use href="#i-building"/></svg></span>
+      <div><p class="eyebrow" style="margin:0">Checklist de Implantação</p><h1 id="companyTitle"></h1><p class="sub mono" id="companyMeta"></p></div>
+      <span class="spacer"></span>
+      <button class="pill-btn" id="anchorBtn" title="Data âncora editável"><svg width="14" height="14"><use href="#i-refresh"/></svg><span id="anchorText"></span></button>
+    </div>
+    <div class="card ficha-resumo" id="fichaResumo" aria-live="polite"></div>
+    <div id="saudeFicha" class="sd-ficha-wrap"></div>
+    <div class="actions" style="margin-top:0"><button id="openCard"><svg width="15" height="15"><use href="#i-info"/></svg>Cartão do Comercial</button><button data-jump="mapa">Mapa de Inclusão</button><button data-jump="transicao" data-tipo="Entrada">Transição de entrada</button><button data-jump="acompanhar">Acompanhamento</button><span class="mute">Modelo: <b id="modelName">Padrão</b></span></div>
+    <nav class="marcos" id="marcosBar" aria-label="Marcos do onboarding"></nav>
+    <section class="marco-panel" id="mp1" aria-labelledby="mph1">
+      <div class="mp-head" id="mph1"></div>
+      <div class="part-grid" id="fichaPart" aria-label="Particularidades da empresa" style="margin-bottom:12px"></div>
+    <div class="card" style="margin-bottom:14px"><span class="card-title">Cadastro da empresa · Operações</span>
+      <p class="mute" style="margin:-4px 0 10px">Depois do contrato assinado, o Comercial passa os dados. Operações confere, completa e cadastra. Os usuários vêm depois, no Checklist de Permissões.</p>
+      <ol class="wsteps cad-steps" id="cadBody"></ol>
+      <p class="msg" id="confirmMsg" aria-live="polite"></p>
+    </div>
+    </section>
+    <section class="marco-panel" id="mp2" aria-labelledby="mph2" hidden><div class="mp-head" id="mph2"></div><div id="m2Body"></div></section>
+    <section class="marco-panel" id="mp3" aria-labelledby="mph3" hidden><div class="mp-head" id="mph3"></div>
+      <article class="card" id="meetCard"><span class="card-title">Reunião de boas-vindas · Sucesso do Cliente</span>
+        <p class="mute" style="margin:-4px 0 10px">No Radar: "Reunião de onboarding". Nicole conduz; a data é a mesma na ficha, no cartão e no Dashboard.</p>
+        <p id="meetingText" class="sr-only" aria-live="polite"></p>
+        <ol class="wsteps" id="meetBody"></ol>
+        <details style="margin-top:10px"><summary>Histórico da reunião</summary><div class="dbody"><ul class="hist" id="meetingHist"></ul></div></details>
+      </article>
+    </section>
+    <section class="marco-panel" id="mp4" aria-labelledby="mph4" hidden><div class="mp-head" id="mph4"></div>
+      <article class="card" id="trainCard"><span class="card-title">Treinamento das plataformas · Operações</span>
+        <p class="mute" style="margin:-4px 0 10px">Costuma ser marcado na reunião de boas-vindas. Cada treinamento tem um link de sala próprio.</p>
+        <ol class="wsteps" id="trainBody"></ol>
+      </article>
+    <div class="card" id="acsCard" style="margin-top:14px"><div class="radar-head"><span class="card-title">Checklist de Permissões · formulário por link</span><span id="acsStatus"></span></div>
+      <p class="mute" style="margin:-4px 0 10px">Substitui a planilha de permissões. O cliente recebe um link, preenche e envia: chega aqui, sem e-mail de volta. Libera depois do treinamento.</p>
+      <div class="acs-track" id="acsTrack" aria-label="Situação do Checklist de Permissões"></div>
+      <div id="acsBody"></div>
+      <p class="msg" id="acsMsg" aria-live="polite"></p>
+    </div>
+    </section>
+    <section class="marco-panel" id="mp5" aria-labelledby="mph5" hidden><div class="mp-head" id="mph5"></div><div id="m5Body"></div></section>
+    <section class="marco-panel" id="mp6" aria-labelledby="mph6" hidden><div class="mp-head" id="mph6"></div><div id="m6Body"></div></section>
+    <div class="card" style="margin-top:14px">
+      <div class="radar-head">
+        <div><span class="card-title">Progresso Geral</span><div style="display:flex;align-items:baseline;gap:12px;flex-wrap:wrap"><span class="big" id="progPct">0%</span><span class="mute" id="progTotals"></span></div></div>
+        <div class="actions" style="margin:0"><div class="seg" role="group" aria-label="Agrupar tarefas"><button id="byMarco" aria-pressed="true">Por marcos</button><button id="byStage" aria-pressed="false">Por etapas do Radar</button><button id="byDate" aria-pressed="false">Por datas</button></div><button id="collapseAll">Minimizar todos</button></div>
+      </div>
+      <div class="progress" aria-hidden="true"><i id="progBar"></i></div>
+      <div id="stageList"></div>
+    </div>
+    <div class="card" id="fichaHist" style="margin-top:14px"></div>
+  </div>
+</section>
+
+<!-- FORMULÁRIOS RECEBIDOS -->
+<section class="panel" id="skills" hidden>
+  <div class="page-head">
+    <div class="ph-icon" style="background:hsl(263 70% 50%)"><svg width="26" height="26"><use href="#i-sliders"/></svg></div>
+    <div class="ph-text"><h1>Skills</h1><p>Clientes › Skills: robôs de processamento por cliente. Escolha a skill, envie os arquivos e receba o resultado. As skills da Jornada ficam no setor novo Sucesso do Cliente.</p></div>
+  </div>
+  <div id="skView"></div>
+</section>
+
+<section class="panel" id="confirmacoes" hidden>
+  <div class="page-head">
+    <div class="ph-icon" style="background:hsl(196 90% 40%)"><svg width="26" height="26"><use href="#i-check"/></svg></div>
+    <div class="ph-text"><h1>Minhas confirmações</h1><p>Pedidos do Sucesso do Cliente para as revisões: confirme se pode naquele dia e horário, diga quanto tempo precisa para mostrar o trabalho da empresa e marque quando o material estiver pronto. Cada gestor vê só a sua área.</p></div>
+  </div>
+  <div class="card fm-preview"><div><b>Ver como</b><span>Na demonstração não há login: escolha o gestor para ver a caixa dele.</span></div><label>Gestor <select id="confPersona"></select></label></div>
+  <div id="confList"></div>
+</section>
+
+<section class="panel" id="formularios" hidden>
+  <div class="page-head">
+    <div class="ph-icon" style="background:hsl(196 90% 40%)"><svg width="26" height="26"><use href="#i-inbox"/></svg></div>
+    <div class="ph-text"><h1>Formulários recebidos</h1><p>O que os clientes respondem pelo link chega aqui: questionário de boas-vindas e Checklist de Permissões. Daqui você abre, disponibiliza às áreas ou confere.</p></div>
+  </div>
+  <div class="card fm-preview">
+    <div><b>Como o cliente recebe</b><span>Veja o e-mail com o link e a página do formulário, do jeito que o cliente abre. Nada é enviado.</span></div>
+    <label>Empresa <select id="fmPrevCo"></select></label>
+    <div class="row-actions"><button type="button" id="fmPrevQst"><svg width="15" height="15"><use href="#i-mail"/></svg>Questionário de boas-vindas</button><button type="button" id="fmPrevAcs"><svg width="15" height="15"><use href="#i-mail"/></svg>Checklist de Permissões</button></div>
+  </div>
+  <div class="card map-controls">
+    <div class="counters" id="fmStats" aria-live="polite"></div>
+    <div class="map-filterbar">
+      <div class="search"><svg width="16" height="16"><use href="#i-search"/></svg><input id="fmSearch" type="search" placeholder="Buscar empresa…" aria-label="Buscar empresa"></div>
+      <select id="fmType" aria-label="Tipo de formulário"><option value="">Todos os formulários</option><option>Questionário de boas-vindas</option><option>Checklist de Permissões</option></select>
+      <select id="fmState" aria-label="Situação"><option value="acao">Aguardando ação</option><option value="">Todas as situações</option><option value="feito">Concluídos</option></select>
+    </div>
+  </div>
+  <div class="table"><table><thead><tr><th>Empresa</th><th>Formulário</th><th>Recebido em</th><th>Situação</th><th>Quem precisa ver</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody id="fmRows"></tbody></table></div>
+</section>
+
+<!-- MAPA DE INCLUSÃO -->
+<section class="panel" id="mapa" hidden>
+  <div id="mapIndex">
+    <div class="page-head">
+      <div class="ph-icon"><svg width="26" height="26"><use href="#i-map"/></svg></div>
+      <div class="ph-text"><h1>Mapa de Inclusão</h1><p>O documento de entrada de cada cliente novo e o aceite dos setores.</p></div>
+    </div>
+    <p class="notice"><svg width="16" height="16"><use href="#i-info"/></svg><span>A empresa entra aqui quando o time aperta <b>Confirmar no Radar</b>. Fica liberada quando todos os setores da célula aprovarem.</span></p>
+    <div class="card map-controls">
+      <div class="counters" id="mapStats" aria-live="polite"></div>
+      <div class="map-filterbar">
+        <div class="search"><svg width="16" height="16"><use href="#i-search"/></svg><input id="mapSearch" type="search" aria-label="Buscar empresa ou CNPJ" placeholder="Buscar empresa ou CNPJ…"></div>
+        <select id="mapFilter" aria-label="Situação das empresas"><option value="">Todas as empresas</option><option>Aguardando</option><option>Liberada</option><option value="Rascunho">Em preparação</option><option value="Sem célula">Sem célula</option></select>
+        <label class="switch"><input id="mapConfirmed" type="checkbox" role="switch" checked> Somente confirmadas no Radar</label>
+        <button class="pill-btn" id="mapGroupsBtn"><svg width="16" height="16"><use href="#i-sliders"/></svg>Grupos</button>
+      </div>
+    </div>
+    <div class="table"><table><thead><tr><th>Empresa</th><th>Célula</th><th>Serviços<br>contratados</th><th>Entrada do<br>cliente</th><th>Progresso</th><th>Status</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody id="mapRows"></tbody></table></div>
+  </div>
+
+  <div id="mapDetail" hidden>
+    <div class="map-topbar">
+      <button id="mapBack" class="ghost"><svg width="16" height="16"><use href="#i-back"/></svg>Mapa de Inclusão</button>
+      <span class="saved" id="mapSaved" aria-live="polite"><svg width="14" height="14"><use href="#i-check"/></svg>Tudo salvo</span>
+      <span class="spacer"></span>
+      <button id="mapAcceptJump" class="pill-btn">Aceites</button>
+      <button id="mapExport"><svg width="15" height="15"><use href="#i-print"/></svg>Exportar PDF</button>
+      <button id="mapDraft" disabled><svg width="15" height="15"><use href="#i-save"/></svg>Salvar rascunho</button>
+      <button id="publishMap" class="btn-violet">Publicar versão 1</button>
+    </div>
+    <div class="map-hero">
+      <span class="ph-icon" style="width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:hsl(var(--violet));color:hsl(var(--violet-foreground))"><svg width="24" height="24"><use href="#i-building"/></svg></span>
+      <div style="min-width:0;flex:1">
+        <h2><span id="mapCompany"></span><span class="nr" id="mapNumber"></span></h2>
+        <p class="mono mute" id="mapMeta"></p>
+        <div class="kv"><div><span>Data de entrada</span><b id="mapEntry"></b></div><div><span>Célula</span><b id="mapCell"></b></div><div><span>Serviços</span><b id="mapSvc"></b></div></div>
+      </div>
+      <span class="corner pill p-green" id="mapApprovalSummary"></span>
+    </div>
+    <div class="ok-band" id="mapVersion" aria-live="polite"></div>
+    <div class="legend" aria-label="Origem dos dados"><b>Origem dos dados:</b><span class="o-athenas"><i></i>Athenas (ERP interno)</span><span class="o-radar"><i></i>Radar</span><span class="o-lista"><i></i>Lista pré-definida</span><span class="o-quest"><i></i>Questionário do cliente</span><span class="o-manual"><i></i>Preenchimento manual</span></div>
+    <div class="map-layout">
+      <nav class="card map-nav" aria-label="Seções do mapa"><p class="sec-label">Seções do mapa</p><ol id="mapNav"></ol></nav>
+      <div>
+        <div class="map-sections" id="mapSections"></div>
+        <div class="card no-print" id="mapApprovals" tabindex="-1" style="margin-top:14px">
+          <span class="card-title">Roteamento, aceites e publicação</span>
+          <div class="filters" style="margin-top:0"><label>Encaminhamento <select id="route"><option>Smart</option><option>Filial</option><option>Agile</option><option>Outsourcing</option></select></label>
+          <label id="sallinWrap">Etapa do Sallin <select id="sallinState"><option>Aguardando validação do Sallin</option><option>Em ajuste</option><option>Validado pelo Sallin</option></select></label></div>
+          <p class="callout" id="routeText" aria-live="polite" style="margin-top:0"></p>
+          <div class="pipeline" id="mapPipe"></div>
+          <div id="mapFlow" class="map-flow"></div>
+          <div class="actions"><button id="acceptAreas">Simular todos os aceites</button></div>
+          <p class="msg" id="mapMsg" aria-live="polite"></p>
+        </div>
+        <div class="grid">
+          <details class="card" style="padding:0"><summary>Histórico de preenchimento</summary><div class="dbody"><ul class="hist" id="mapHistory"></ul></div></details>
+          <details class="card" style="padding:0"><summary>Versão enviada aos gestores</summary><div class="dbody"><p id="mapPublished"></p></div></details>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRANSIÇÃO CONTÁBIL -->
+<section class="panel" id="transicao" hidden>
+  <div class="page-head">
+    <div class="ph-icon"><svg width="26" height="26"><use href="#i-file"/></svg></div>
+    <div class="ph-text"><h1>Transição contábil</h1><p>Entradas (documentos do contador anterior) e saídas (entregas ao cliente ou à nova contabilidade), com prazos, cobranças e histórico.</p></div>
+    <div class="ph-actions"><label class="tipo-sel">Tipo <select id="trType" aria-label="Tipo de transição"><option value="">Todos</option><option>Entrada</option><option>Saída</option></select></label></div>
+  </div>
+  <div class="tabs" role="tablist" aria-label="Abas da Transição contábil">
+    <button role="tab" data-trtab="painel" aria-selected="false"><svg><use href="#i-chart"/></svg>Painel</button>
+    <button role="tab" data-trtab="processos" aria-selected="true"><svg><use href="#i-building"/></svg>Processos</button>
+    <button role="tab" data-trtab="solicitacoes" aria-selected="false"><svg><use href="#i-list"/></svg>Solicitações</button>
+    <button role="tab" data-trtab="agenda" aria-selected="false"><svg><use href="#i-cal"/></svg>Agenda</button>
+    <button role="tab" data-trtab="historico" aria-selected="false"><svg><use href="#i-clock"/></svg>Histórico</button>
+  </div>
+  <div id="trPainel" hidden></div>
+  <div id="trSolic" hidden></div>
+  <div id="trAgenda" hidden></div>
+  <div id="trHistAll" hidden></div>
+  <div id="trList">
+    <div class="card">
+      <div class="filters" style="margin-top:0">
+        <label>Mês <select id="trMonth"><option value="">Todos os meses</option><option value="12/2026">Dezembro/2026</option><option value="11/2026">Novembro/2026</option><option value="10/2026">Outubro/2026</option></select></label>
+        <label>Cliente <input id="trClient" type="search" placeholder="Todos os clientes"></label>
+        <label>Célula <select id="trCell"><option value="">Todas as células</option><option>Smart</option><option>Agile</option><option>Outsourcing</option></select></label>
+        <label>Setor <select id="trSector"><option value="">Todos os setores</option><option>Contábil</option><option>Fiscal</option><option>DP</option><option>Societário</option></select></label>
+        <label>Status <select id="trStatus"><option value="">Todos os status</option><option>Aberto</option><option>Concluído</option><option>Cancelado</option></select></label>
+      </div>
+      <button class="btn-orange" id="newTransition"><svg width="15" height="15"><use href="#i-plus"/></svg>Nova Transição</button>
+    </div>
+    <p class="mute" id="trCount" aria-live="polite" style="margin:12px 0 8px"></p>
+    <div class="table"><table><thead><tr><th>Cliente</th><th>Célula</th><th>Tipo</th><th>Status</th><th>Setores</th><th>Total<br><small style="font-weight:600">enviados / total</small></th><th>Data</th><th><span class="sr-only">Ações</span></th></tr></thead><tbody id="trRows"></tbody></table></div>
+  </div>
+  <div id="trDetail" hidden>
+    <div class="ficha-head">
+      <button class="icon-btn" id="trBack" aria-label="Voltar aos processos"><svg width="20" height="20"><use href="#i-back"/></svg></button>
+      <div style="min-width:0"><h1 id="trTitle" style="text-transform:uppercase;font-size:20px"></h1><p class="sub mono" id="trSub"></p><p class="sub" id="trKind"></p></div>
+      <span class="spacer"></span>
+      <div class="actions" style="margin:0"><button id="trCopy"><svg width="15" height="15"><use href="#i-link"/></svg>Copiar Link</button><button class="primary" id="trConclude">Concluir</button><button id="trCancel" style="border-color:hsl(var(--warning))">Cancelar transição</button></div>
+    </div>
+    <p class="msg" id="trMsg" aria-live="polite"></p>
+    <div class="card" style="display:flex;gap:18px;flex-wrap:wrap;align-items:center">
+      <label style="min-width:160px" id="trDateLbl">Data de Entrada <input id="trDate" type="date"></label>
+      <label style="min-width:180px">Há contador anterior? <select id="previous"><option value="yes">Sim</option><option value="no">Não</option></select></label>
+      <label style="min-width:200px" id="trOtherLbl">Contato da outra contabilidade <input id="trOther" placeholder="Nome e e-mail"></label>
+      <div style="flex:1 1 220px"><div class="progress" aria-hidden="true"><i id="trBar"></i></div><b id="trSent"></b></div>
+    </div>
+    <p id="transitionText" class="callout" aria-live="polite"></p>
+    <div class="card" id="trFormal" style="margin-top:14px"></div>
+    <div class="obs-box" style="margin-top:14px">
+      <p class="sec-label">Observações gerais</p>
+      <p class="mute">Pendências, divergências, data de saída, disponibilização por setor e próximo contato.</p>
+      <ul class="hist" id="trObsList"></ul>
+      <div class="inline-form" style="margin-bottom:0"><label style="flex:1 1 260px">Observação <input id="trObs" placeholder="Ex.: falta o razão de outubro; retorna na sexta"></label><label>Próximo contato <input id="trNext" type="date"></label><button id="trObsAdd">Adicionar</button></div>
+    </div>
+    <div class="card" style="margin-top:14px" id="docWrap">
+      <div class="radar-head"><span class="card-title">Checklist de Documentos</span><div class="actions" style="margin:0"><div class="search"><svg width="16" height="16"><use href="#i-search"/></svg><input id="trDocSearch" type="search" placeholder="Buscar documento…" aria-label="Buscar documento"></div><button class="btn-orange" id="trAddItem"><svg width="15" height="15"><use href="#i-plus"/></svg>Adicionar Item</button></div></div>
+      <div class="table" style="box-shadow:none"><table id="docTable"><thead><tr><th>Documento</th><th>Setor</th><th>Vencimento</th><th>Status</th><th>Responsável · cobrança</th><th>Ações</th></tr></thead><tbody id="docBody"></tbody></table></div>
+      <p id="docTotals" class="mute tight"></p>
+    </div>
+    <div class="card" style="margin-top:14px"><span class="card-title">Histórico</span><ul class="hist" id="trHist"></ul></div>
+  </div>
+</section>
+
+<section class="panel" id="acompanhar" hidden>
+  <div class="page-head"><div class="ph-icon" style="background:hsl(146 50% 43%)"><svg width="26" height="26"><use href="#i-activity"/></svg></div><div class="ph-text"><h1>Acompanhamento</h1><p>Do fim da implantação à passagem de bastão: 1º, 2º e 3º ciclo pela competência de processamento. Agile e Outsourcing: revisões com as áreas. Smart: acompanhamento simples.</p></div>
+    <div class="ph-actions"><button id="acGoPainel" type="button">Painel de revisões</button></div></div>
+  <div id="acTrail" class="card trail-card"></div>
+  <p class="msg" id="inFollow" aria-live="polite" style="margin-bottom:14px"></p>
+  <p class="callout" id="acompCrm" style="margin:0 0 14px"></p>
+  <div class="card" id="acRegra"><p id="firstReview" class="mono"></p></div>
+  <div id="acRevs" class="ac-revs"></div>
+  <div class="card" id="acObrig" style="margin-top:14px"></div>
+  <h3 class="sub">Decisão depois do 3º ciclo</h3>
+  <p class="mute" id="decisionHint"></p>
+  <div class="inline-form">
+    <label>Decisão <select id="decision"><option value="end">Encerrar o acompanhamento</option><option value="ext">Estender o acompanhamento</option></select></label>
+    <label class="extra" hidden>Motivo da extensão <input id="extReason" placeholder="Ex.: dificuldade no envio pelo Portal"></label>
+    <label class="extra" hidden>Responsável <select id="extOwner"><option>Sucesso do Cliente</option><option>Operações</option></select></label>
+    <label class="extra" hidden>Próxima revisão (ciclo extra) <input id="extNext" type="date"></label>
+    <button class="primary" id="saveDecision">Registrar decisão</button>
+  </div>
+  <p class="msg" id="decisionMsg" aria-live="polite"></p>
+  <div class="card" id="acBastao" hidden style="margin-top:14px"></div>
+  <div class="actions"><button data-jump="diario">Abrir o Diário do Cliente</button></div>
+</section>
+
+<section class="panel" id="diario" hidden>
+  <div class="page-head"><div class="ph-icon" style="background:hsl(146 50% 43%)"><svg width="26" height="26"><use href="#i-book"/></svg></div><div class="ph-text"><h1>Diário do Cliente</h1><p>Reclamações, reuniões, ligações, mensagens e evidências — todo contato com o cliente num só lugar.</p></div>
+    <div class="ph-actions"><button class="primary" id="diaNovo" type="button"><svg width="15" height="15"><use href="#i-plus"/></svg>Novo registro</button></div></div>
+  <div class="tabs" role="tablist" aria-label="Abas do Diário"><button role="tab" data-dtab="registro" aria-selected="true">Registro</button><button role="tab" data-dtab="analise" aria-selected="false">Análise</button></div>
+  <div id="dAnalise" hidden></div>
+  <div id="dRegistro">
+    <div class="grid-6 kpis" id="diaKpis" aria-live="polite"></div>
+    <div class="card map-controls">
+      <div class="map-filterbar" id="diaBar"></div>
+      <div class="chips dia-chips" id="diaSetores" aria-label="Setores"></div>
+      <div class="chips dia-chips" id="diaCelulas" aria-label="Células"></div>
+      <p class="mute" style="margin:6px 0 0;font-size:12px">A soma pode ser maior que o total: um registro pode ter mais de um setor ou célula. O Diário é para todos: qualquer área consulta e registra, com autor, área e data.</p>
+    </div>
+    <p class="msg" id="diaryMsg" aria-live="polite"></p>
+    <div id="diaryList"></div>
+    <span id="diaryCompany" hidden></span>
+  </div>
+  <div class="actions"><button data-jump="acompanhar">Voltar ao Acompanhamento</button></div>
+</section>
+
+<!-- OFFBOARDING -->
+<section class="panel" id="offboarding" hidden>
+  <div id="offModule">
+    <div class="page-head">
+      <div class="ph-icon" style="background:hsl(0 72% 55%)"><svg width="26" height="26"><use href="#i-exit"/></svg></div>
+      <div class="ph-text"><h1>Offboarding</h1><p>Saída do cliente: negociação, distrato, comunicação, registros e entregas por setor.</p></div>
+      <div class="ph-actions"><button data-jump="transicao" data-tipo="Saída" data-mode="list"><svg width="15" height="15"><use href="#i-file"/></svg>Transições de saída</button><button class="primary" id="offNew"><svg width="15" height="15"><use href="#i-plus"/></svg>Nova saída</button></div>
+    </div>
+    <div class="tabs" role="tablist" aria-label="Abas do Offboarding">
+      <button role="tab" data-offtab="geral" aria-selected="true"><svg><use href="#i-chart"/></svg>Visão geral</button>
+      <button role="tab" data-offtab="saidas" aria-selected="false"><svg><use href="#i-list"/></svg>Empresas e saídas</button>
+      <button role="tab" data-offtab="kanban" aria-selected="false"><svg><use href="#i-layers"/></svg>Kanban</button>
+      <button role="tab" data-offtab="pend" aria-selected="false"><svg><use href="#i-clock"/></svg>Pendências e prazos</button>
+    </div>
+    <div id="offView"></div>
+    <p class="callout">Prazos padrão de saída: Fiscal e Societário na data de saída · DP +20 dias · Contábil +60 dias, em dias corridos (critério a confirmar no procedimento). Solicitações específicas podem ter prazo próprio.</p>
+  </div>
+  <div id="offFicha" hidden></div>
+  <p class="msg" id="offMsg" aria-live="polite"></p>
+</section>
+
+<section class="panel" id="ti" hidden>
+  <div class="page-head"><div class="ph-icon" style="background:hsl(215 20% 40%)"><svg width="26" height="26"><use href="#i-clipboard"/></svg></div><div class="ph-text"><h1>Especificação para a TI</h1><p>Quem vê e quem atua, de onde vem cada dado, o que cada ação dispara e o que ainda precisa ser validado.</p></div></div>
+  <div class="tabs" role="tablist" aria-label="Seções da especificação">
+    <button role="tab" data-tab="perm" aria-selected="true">Permissões</button>
+    <button role="tab" data-tab="acoes" aria-selected="false">Ações e retornos</button>
+    <button role="tab" data-tab="dados" aria-selected="false">Dados</button>
+    <button role="tab" data-tab="decisoes" aria-selected="false">Pontos de decisão</button>
+    <button role="tab" data-tab="aceite" aria-selected="false">Critérios de aceite</button>
+    <button role="tab" data-tab="crmcampos" aria-selected="false">Campos do CRM</button>
+    <button role="tab" data-tab="acessos" aria-selected="false">Checklist de Permissões</button>
+    <button role="tab" data-tab="revisoes" aria-selected="false">Revisões e confirmações</button>
+    <button role="tab" data-tab="modulos" aria-selected="false">Módulos do Radar</button>
+    <button role="tab" data-tab="skills" aria-selected="false">Skills do offboarding</button>
+    <button role="tab" data-tab="ajustes" aria-selected="false">Ajustes propostos</button>
+    <button role="tab" data-tab="validar" aria-selected="false">A validar</button>
+  </div>
+
+  <div class="tabpanel" id="tab-perm">
+    <div class="table"><table><thead><tr><th>Módulo</th><th>Quem visualiza</th><th>Quem atua</th></tr></thead><tbody>
+      <tr><td class="wrap-t"><strong>CRM Comercial</strong></td><td class="wrap-t">Comercial e gestores autorizados</td><td class="wrap-t">Comercial registra a contratação, corrige os dados de origem e encaminha a empresa. Confirmar com a TI quais campos e eventos estão disponíveis.</td></tr>
+      <tr><td class="wrap-t"><strong>Onboarding → Implantações</strong></td><td class="wrap-t">Operações, Sucesso do Cliente, gestores e áreas técnicas conforme a atividade</td><td class="wrap-t">Operações executa o Backoffice. Nicole conduz as boas-vindas e o follow-up. Cada área atualiza suas tarefas técnicas.</td></tr>
+      <tr><td class="wrap-t"><strong>Cartão do Comercial</strong></td><td class="wrap-t">Operações e Sucesso do Cliente, conforme os campos necessários</td><td class="wrap-t">Operações confere dados para cadastro e transição. Correções no dado de origem voltam ao Comercial. Definir acesso a valores e condições contratuais por papel.</td></tr>
+      <tr><td class="wrap-t"><strong>Mapa de Inclusão</strong></td><td class="wrap-t">Em revisão: Operações e gestores ou supervisores responsáveis. Sallin recebe o pacote quando aplicável. Após aprovação, todos os colaboradores consultam a versão publicada.</td><td class="wrap-t">Operações prepara o mapa. Sallin valida o pacote de Agile e Outsourcing. Gestores e supervisores registram considerações e aceites.</td></tr>
+      <tr><td class="wrap-t"><strong>Transição contábil → Entrada</strong></td><td class="wrap-t">Operações, áreas técnicas envolvidas e Sucesso do Cliente, para acompanhar o andamento</td><td class="wrap-t">Operações solicita e acompanha a entrega. Cada área confere seus documentos. A contabilidade anterior usa o canal de entrega autorizado para aquele processo.</td></tr>
+      <tr><td class="wrap-t"><strong>Acompanhamento → Diário do Cliente</strong></td><td class="wrap-t">Sucesso do Cliente, Operações, gestores e áreas envolvidas, conforme papel</td><td class="wrap-t">Nicole acompanha e agenda revisões. Áreas registram seus retornos. Operações trata dificuldades diretamente com o cliente e registra a solução.</td></tr>
+    </tbody></table></div>
+    <p class="callout">Aplicar permissões de leitura, escrita e aprovação também no servidor. Restringir observações internas, documentos e anexos conforme o papel e a empresa.</p>
+  </div>
+
+  <div class="tabpanel" id="tab-acoes" hidden>
+    <div class="table"><table><thead><tr><th>Ação de origem</th><th>Destino</th><th>Retorno que o Dashboard precisa mostrar</th></tr></thead><tbody>
+      <tr><td class="wrap-t">Comercial encaminha empresa contratada</td><td class="wrap-t">CRM Comercial → Onboarding → Implantações → Cartão do Comercial</td><td class="wrap-t">Empresa recebida, responsável, próxima ação e dados faltantes para cadastro ou transição.</td></tr>
+      <tr><td class="wrap-t">Operações cadastra no Athenas e usa <strong>Confirmar no Radar</strong></td><td class="wrap-t">O Radar busca o CNPJ no Athenas e cria a implantação conforme o modelo indicado pelo CRM, Padrão ou Operação Outsourcing. A empresa aparece no Mapa de Inclusão.</td><td class="wrap-t">Confirmação por estabelecimento e links para ficha e mapa. Se a consulta falhar, indicar erro e permitir nova tentativa sem duplicar.</td></tr>
+      <tr><td class="wrap-t">Nicole agenda ou remarca a <strong>reunião de boas-vindas</strong></td><td class="wrap-t">Agendamento existente da ficha, no bloco <strong>Reunião de onboarding</strong></td><td class="wrap-t">Cartão, ficha e Dashboard exibem a mesma data, hora e situação. Se faltar data, mostrar <strong>A agendar</strong> e atribuir a ação de contatar o cliente. Registrar remarcações no histórico.</td></tr>
+      <tr><td class="wrap-t">Operações identifica contador anterior</td><td class="wrap-t">Transição contábil → Entrada → processo da empresa</td><td class="wrap-t">Link para o processo, documentos recebidos e pendentes por setor e próxima cobrança ou conferência. Sem contador anterior, exibir <strong>Não se aplica</strong>.</td></tr>
+      <tr><td class="wrap-t">Operações prepara o mapa para seguir</td><td class="wrap-t">Smart e filiais seguem direto na triagem inicial. Agile e Outsourcing enviam <strong>documentos e mapa ao Sallin</strong>.</td><td class="wrap-t">Na rota do Sallin, mostrar <strong>Aguardando validação do Sallin</strong> ou <strong>Em ajuste</strong>, com responsável e versão. Após validação, encaminhar ao aceite dos gestores e supervisores. O aceite das áreas também se aplica à rota direta.</td></tr>
+      <tr><td class="wrap-t">Gestores e supervisores registram considerações e aceites</td><td class="wrap-t">Mapa de Inclusão → revisão da versão enviada aos gestores</td><td class="wrap-t">Exibir versão, grupos pendentes e retornos. Se houver ajustes, Operações recebe o apontamento e a versão corrigida segue a regra de reaprovação definida pela TI.</td></tr>
+      <tr><td class="wrap-t">Versão aprovada é disponibilizada</td><td class="wrap-t">Mapa publicado → consulta para todos os colaboradores → notificação <strong>Chegada de empresa nova</strong></td><td class="wrap-t">Mostrar versão, data e link publicado. A notificação sai após a disponibilização e é registrada para evitar disparos duplicados em reprocessamentos.</td></tr>
+      <tr><td class="wrap-t">Operações realiza treinamento</td><td class="wrap-t">Checklist de Implantação → registro do treinamento e link do Checklist de Permissões</td><td class="wrap-t">Treinamento realizado e formulário aguardando retorno, com materiais e gravação quando disponíveis.</td></tr>
+      <tr><td class="wrap-t">Cliente devolve o Checklist de Permissões</td><td class="wrap-t">Radar → fila de Operações → Athenas Online, Agidesk e Portal do Cliente, conforme aplicável</td><td class="wrap-t">Tarefa para conferir usuários e permissões por plataforma. Identificar obrigatoriamente o responsável pelo envio de documentos. O link do checklist é vinculado à empresa e ao contato autorizado.</td></tr>
+      <tr><td class="wrap-t">Operações confirma criação dos acessos</td><td class="wrap-t">Atualiza a ficha e envia orientações de acesso ao contato autorizado pelo canal oficial</td><td class="wrap-t">Estados distintos para <strong>Acessos criados</strong> e <strong>Orientações enviadas</strong>. Registrar data e canal. Usar o mecanismo oficial de primeiro acesso de cada plataforma.</td></tr>
+      <tr><td class="wrap-t">Nicole agenda a primeira revisão nas boas-vindas</td><td class="wrap-t">Ficha de Implantação → agenda do Acompanhamento</td><td class="wrap-t">A primeira revisão já fica visível antes de iniciar o acompanhamento. A referência é após 30 dias da empresa na Contplan.</td></tr>
+      <tr><td class="wrap-t">Implantação e cadastro nas plataformas concluídos</td><td class="wrap-t">Ficha → Acompanhamento</td><td class="wrap-t">Transferir o caso para Acompanhamento com histórico, pendências, agendamentos e links existentes.</td></tr>
+      <tr><td class="wrap-t">Área apresenta seu retorno em uma revisão</td><td class="wrap-t">Acompanhamento → revisão vinculada ao cliente e ao mês processado</td><td class="wrap-t">Registrar por setor documentos recebidos, facilidade de acesso, dificuldades no processamento ou nas plataformas e próxima ação.</td></tr>
+      <tr><td class="wrap-t">Nicole ou Operações identifica dificuldade</td><td class="wrap-t">Registro no Diário do Cliente e atribuição da tratativa a Operações</td><td class="wrap-t">Operações fala diretamente com o cliente, resolve ou orienta, registra o retorno e deixa a solução visível para a Nicole.</td></tr>
+      <tr><td class="wrap-t">Três revisões realizadas</td><td class="wrap-t">Acompanhamento → avaliação de adaptação e decisão de encerramento</td><td class="wrap-t">Registrar avaliação do cliente e da equipe sobre uso, envio de documentos no Portal, necessidade de ajuda e treinamentos adicionais. O acompanhamento costuma durar 90 dias. Em caso de extensão, registrar motivo, responsável e próxima revisão.</td></tr>
+    </tbody></table></div>
+  </div>
+
+  <div class="tabpanel" id="tab-dados" hidden>
+    <details open><summary>Cartão do Comercial</summary><p>Razão social, CNPJ, matriz e filiais, grupo, endereço, natureza jurídica, tributação, célula, competência, serviços, ERP, contato principal, documentos já recebidos e existência de contador anterior. Se houver contador anterior, indicar contato e última competência sob responsabilidade dele. A reunião de boas-vindas é exibida a partir da ficha. Destacar campos faltantes ou inconsistentes, como telefone no campo de e-mail.</p></details>
+    <details><summary>Ficha de Implantação</summary><p>Reaproveitar modelos, introdução, competência, data âncora, questionários e checklist atual. O modelo Outsourcing tem Pré-Onboarding. O checklist inclui Backoffice, Boas-Vindas, Implantação CS, DP, Fiscal, Contábil e Fechamento. Preservar consulta por etapa ou data, prazos, observações, anexos e motivo de N/A. Revisar a atribuição do Backoffice, que hoje aparece como CS em parte do Radar.</p></details>
+    <details><summary>Mapa de Inclusão</summary><p>Reaproveitar Cadastro, Contatos do Cliente, Tributação, Filiais, Informações do Cliente, Certidões e Situação Fiscal, Observações e Questionário. Manter origem dos dados, histórico, PDF, versão e aceites vinculados à versão. Quando uma observação exigir providência, preservar o caminho para chamado no Suporte vinculado ao cliente.</p></details>
+    <details><summary>Transição de entrada</summary><p>Exibir status e totais por setor, com referência ao processo. Incluir último balanço ou balancete fechado e demais itens aplicáveis. Usar o mesmo critério de N/A no cartão e no checklist quando a empresa não tiver contador anterior.</p></details>
+    <details><summary>Diário do Cliente</summary><p>Reaproveitar Registro e Análise para reuniões, ligações, mensagens, reclamações e evidências. Vincular o registro ao cliente e, quando aplicável, à revisão ou tratativa. Manter o Diário disponível na ficha também para clientes antigos e após o encerramento do acompanhamento.</p></details>
+  </div>
+
+  <div class="tabpanel" id="tab-decisoes" hidden>
+    <ol class="dec">
+      <li><div><b>Dashboard e atalhos no Radar</b><span>Busca na base autorizada por nome, CNPJ ou código. Filtros de equipe, responsável, célula, prazo, status da reunião e etapa. Ordenar pela próxima ação e incluir casos de meses anteriores. Separar a situação da implantação, a do mapa, a da transição e a do acompanhamento.</span></div></li>
+      <li><div><b>Vínculos entre módulos</b><span>Usar identificadores do CRM, do estabelecimento e da implantação. Manter histórico de alterações e registrar falhas de integração. Na ausência de integração confirmada, oferecer link e registro manual com identificação de quem confirmou a ação.</span></div></li>
+      <li><div><b>Agenda de acompanhamento</b><span>Três revisões, a primeira após 30 dias e as demais conforme agendamento. Confirmar a data-base no Radar, como aproveitar as tarefas de revisão existentes e quais critérios habilitam o encerramento ou a extensão.</span></div></li>
+      <li><div><b>Regras de implantação</b><span>Confirmar a contagem, em dias úteis ou corridos, do prazo de até dois dias para cadastros e mapa. Validar o roteamento quando a filial também estiver em uma célula Agile ou Outsourcing e quais grupos devem dar aceite por célula.</span></div></li>
+      <li><div><b>Integrações e acesso</b><span>Confirmar os campos do CRM, interfaces de Athenas e plataformas, regras de notificação, acesso a informações financeiras, escopo da revisão de mapas e ambiente de homologação.</span></div></li>
+    </ol>
+  </div>
+
+  <div class="tabpanel" id="tab-aceite" hidden>
+    <p class="mute">Lista para a homologação. Marque conforme cada critério for validado. A marcação vale só nesta tela.</p>
+    <div class="progress" aria-hidden="true"><i id="accBar"></i></div>
+    <p id="accCount" class="mute" aria-live="polite"></p>
+    <div class="check" id="accList"></div>
+  </div>
+  <div class="tabpanel" id="tab-crmcampos" hidden><p class="mute" style="margin-bottom:10px">Campos do Cartão do Comercial. Quem preenche é sempre o Comercial, no CRM. A obrigatoriedade por tipo de cartão é uma proposta a validar.</p>
+    <div class="table"><table><thead><tr><th>Bloco</th><th>Campo</th><th>Quem lê</th><th>Origem</th><th>Obrigatório em</th><th>Alimenta</th></tr></thead><tbody id="crmFieldRows"></tbody></table></div>
+    <h3 class="sub">Problemas de qualidade vistos em 7 cartões reais</h3>
+    <ol class="dec" id="crmQualidade"></ol></div>
+  <div class="tabpanel" id="tab-acessos" hidden>
+    <p class="callout" style="margin-top:0"><strong>Nota:</strong> nomes de rotas e tabelas são sugestão. Ninguém acessou a API do Radar.</p>
+    <h3 class="sub">Rotas</h3>
+    <div class="table"><table><thead><tr><th>Rota (sugestão)</th><th>Quem chama</th><th>O que faz</th></tr></thead><tbody>
+      <tr><td class="mono">POST /onboarding/{id}/convite-acesso</td><td>Operações (Radar)</td><td class="wrap-t">Gera o convite: token assinado pelo Radar com a empresa dentro. Se já existe convite ativo, devolve o mesmo.</td></tr>
+      <tr><td class="mono">DELETE /convite-acesso/{id}</td><td>Operações (Radar)</td><td class="wrap-t">Revoga o link. Depois disso, abrir ou enviar devolve "link encerrado" (410).</td></tr>
+      <tr><td class="mono">POST /acessos/{token}/abertura</td><td>Página pública</td><td class="wrap-t">Registra que o cliente abriu o link (aviso "Cliente abriu o link").</td></tr>
+      <tr><td class="mono">POST /acessos/{token}/solicitacao</td><td>Página pública</td><td class="wrap-t">Recebe o formulário, valida no servidor, grava, gera o protocolo ACE-aaaa-nnnnnn e anexa ao onboarding. Reenvio com o mesmo conteúdo enquanto está Recebido não duplica.</td></tr>
+      <tr><td class="mono">GET /onboarding/{id}/solicitacao-acesso</td><td>Operações (Radar)</td><td class="wrap-t">Consulta usuários, plataformas, permissões, responsável pelos documentos e histórico.</td></tr>
+      <tr><td class="mono">PATCH /solicitacao-acesso/{id}/status</td><td>Operações (Radar)</td><td class="wrap-t">Em conferência, Pendente de ajuste (com observação; o mesmo link volta a receber), Acessos criados, Orientações enviadas (data e canal), Concluído (fecha o link).</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">Tabelas</h3>
+    <div class="table"><table><thead><tr><th>Tabela (sugestão)</th><th>Guarda</th></tr></thead><tbody>
+      <tr><td class="mono">convite_acesso</td><td class="wrap-t">empresa (vem sempre do convite), token, criado por, enviado para, datas de envio, abertura e revogação, validade.</td></tr>
+      <tr><td class="mono">solicitacao_acesso</td><td class="wrap-t">convite, protocolo, quem preencheu, consentimento LGPD, status, observação de ajuste, acessos criados (data, plataformas), orientações enviadas (data, canal).</td></tr>
+      <tr><td class="mono">solicitacao_usuario</td><td class="wrap-t">nome, cargo, e-mail, telefone, plataformas (Athenas, Agidesk, Portal do Cliente), <b>permissions</b> (DP, Contábil, Fiscal, Financeiro, Societário), <b>companies</b> (empresas do grupo), responsável pelo envio de documentos, observações.</td></tr>
+      <tr><td class="mono">solicitacao_historico</td><td class="wrap-t">quem mudou o quê e quando (abertura, envio, reenvio, ajuste, conferência, conclusão).</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">Segurança e dados</h3>
+    <ol class="dec" id="acsSeg"></ol>
+    <h3 class="sub">Lacunas entre a planilha e a proposta do fluxo</h3>
+    <ol class="dec" id="acsLacunas"></ol>
+  </div>
+  <div class="tabpanel" id="tab-revisoes" hidden>
+    <p class="callout" style="margin-top:0"><strong>Mudanças propostas ao Radar:</strong> o aviso fixo (pop-up) para o gestor confirmar a revisão e o convite ao cliente depois de todos confirmarem. Nomes de tabelas são sugestão.</p>
+    <div class="table"><table><thead><tr><th>Ponto</th><th>Proposta</th></tr></thead><tbody>
+      <tr><td><b>Etapas</b></td><td class="wrap-t">Onboarding → 1º ciclo → 2º ciclo → 3º ciclo → Passagem de bastão. A mesma empresa do começo ao fim; concluir um ciclo libera o próximo. Concluído o 3º ciclo, decidir encerrar ou estender (ciclo extra com motivo, responsável e competência).</td></tr>
+      <tr><td><b>Datas</b></td><td class="wrap-t">Pela competência: a revisão da competência M acontece entre os 5 últimos dias úteis de M+1 e os 5 primeiros de M+2. O Radar mostra "revisar entre DD/MM e DD/MM" e propõe horários livres na janela.</td></tr>
+      <tr><td><b>Quem pede a confirmação</b></td><td class="wrap-t">Sucesso do Cliente, depois de pré-agendar com o cliente. Uma revisão pode ter várias sessões (data, horário, áreas, contato, e-mails, link).</td></tr>
+      <tr><td><b>Quem responde</b></td><td class="wrap-t">O supervisor da célula de cada área (DP, Fiscal, Contábil), vindo do cadastro de usuários e perfis do Radar. Cada gestor só vê e responde a sua área: Posso, Não posso ou Sugerir outro horário, com o tempo necessário em minutos, e depois "material pronto".</td></tr>
+      <tr><td><b>O que dispara o aviso</b></td><td class="wrap-t">"Pedir confirmação aos gestores" e qualquer mudança de data ou horário de uma sessão já pedida (o Radar pede de novo).</td></tr>
+      <tr><td><b>O que dispara o lembrete</b></td><td class="wrap-t">Gestor sem resposta há N dias úteis (padrão 2, configurável): alerta no painel, no Dashboard e botão "Lembrar".</td></tr>
+      <tr><td><b>Status automático</b></td><td class="wrap-t">Indisponível ou sugestão de horário → "Aguardando confirmação interna" e a sugestão aparece para o Sucesso do Cliente decidir (aceitar ou manter). Todos confirmaram → "Revisão agendada". Convite enviado → "Em preparação".</td></tr>
+      <tr><td><b>Barra de 45 minutos</b></td><td class="wrap-t">Por sessão, dividida por setor na ordem Sucesso do Cliente → DP → Fiscal → Contábil; alerta quando a soma passa. Duração padrão configurável. O cronograma calcula o horário de cada setor e mostra "A definir" a partir de quem não confirmou.</td></tr>
+      <tr><td><b>Agenda do gestor</b></td><td class="wrap-t">Proposta: a confirmação não grava na agenda pessoal (Outlook ou Teams); só o convite ao cliente gera evento. A validar.</td></tr>
+      <tr><td><b>Registro</b></td><td class="wrap-t">Experiência do cliente, prazos, feedback, compromissos, relato por setor, avaliação, perfil, ata com "Resumir ata" (skill). Registrar grava no Diário de cada empresa da revisão (revisão conjunta: mesmo grupo econômico).</td></tr>
+      <tr><td><b>Passagem de bastão</b></td><td class="wrap-t">Resumo (perfil, compromissos, pendências, particularidades) enviado aos supervisores e responsáveis das áreas; particularidades gravadas no Cadastro; pesquisa NPS do onboarding; entrada na carteira ativa e no Índice SC.</td></tr>
+      <tr><td><b>Tabelas (sugestão)</b></td><td class="wrap-t mono">revisao · revisao_sessao · revisao_confirmacao (setor, gestor, status, minutos, sugestão, pedido_em, respondido_em, material_pronto) · revisao_historico</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="tabpanel" id="tab-modulos" hidden>
+    <p class="callout" style="margin-top:0"><strong>Regra:</strong> não duplicar. A Jornada liga cada etapa ao módulo que já existe no Radar: atalho, item do checklist ou destino do dado.</p>
+    <div class="table"><table><thead><tr><th>Módulo (já existe)</th><th>Onde entra na Jornada</th><th>Ajuste proposto</th></tr></thead><tbody>
+      <tr><td><b>Clientes › Skills</b></td><td class="wrap-t">Botões do Cartão de Saída, da revisão e do questionário rodam a skill do módulo; última execução, erro e log ficam lá.</td><td class="wrap-t">Novo setor Sucesso do Cliente com Preencher saída, Gerar distrato, Resumir ata e Separar o questionário por área.</td></tr>
+      <tr><td><b>Admin › Usuários Portal Cliente</b></td><td class="wrap-t">Concluir o Checklist de Permissões cria os usuários com os módulos liberados e registra na Auditoria. Na saída, um passo inativa os usuários depois das entregas.</td><td class="wrap-t">Integração do formulário com o cadastro de usuários e a Auditoria.</td></tr>
+      <tr><td><b>Cadastro de Clientes › Contatos</b></td><td class="wrap-t">Confirmar no Radar leva os contatos por área do Cartão do Comercial. Checklist: "Contatos por área completos". A skill de saída lê o e-mail do sócio daqui.</td><td class="wrap-t">Preencher a aba a partir do cartão (hoje 186 empresas sem contato).</td></tr>
+      <tr><td><b>Distribuição de Lucros</b></td><td class="wrap-t">Checklist: vincular sócios e Conta Sócios. A obrigação do dia 5 lê este módulo. Na saída, encerrar o controle na última competência.</td><td class="wrap-t">Empresa nova entra no módulo durante o onboarding.</td></tr>
+      <tr><td><b>Comunicados &amp; NPS</b></td><td class="wrap-t">Pesquisa NPS na passagem de bastão (onboarding) e na saída.</td><td class="wrap-t">Usar Comunicados para boas-vindas e comunicação de saída (a validar).</td></tr>
+      <tr><td><b>Processos (POPs)</b></td><td class="wrap-t">"Ver como fazer" em cada etapa do checklist e em cada fase do offboarding.</td><td class="wrap-t">Publicar o POP de Onboarding (dono: Operações) e o POP de Offboarding (dono: Sucesso do Cliente), com revisão periódica (sugestão: a cada 90 dias; a validar).</td></tr>
+      <tr><td><b>Cadastro de Clientes › Churn</b></td><td class="wrap-t">Entradas e saídas por competência no Offboarding: entrada na competência de entrada, saída na última competência, motivo padronizado.</td><td class="wrap-t">O Cartão de Saída alimenta a aba.</td></tr>
+      <tr><td><b>Cadastro de Clientes › Sucesso do Cliente (Indicadores, Ranking de Risco IA, Alertas)</b></td><td class="wrap-t">Bloco "Saúde dos clientes" no Dashboard: empresas novas pelo semáforo do onboarding e ativas pelo Índice SC, com o mesmo componente (nota de 0 a 10 e a mesma cor). Na ficha: etapa, nota e alertas com Tratar, Descartar e Registrar no Diário. Na passagem de bastão a empresa passa a ser acompanhada no Índice SC.</td><td class="wrap-t">Semáforo do onboarding para cobrir quem ainda não tem índice (hoje só 45 de 970 matrizes têm).</td></tr>
+      <tr><td><b>Diário do Cliente</b></td><td class="wrap-t">Aberto a todas as áreas: quem vê (todos), quem edita (todos, com autor, área e data em cada registro), de onde vêm os dados (registros manuais, revisões, ata resumida, alertas, NPS). Filtro por área e análise por área.</td><td class="wrap-t">Quem pode apagar: a validar.</td></tr>
+      <tr><td><b>Particularidades · Responsável IRPF · Grupos Econômicos · Tags e Complexidade</b></td><td class="wrap-t">Confirmar no Radar cria o registro de IRPF (se o cartão disser Sim) e vincula ou cria o grupo. Tags e complexidade aparecem como sugestão com "Aplicar". Particularidades gravadas na passagem de bastão.</td><td class="wrap-t">Preencher a partir do cartão (hoje Particularidades está vazia).</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">Regra do IRRF na distribuição de lucros</h3>
+    <p class="mute">O módulo Distribuição de Lucros já trata a regra do IRRF (Lei 15.270/2025). A demonstração não calcula imposto: só lê se a empresa está vinculada e se informou no prazo.</p>
+    <h3 class="sub">Módulos que não foram lidos (a validar antes de fechar)</h3>
+    <p class="mute">Protocolo, Responsáveis IRPF, Retenções, Sindicatos, Cérebro, Minhas ContCoins, Suporte, Meu Painel e as abas Grupos Econômicos, Complexidade, Responsável IRPF e Tags do Cadastro. Sindicatos e Retenções provavelmente importam para DP e Fiscal da empresa nova; Protocolo talvez para a devolução de documentos na saída.</p>
+  </div>
+  <div class="tabpanel" id="tab-skills" hidden>
+    <p class="callout" style="margin-top:0"><strong>Proposta ao Radar.</strong> Duas skills dentro do Cartão de Saída. A skill sugere e a pessoa confirma: nada vai para assinatura sem confirmação. Regras do guia "Como fazer um distrato" (Sucesso do Cliente, 17/11/2026). Nomes de rotas e tabelas são sugestão.</p>
+    <h3 class="sub">Quem aciona, de onde vêm os dados, o que é gravado, quem aprova</h3>
+    <div class="table"><table><thead><tr><th>Skill</th><th>Quem aciona</th><th>De onde vêm os dados</th><th>O que é gravado</th><th>Quem aprova</th></tr></thead><tbody>
+      <tr><td><b>Preencher saída</b></td><td class="wrap-t">Sucesso do Cliente, pesquisando nome ou CNPJ no Cartão de Saída</td><td class="wrap-t">Cadastro de Clientes do Radar (dados do Athenas), Receita Federal (situação, razão social, endereço, quadro de sócios, filiais), Athenas (representante e CPF), Contatos do Radar (e-mail do sócio), contrato de prestação de serviços (início, cláusula e prazo do aviso), relatório de contas a receber (inadimplência)</td><td class="wrap-t">Cada campo com a sua origem; divergências Radar × Receita e a escolha feita; empresas do grupo e filiais marcadas; datas e prazos; pendência "corrigir o cadastro" para Operações quando vale o valor da Receita; log de execução</td><td class="wrap-t">A pessoa confere, resolve as divergências e confirma o cartão</td></tr>
+      <tr><td><b>Gerar distrato</b></td><td class="wrap-t">Sucesso do Cliente, depois do cartão confirmado</td><td class="wrap-t">Cartão de Saída confirmado + regras do guia (modelo) + dados fixos da Contplan</td><td class="wrap-t">Modelo sugerido e o confirmado (com o motivo da troca), cada versão do distrato com os dados usados, conferência final, envio para assinatura (data, destinatário, Vanessa em cópia), log de execução</td><td class="wrap-t">Vanessa valida a saída; a pessoa confere página por página e envia</td></tr>
+    </tbody></table></div>
+    <h3 class="sub">Regras do modelo (na ordem do guia)</h3>
+    <ol class="dec" id="skModelos"></ol>
+    <h3 class="sub">Segurança e rastreabilidade</h3>
+    <ol class="dec" id="skSeg"></ol>
+    <h3 class="sub">Rotas e tabelas (sugestão)</h3>
+    <div class="table"><table><thead><tr><th>Rota ou tabela</th><th>Para quê</th></tr></thead><tbody>
+      <tr><td class="mono">POST /saidas/{id}/skill/preencher</td><td class="wrap-t">Roda a skill 1 e devolve o cartão com origem por campo e divergências. Não grava nada sem a confirmação.</td></tr>
+      <tr><td class="mono">POST /saidas/{id}/cartao/confirmar</td><td class="wrap-t">Grava o cartão confirmado, as escolhas das divergências e quem sai do grupo.</td></tr>
+      <tr><td class="mono">POST /saidas/{id}/distrato</td><td class="wrap-t">Gera uma nova versão (PDF A4) com o modelo confirmado. Nunca sobrescreve versões anteriores.</td></tr>
+      <tr><td class="mono">POST /saidas/{id}/distrato/{versao}/assinatura</td><td class="wrap-t">Envia para o Idea Signer (se houver API), com a Vanessa em cópia, e grava o status "enviado, aguardando assinatura".</td></tr>
+      <tr><td class="mono">cartao_saida · cartao_saida_campo</td><td class="wrap-t">Campos, valor, origem (Radar, Receita, Athenas, Contatos, Contrato, Manual), divergência e escolha.</td></tr>
+      <tr><td class="mono">distrato_versao · skill_execucao</td><td class="wrap-t">Versões com os dados usados e o arquivo; log de cada execução (quem, quando, entrada, resultado).</td></tr>
+    </tbody></table></div>
+  </div>
+  <div class="tabpanel" id="tab-ajustes" hidden><p class="mute" style="margin-bottom:10px">Repetições e inconsistências vistas no Radar real. A demonstração já mostra a versão enxuta.</p><ol class="dec" id="ajustesList"></ol></div>
+  <div class="tabpanel" id="tab-validar" hidden><p class="mute" style="margin-bottom:10px">Pontos que dependem da Vanessa ou da TI. A demonstração não decide estas regras.</p><ol class="dec" id="validarList"></ol></div>
+</section>
+
+<section class="panel" id="fluxo" hidden>
+  <div class="page-head"><div class="ph-icon" style="background:hsl(215 20% 40%)"><svg width="26" height="26"><use href="#i-flow"/></svg></div><div class="ph-text"><h1>Fluxograma da Jornada</h1><p>A mesma empresa fictícia, do Comercial ao acompanhamento e à saída.</p></div></div>
+
+  <h3 class="sub">1. Do Comercial à implantação</h3>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["CRM Comercial · acesso bloqueado na demonstração"] --> B["Comercial preenche o cartão e anexa os documentos iniciais"]
+    B --> C["Empresa teste aparece em Onboarding → Implantações"]
+    C --> D["Vanessa abre o Cartão do Comercial pelo ícone ⓘ"]
+    D --> E{"Dados suficientes para cadastrar?"}
+    E -- "Não" --> F["Operações indica o que falta e solicita correção ao Comercial"]
+    F --> D
+    E -- "Sim" --> G["Operações cadastra a empresa no Athenas"]
+    G --> H["Confirmar no Radar cria a ficha pelo modelo indicado pelo CRM"]
+    H --> I["Acompanhar checklist, responsáveis, prazos e próximas ações"]</pre></div>
+  <p>No Dashboard, a Vanessa vê as <strong>entradas do mês e os casos de meses anteriores</strong>. O teste é abrir a empresa pelo nome, consultar o cartão pelo ⓘ e verificar como o andamento aparece em <strong>Dashboard, Fluxo e Cascata</strong>. As abas <strong>Etapas, Grupos e Atividades</strong> mostram de onde vêm as tarefas do checklist.</p>
+  <div class="actions"><button data-jump="jornada">Testar no Dashboard</button><button data-jump="onboarding">Abrir a ficha</button></div>
+
+  <h3 class="sub">2. Boas-vindas e preparação das plataformas</h3>
+  <p>O agendamento da Nicole pode avançar enquanto Operações cuida do Backoffice. As duas frentes ficam ligadas à mesma ficha.</p>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Ficha da empresa teste"] --> B{"Boas-vindas já agendadas?"}
+    B -- "Não" --> C["Nicole contata o cliente e marca a reunião"]
+    B -- "Sim" --> D["Dashboard, cartão e ficha mostram a mesma data e hora"]
+    C --> D
+    D --> E["Áreas preparam suas perguntas e Nicole conduz as boas-vindas"]
+    E --> F["Registrar combinados e agendar a primeira revisão para os 30 dias"]
+    F --> G["Registrar envio de ata, gravação e contatos após a reunião"]
+
+    A --> H["Operações executa o Backoffice e prepara as plataformas"]
+    H --> I["Marcar o treinamento e enviar convite com link da sala e dicas"]
+    I --> J["Treinamento realizado: link do Checklist de Permissões ao cliente"]
+    J --> K["Cliente preenche o formulário; chega em Formulários recebidos; Operações confere, cria acessos e envia orientações"]</pre></div>
+  <p>O checklist também acompanha as atividades de <strong>CS, DP, Fiscal e Contábil</strong>, além do <strong>Fechamento</strong>. No modelo <strong>Outsourcing</strong>, existe ainda o <strong>Pré-Onboarding</strong> do Comercial.</p>
+
+  <h3 class="sub">3. Mapa de Inclusão e Transição Contábil</h3>
+  <p>São dois módulos vinculados à empresa teste. O <strong>Mapa de Inclusão</strong> tem uma rota de validação conforme o caso. A <strong>Transição de Entrada</strong> é aberta quando a empresa vem de outra contabilidade.</p>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Operações prepara o Mapa de Inclusão"] --> B{"Qual é a rota?"}
+    B -- "Smart ou filial" --> C["Aprovação imediata na triagem"]
+    B -- "Agile ou Outsourcing" --> D["Enviar documentos e mapa ao Sallin para validação"]
+    D -- "Ajustes solicitados" --> A
+    C --> E["Gestores e supervisores revisam e registram os aceites"]
+    D -- "Validado" --> E
+    E -- "Considerações com ajuste" --> A
+    E -- "Aprovado" --> F["Versão aprovada fica disponível a todos os colaboradores"]
+    F --> G["Radar notifica a chegada da empresa nova"]</pre></div>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A{"Tem contador anterior?"}
+    A -- "Não" --> B["Transição marcada como Não se aplica"]
+    A -- "Sim" --> C["Operações abre Transição contábil → Entrada"]
+    C --> D["Solicitar documentos e informações à contabilidade anterior"]
+    D --> E["Registrar recebimentos e pendências por setor"]
+    E --> F["Áreas conferem o material e apontam o que falta"]
+    F -- "Faltam itens ou esclarecimentos" --> D
+    F -- "Material conferido" --> G["Atualizar o andamento na ficha e no Dashboard"]</pre></div>
+  <p>Na demonstração, a Vanessa pode testar o recebimento de um documento, como o <strong>último balanço ou balancete fechado</strong>, e ver a pendência atualizar na ficha. No mapa, ela pode acompanhar o que muda entre <strong>em revisão</strong>, <strong>aprovado</strong> e <strong>disponível aos colaboradores</strong>.</p>
+  <div class="actions"><button data-jump="mapa">Testar o Mapa</button><button data-jump="transicao">Testar a Transição</button></div>
+
+  <h3 class="sub">4. Acompanhamento e Diário do Cliente</h3>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Implantação concluída e cliente cadastrado nas plataformas"] --> B["Empresa teste aparece em Acompanhamento"]
+    B --> C["Primeira revisão aos 30 dias já aparece agendada"]
+    C --> D["Realizar três revisões e registrar o retorno de cada setor"]
+    D --> E["Avaliar processamento, documentos, acessos e adaptação"]
+    E --> F{"Cliente precisa de apoio?"}
+    F -- "Sim" --> G["Registrar no Diário do Cliente e encaminhar a Operações"]
+    G --> H["Operações trata com o cliente e registra o retorno para Nicole"]
+    H --> I{"Acompanhamento pode ser encerrado?"}
+    F -- "Tudo certo" --> I
+    I -- "Sim" --> J["Encerrar o acompanhamento e manter o histórico"]
+    I -- "Ainda precisa de apoio" --> K["Registrar motivo da extensão e próxima ação"]
+    K --> E</pre></div>
+  <p>O acompanhamento costuma durar <strong>90 dias</strong>. Nas revisões, cada setor relata como foi o mês de processamento, e a equipe avalia com o cliente se ele consegue usar as plataformas e enviar documentos ou se precisa de mais auxílio e treinamento. O <strong>Diário do Cliente</strong> continua disponível após o encerramento e também pode ser usado para registrar pontos de atenção de clientes antigos.</p>
+  <h3 class="sub">5. Offboarding e Transição de Saída</h3>
+  <div class="diagram"><pre class="mermaid">flowchart TD
+    A["Cliente solicita a saída e informa o motivo"] --> B["Distrato formalizado"]
+    B --> C["Data de encerramento"]
+    C --> D["Última competência de responsabilidade da Contplan"]
+    D --> E["Transição de Saída aberta em Documentos"]
+    E --> F["Cada área entrega ao cliente ou à nova contabilidade, com evidência"]
+    F --> G{"Entregas obrigatórias concluídas?"}
+    G -- "Não" --> F
+    G -- "Sim" --> H["Saída concluída e motivo agregado para a gestão"]</pre></div>
+  <div class="actions"><button data-jump="offboarding">Testar o Offboarding</button></div>
+  <p class="callout"><strong>O que a Vanessa precisa conseguir verificar ao clicar:</strong> agendou as boas-vindas, a data aparece na ficha, no cartão e no Dashboard. Registrou um documento, a pendência da transição muda. Concluiu a implantação e os acessos, a empresa aparece no Acompanhamento com a primeira revisão já marcada. <strong>Essas ligações entre as telas são o que ela vai levar pra TI construir.</strong></p>
+  <div class="actions"><button data-jump="acompanhar">Testar o Acompanhamento</button><button data-jump="diario">Abrir o Diário</button></div>
+</section>
+
+<p class="foot-note">Demonstração com dados fictícios. Nada é enviado ao Radar. A TI valida permissões, integrações e regras antes da implementação.</p>
+</main>
+</div>
+</div>
+
+<!-- Aceites: painel lateral -->
+<dialog class="sheet" id="mapAcceptDialog" aria-labelledby="mapAcceptTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head">
+    <div class="acc-head"><span class="co-icon"><svg width="20" height="20"><use href="#i-building"/></svg></span><div style="min-width:0"><h2 id="mapAcceptTitle" style="font-size:17px;text-transform:uppercase;margin:0"></h2><p class="acc-meta mono" id="mapAcceptCompany"></p></div></div>
+    <div class="prog"><div class="track"><i id="mapAcceptBar"></i></div><b id="mapAcceptCount"></b></div>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap"><span id="mapAcceptCell"></span><button class="linkish" id="mapOpenFromDialog" style="color:hsl(var(--violet))">Abrir mapa de inclusão completo</button></div>
+    <p class="msg" id="mapAcceptMsg" aria-live="polite" style="margin:0"></p>
+  </div>
+  <div class="sheet-body">
+    <p class="sec-label" id="mapAcceptLabel"></p>
+    <div id="mapAcceptList" style="display:grid;gap:10px"></div>
+  </div>
+</dialog>
+
+<!-- Roteiro da empresa: painel lateral -->
+<dialog class="sheet" id="coSheet" aria-labelledby="coSheetTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head">
+    <div class="acc-head"><span class="co-icon"><svg width="20" height="20"><use href="#i-building"/></svg></span><div style="min-width:0"><h2 id="coSheetTitle" style="font-size:17px;text-transform:uppercase;margin:0"></h2><p class="acc-meta mono" id="coSheetMeta"></p></div></div>
+    <div class="prog"><div class="track"><i id="coSheetBar"></i></div><b id="coSheetCount"></b></div>
+    <div id="coSheetFlags" class="chips"></div>
+  </div>
+  <div class="sheet-body">
+    <p class="sec-label">O que falta nesta empresa</p>
+    <ol class="steps" id="coSheetSteps" style="margin:0"></ol>
+    <div class="actions"><button class="primary" id="coSheetOpen">Abrir Checklist de Implantação</button><button id="coSheetCard"><svg width="15" height="15"><use href="#i-info"/></svg>Cartão do Comercial</button></div>
+  </div>
+</dialog>
+
+<!-- Grupos de aceite: painel lateral -->
+<dialog class="sheet" id="mapGroupsDialog" aria-labelledby="mapGroupsTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head"><h2 id="mapGroupsTitle" style="font-size:18px;margin:0">Grupos de aceite</h2><p class="mute">Setores que aprovam o mapa e seus aprovadores. Setores marcados com a célula aprovam só as empresas daquela célula.</p></div>
+  <div class="sheet-body" id="mapGroupsList"></div>
+</dialog>
+
+<!-- Cartão do Comercial: painel lateral "CRM Comercial" -->
+<dialog class="center-panel" id="commercial" aria-labelledby="commercialTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head">
+    <p class="eyebrow" style="margin:0">CRM Comercial · o que o Comercial preencheu</p>
+    <h2 id="commercialTitle" style="font-size:17px;text-transform:uppercase;margin:0;padding-right:36px"></h2>
+    <p id="cardCompany" class="acc-meta mono"></p>
+    <div id="cardTipo" class="chips"></div>
+    <div class="part-grid" id="cardPart" aria-label="Particularidades"></div>
+    <div id="issueBox" hidden><div class="msg" style="background:hsl(var(--pill-red-bg));color:hsl(var(--pill-red-fg))"><span id="issueMsg"></span><ul id="cardProblems" class="prob-list"></ul></div><div class="inline-form" style="margin:8px 0 0"><button type="button" class="primary" id="askFix">Devolver ao Comercial</button><button type="button" id="simFix">Simular correção do Comercial</button></div></div>
+  </div>
+  <div class="sheet-body" id="cardFields"></div>
+</dialog>
+
+<!-- Acompanhar documento da transição -->
+<dialog class="center-panel" id="docDialog" aria-labelledby="ddTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head"><p class="eyebrow" id="ddKind" style="margin:0"></p><h2 id="ddTitle" style="font-size:17px;margin:0;padding-right:36px"></h2><p class="acc-meta" id="ddMeta"></p><p class="msg" id="ddMsg" aria-live="polite" style="margin:0"></p></div>
+  <div class="sheet-body" id="ddBody" style="grid-template-columns:minmax(0,1fr)"></div>
+</dialog>
+
+<!-- Nova saída -->
+<dialog id="offNewDialog" aria-labelledby="onTitle">
+  <h2 id="onTitle">Nova saída</h2>
+  <p>Pesquise só a empresa, pelo nome ou pelo CNPJ. O Cartão de Saída abre em seguida e a skill preenche o resto.</p>
+  <label>Empresa ou CNPJ <input id="onCompany" list="onCompanies" placeholder="Nome ou CNPJ…" autocomplete="off"></label><datalist id="onCompanies"></datalist>
+  <div class="actions" style="justify-content:flex-end;margin-bottom:0"><button type="button" id="onCancel">Cancelar</button><button type="button" class="primary" id="onCreate">Abrir Cartão de Saída</button></div>
+</dialog>
+
+<!-- Pré-visualização do distrato (A4, identidade Contplan) -->
+<dialog class="doc-preview" id="dtPreview" aria-labelledby="dpTitle">
+  <div class="dp-bar">
+    <span class="cf-logo">contplan</span>
+    <div class="dp-t"><b id="dpTitle">Distrato</b><small id="dpSub"></small></div>
+    <span class="dp-note">Texto do guia de 17/11/2026 · conferir com o modelo em Word</span>
+    <div class="dp-actions"><button type="button" class="dp-main" id="dpPrint">Baixar PDF</button><button type="button" class="dp-close" id="dpClose">Fechar</button></div>
+  </div>
+  <div class="dp-body"><div class="dp-pages" id="dpPages"><div class="dp-zoom" id="dpZoom"></div></div><aside class="dp-side" id="dpSide" aria-label="Conferência da versão"></aside></div>
+</dialog>
+
+<!-- Nova Transição -->
+<dialog id="trDialog" aria-labelledby="trDialogTitle" style="width:min(620px,94vw)">
+  <h2 id="trDialogTitle">Nova Transição de Cliente</h2>
+  <div style="display:grid;gap:12px">
+    <label>Tipo <select id="ntType"><option value="Entrada">Entrada (receber do contador anterior)</option><option value="Saída">Saída (entregar ao cliente ou à nova contabilidade)</option></select></label>
+    <label>Cliente <input id="ntClient" list="ntClients" placeholder="Buscar cliente…" autocomplete="off"></label>
+    <datalist id="ntClients"></datalist>
+    <label>Data de Entrada <input id="ntDate" type="date"></label>
+    <fieldset class="card" style="box-shadow:none;margin:0"><legend class="sec-label" style="padding:0 6px">Dados do contador anterior</legend>
+      <div class="grid" style="margin-top:4px"><label>Nome do escritório/contador <input id="ntAcc"></label><label>E-mail <input id="ntMail" type="email"></label><label>Telefone <input id="ntPhone" type="tel"></label></div>
+    </fieldset>
+    <div><div class="radar-head" style="margin-bottom:6px"><p class="sec-label" id="ntCount"></p><span><button type="button" class="linkish" id="ntAll">Selecionar todos</button> · <button type="button" class="linkish" id="ntNone">Limpar</button></span></div><div class="check" id="ntList" style="max-height:220px;overflow:auto"></div></div>
+    <label>Observações <textarea id="ntObs"></textarea></label>
+  </div>
+  <div class="actions" style="justify-content:flex-end;margin-bottom:0"><button type="button" id="ntCancel">Cancelar</button><button type="button" class="primary" id="ntCreate" disabled>Criar Transição</button></div>
+</dialog>
+
+<!-- Ver formulário recebido -->
+<dialog class="center-panel" id="formView" aria-labelledby="fvTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head"><p class="eyebrow" id="fvKind" style="margin:0"></p><h2 id="fvTitle" style="font-size:17px;text-transform:uppercase;margin:0;padding-right:36px"></h2><p class="acc-meta mono" id="fvMeta"></p><div id="fvActions" class="actions" style="margin:4px 0 0"></div><p class="msg" id="fvMsg" aria-live="polite" style="margin:0"></p></div>
+  <div class="sheet-body" id="fvBody" style="grid-template-columns:minmax(0,1fr)"></div>
+</dialog>
+
+<!-- Módulos do Radar (Contatos, Usuários Portal Cliente, POPs, log de skills) -->
+<dialog class="center-panel" id="modDialog" aria-labelledby="mdTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head"><p class="eyebrow" id="mdKind" style="margin:0"></p><h2 id="mdTitle" style="font-size:17px;margin:0;padding-right:36px"></h2><p class="mute" id="mdMeta" style="margin:0"></p></div>
+  <div class="sheet-body" id="mdBody" style="grid-template-columns:minmax(0,1fr)"></div>
+</dialog>
+
+<!-- Diário: novo registro -->
+<dialog id="diaDialog" aria-labelledby="diaDlgTitle" style="width:min(680px,94vw)">
+  <h2 id="diaDlgTitle">Novo registro no Diário</h2>
+  <div class="dd-grid" id="diaForm"></div>
+  <p class="msg" id="diaFormMsg" aria-live="polite"></p>
+  <div class="actions" style="justify-content:flex-end;margin-bottom:0"><button type="button" id="diaCancel">Cancelar</button><button type="button" class="primary" id="diaSalvar">Registrar</button></div>
+</dialog>
+
+<!-- Notificações do Radar -->
+<dialog class="sheet" id="notifSheet" aria-labelledby="notifTitle">
+  <form method="dialog" class="sheet-close"><button class="icon-btn" aria-label="Fechar"><svg width="18" height="18"><use href="#i-x"/></svg></button></form>
+  <div class="sheet-head"><h2 id="notifTitle" style="font-size:18px;margin:0">Notificações do Radar</h2><p class="mute">Simulação: o que o Radar enviou a cada pessoa. No Radar real, cada um vê só as suas, no sino.</p></div>
+  <div class="sheet-body" id="notifList"></div>
+</dialog>
+
+<!-- Formulário do cliente (página pública, identidade Contplan) -->
+<dialog class="client-page" id="clientForm" aria-labelledby="cfTitle">
+  <div class="cf-bar"><span class="cf-logo">contplan</span><span>O que o cliente recebe · fora do Radar (demonstração)</span><form method="dialog" style="margin-left:auto"><button class="cf-close">Voltar ao Radar (demonstração)</button></form></div>
+  <div class="cf-wrap cp-wrap" id="cfBody"></div>
+</dialog>
+
+<!-- Pop-up de ciência do gestor (fixo no centro, só fecha com "Estou ciente") -->
+<dialog class="ciente" id="cienteDialog" aria-labelledby="ciTitle">
+  <p class="eyebrow" id="ciFor" style="margin:0"></p>
+  <h2 id="ciTitle"></h2>
+  <p id="ciMeta" class="mute"></p>
+  <div id="ciBody"></div>
+  <div class="actions" id="ciActs" style="justify-content:flex-end;margin-bottom:0"><button type="button" id="ciView">Ver respostas completas</button><button type="button" class="primary" id="ciOk">Estou ciente</button></div>
+  <div class="actions" id="ciActs2" style="justify-content:flex-end;margin-bottom:0" hidden></div>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/state.js"></script>
+<script src="js/jornada.js"></script>
+<script src="js/crm.js"></script>
+<script src="js/onboarding.js"></script>
+<script src="js/mapa.js"></script>
+<script src="js/transicao.js"></script>
+<script src="js/acompanhamento.js"></script>
+<script src="js/revisoes.js"></script>
+<script src="js/diario.js"></script>
+<script src="js/offboarding.js"></script>
+<script src="js/distrato.js"></script>
+<script src="js/acessos.js"></script>
+<script src="js/cliente.js"></script>
+<script src="js/modulos.js"></script>
+<script src="js/saude.js"></script>
+<script src="js/ficha.js"></script>
+<script src="js/abas.js"></script>
+<script src="js/formularios.js"></script>
+<script src="js/spec.js"></script>
+<script src="vendor/mermaid.min.js"></script>
+<script src="js/fluxograma.js"></script>
+<script src="js/nav.js"></script>
+<div id="printRoot" aria-hidden="true"></div>
+</body>
+</html>
