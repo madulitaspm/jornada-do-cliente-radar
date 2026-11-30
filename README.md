@@ -35,6 +35,14 @@ Requer Node e Playwright com o Chromium instalado.
 node tests/roteiro.js index.html /tmp/capturas
 ```
 
+O resultado oficial é a última linha (`RESULTADO: APROVADO` ou `RESULTADO: REPROVADO`) e o código de saída: 0 quando aprovado e 1 quando reprovado. O roteiro reprova se houver qualquer `FALHA`, erro de JavaScript na página, execução interrompida ou total de verificações diferente do previsto (constante `ESPERADO` no início do arquivo). Bloqueios esperados usam `expectBloqueio`, que só passa se a mensagem apareceu **e** nada foi gravado.
+
+Para provar que o roteiro sabe reprovar (deve terminar REPROVADO, com código 1):
+
+```bash
+node tests/roteiro.js index.html /tmp/capturas --autoteste
+```
+
 ## Gerar o arquivo único (publicação)
 ```bash
 python3 tools/build-publicacao.py

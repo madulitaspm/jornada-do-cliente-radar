@@ -1,16 +1,27 @@
-// Roteiro da Vanessa automatizado (Playwright). Uso: node tests/roteiro.js [index.html] [pasta-saida]
+// Roteiro da Vanessa automatizado (Playwright).
+// Uso: node tests/roteiro.js [index.html] [pasta-saida] [--autoteste]
 // Percorre os passos com a Empresa Teste, grava as mensagens em log.txt e tira screenshots.
+// Resultado oficial: a última linha "RESULTADO: APROVADO" ou "RESULTADO: REPROVADO" e o código de saída (0 = aprovado, 1 = reprovado).
+// Reprova se houver qualquer FALHA, erro de JavaScript na página, execução interrompida ou total de verificações diferente do previsto.
+// --autoteste: roda duas verificações, uma feita para falhar. O roteiro precisa terminar REPROVADO (prova de que sabe reprovar).
 const {chromium}=require('playwright');const fs=require('fs');const path=require('path');
-const file=path.resolve(process.argv[2]||'index.html'),out=process.argv[3]||'tests/out';
+const args=process.argv.slice(2),AUTO=args.includes('--autoteste'),pos=args.filter(a=>!a.startsWith('--'));
+const file=path.resolve(pos[0]||'index.html'),out=pos[1]||'tests/out';
+const ESPERADO=AUTO?2:129;   /* total de verificações do roteiro: atualizar ao acrescentar ou retirar verificações */
 fs.mkdirSync(out,{recursive:true});
-(async()=>{const b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});
-const log=[],errs=[];p.on('pageerror',e=>errs.push(e.message));
+const log=[],errs=[];let feitas=0,falhas=0,etapa='início',interrompido=null;
+const res=ok=>{feitas++;if(!ok)falhas++;return ok?'OK   ':'FALHA'};
+(async()=>{let b;try{b=await chromium.launch();const p=await b.newPage({viewport:{width:1366,height:900},reducedMotion:'reduce'});
+p.on('pageerror',e=>errs.push(e.message));
 const txt=async s=>((await p.textContent(s))||'').trim().replace(/\s+/g,' ');
 const say=async(l,s)=>log.push(l+': '+await txt(s));
-const expect=async(l,s,re)=>{const t=await txt(s);log.push((re.test(t)?'OK   ':'FALHA')+' '+l+': '+t.slice(0,160))};
+const expect=async(l,s,re)=>{etapa=l;const t=await txt(s);log.push(res(re.test(t))+' '+l+': '+t.slice(0,160))};
+/* verificação negativa: só passa se a mensagem de bloqueio apareceu E nada foi gravado (cond roda na página) */
+const expectBloqueio=async(l,s,re,cond)=>{etapa=l;const t=await txt(s);const nada=Boolean(await p.evaluate(cond));log.push(res(re.test(t)&&nada)+' '+l+' (bloqueio esperado; nada gravado: '+(nada?'sim':'NÃO')+'): '+t.slice(0,140))};
 const shot=async n=>p.screenshot({path:`${out}/${n}.png`,fullPage:true});
 const menu=pg=>p.click(`#sideTabs [data-page="${pg}"]`);
 await p.goto('file://'+file+'#jornada');await p.evaluate(()=>{try{localStorage.clear()}catch(e){}});await p.reload();await p.waitForTimeout(400);
+if(AUTO){await expect('autoteste: verificação feita para falhar','body',/texto-que-nao-existe-na-tela-9f3a/);await expect('autoteste: verificação que deve passar','#sideTabs',/Dashboard/);return}
 
 // 1. Cartão do Comercial e documentos iniciais
 await p.click('#rows tr:first-child button.info');await expect('cartão destaca dado inconsistente','#issueBox',/Telefone ou texto no campo de e-mail/);
@@ -25,7 +36,7 @@ await expect('ficha: cabeçalho com próxima ação e quem está com a bola','#f
 await expect('linha do tempo de 6 marcos','#marcosBar',/Entrada e cadastro.*Mapa de Inclusão.*Boas-vindas.*Treinamento e acessos.*Transição de entrada.*Acompanhamento e encerramento/);
 await expect('checklist enxuto por marco','#stageList',/1\. Entrada e cadastro.*6\. Acompanhamento e encerramento/);
 await p.fill('#cadIE','096/1234567');await p.fill('#cadIM','12345-6');await p.click('#cadSaveIEIM');await expect('IE e IM registradas','#cadBody',/IE 096\/1234567/);
-await p.click('#confirmRadar');await expect('confirmar exige o Athenas','#confirmMsg',/Cadastre a empresa no Athenas/);
+await p.click('#confirmRadar');await expectBloqueio('confirmar exige o Athenas','#confirmMsg',/Cadastre a empresa no Athenas/,()=>TEST.confirmed===false);
 await p.click('#cadAthenas');
 await p.click('#confirmRadar');await expect('confirmar','#confirmMsg',/Implantação criada.*dados sobem em 1 dia/);
 await p.click('#cadTareffa');await p.click('#cadAgidesk');await expect('Tareffa e Agidesk','#cadBody',/Cadastrada em .*Os usuários/);
@@ -56,7 +67,7 @@ await menu('transicao');await expect('menu abre o painel com Todos','#trPainel',
 await menu('jornada');await p.click('#rows tr:first-child button.co');await p.click('#coSheetOpen');await p.click('#obFicha button:has-text("Transição de entrada")');
 await expect('atalho do Onboarding abre a entrada','#trKind',/Entrada • Aberto/);
 await p.click('#trFormalSend');await expect('e-mail de formalização','#trFormal',/E-mail enviado em .*cobrança diária/);
-{const v=await p.inputValue('#trFormalTxt');log.push((/a partir da competência 12\/2026/.test(v)&&/Cc: ana\.souza@exemplo\.com\.br/.test(v)?'OK   ':'FALHA')+' e-mail cita a competência e copia a empresa')}
+{const v=await p.inputValue('#trFormalTxt');log.push(res(/a partir da competência 12\/2026/.test(v)&&/Cc: ana\.souza@exemplo\.com\.br/.test(v))+' e-mail cita a competência e copia a empresa')}
 await p.fill('#trPrazo','2026-12-05');await p.click('#trPrazoSave');await expect('prazo combinado','#trFormal',/Prazo combinado: 05\/12\/2026/);
 await p.click('#docBody button:has-text("Acompanhar") >> nth=0');await p.selectOption('#ddMov','Cobrança feita ao contador anterior');await p.fill('#ddMovNote','Cobrei o escritório anterior por e-mail');await p.click('#ddMovSave');
 await expect('cobrança registrada no documento','#ddBody',/Cobrança feita ao contador anterior · Cobrei o escritório anterior/);await p.keyboard.press('Escape');
@@ -145,7 +156,7 @@ await expect('skill puxa o e-mail do sócio dos Contatos (já corrigido no cart�
 await p.click('#sk1Confirm');await expect('cartão confirmado','#toast',/Cartão confirmado/);
 await p.click('#sk1GoDist');await expect('modelo sugerido pelas regras do guia','.sug-box',/Modelo 2.*60 dias/);
 await p.click('#dtModeloOk');await p.click('#dtGerar');await expect('distrato em A4 sem campo amarelo','#dpSide',/página\(s\).*Nenhum campo em amarelo/);await p.click('#dpClose');
-log.push((await p.$eval('#dtEnviar',x=>x.disabled)?'OK   ':'FALHA')+' envio bloqueado antes da conferência e da validação da Vanessa');
+log.push(res(await p.$eval('#dtEnviar',x=>x.disabled))+' envio bloqueado antes da conferência e da validação da Vanessa');
 await p.click('#dtGestao');await p.check('#dtPaginas');await p.click('#dtEnviar');await expect('enviado para assinatura com a Vanessa em cópia','#toast',/Vanessa em cópia/);
 await p.click('#dtAssinado');await expect('distrato assinado leva à transição contábil','#offFicha',/Em transição contábil/);
 await p.click('[data-offsub=checklist]');await expect('checklist marcado pelas skills','#offFicha',/Preencher e confirmar o Cartão de Saída.*concluído em/);
@@ -168,13 +179,13 @@ await p.click('#offboarding button:has-text("Transições de saída")');await ex
 // Skills com grupo, filial baixada e divergência (Aurora)
 await menu('offboarding');await p.evaluate(()=>{offSub='dados';openOffFicha(companies.find(c=>c.name.startsWith('Aurora')))});
 await p.click('#sk1Run');await p.waitForSelector('#sk1Confirm');
-log.push((await p.$eval('#sk1Confirm',x=>x.disabled)?'OK   ':'FALHA')+' divergência Radar × Receita bloqueia a confirmação');
+log.push(res(await p.$eval('#sk1Confirm',x=>x.disabled))+' divergência Radar × Receita bloqueia a confirmação');
 await p.click('#dv_end_receita');await expect('filial baixada fica de fora','#cartaoCard',/Baixada · fica de fora/);
 await p.click('#sk1Confirm');await p.click('#sk1GoDist');await p.click('#dtModeloOk');await p.click('#dtGerar');await expect('um distrato para o grupo','#dpSide',/4 contratante\(s\): um distrato para o grupo/);await p.click('#dpClose');
 await expect('pendência para Operações corrigir o cadastro','#offFicha',/Vai sair|Gerar nova versão/);
 // Dashboard: bloco Hoje
 await menu('jornada');await expect('bloco Hoje gerado pelo estado','#jdHoje',/Hoje · .*a fazer.*feitos hoje/);
-await p.click('#hojeResumo');{const v=await p.inputValue('#mdBody textarea');log.push((/Feito hoje.*Passa para amanhã/s.test(v)?'OK   ':'FALHA')+' resumo do fim do dia (feito hoje e passa para amanhã)')}await p.keyboard.press('Escape');
+await p.click('#hojeResumo');{const v=await p.inputValue('#mdBody textarea');log.push(res(/Feito hoje.*Passa para amanhã/s.test(v))+' resumo do fim do dia (feito hoje e passa para amanhã)')}await p.keyboard.press('Escape');
 // Dashboard: quem está com a bola
 await menu('jornada');await p.selectOption('#bolaFilter','Cliente');await expect('filtro aguardando o cliente','#rows',/aguardando o cliente/);await p.selectOption('#bolaFilter','');
 // Dashboard: painel e roteiro da empresa
@@ -183,5 +194,14 @@ await menu('jornada');await p.click('.attn-row');await expect('roteiro da empres
 await menu('jornada');await say('roteiro','#rotCount');await say('jornada','#rows tr:first-child');
 await p.reload();await p.waitForTimeout(300);await expect('estado guardado após recarregar','#rotCount',/9\/9/);
 await shot('jornada-final');
-log.push('erros JS: '+errs.length+' '+errs.join(' | '));
-fs.writeFileSync(`${out}/log.txt`,log.join('\n')+'\n');console.log(log.join('\n'));await b.close();})();
+}catch(e){interrompido=e}finally{
+ log.push('erros JS: '+errs.length+(errs.length?' '+errs.join(' | '):''));
+ if(interrompido)log.push('FALHA execução interrompida depois de "'+etapa+'": '+String(interrompido.message||interrompido).split('\n')[0]);
+ if(feitas!==ESPERADO)log.push('FALHA total de verificações diferente do previsto: '+feitas+' feitas, '+ESPERADO+' previstas');
+ const aprovado=!falhas&&!errs.length&&!interrompido&&feitas===ESPERADO;
+ log.push('RESULTADO: '+(aprovado?'APROVADO':'REPROVADO')+' ('+(feitas-falhas)+' de '+ESPERADO+' verificações OK · '+falhas+' falha(s) · '+errs.length+' erro(s) de JavaScript'+(interrompido?' · execução interrompida':'')+')');
+ try{fs.writeFileSync(`${out}/log.txt`,log.join('\n')+'\n')}catch(e){}
+ console.log(log.join('\n'));
+ if(b)await b.close().catch(()=>{});
+ process.exitCode=aprovado?0:1;
+}})();
